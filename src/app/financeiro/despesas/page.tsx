@@ -420,9 +420,9 @@ export default function DespesasPage() {
   }[periodFilter];
 
   return (
-    <div className="h-screen overflow-y-auto bg-gradient-to-br from-[#f7ffff] via-[#f2fcfc] to-[#eef8f8] p-3 pb-28 md:p-6">
+    <div className="h-screen overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f7f5f7] to-[#eee9ed] p-3 pb-28 md:p-6">
       <div className="mx-auto max-w-7xl space-y-5">
-        <section className="rounded-3xl border border-[#b6e3e2] bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#88d4d3] p-5 shadow-lg shadow-cyan-900/10 md:p-6">
+        <section className="rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 shadow-lg shadow-cyan-900/10 md:p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.28em] text-cyan-50/90">
@@ -439,7 +439,7 @@ export default function DespesasPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex h-11 items-center justify-center rounded-2xl bg-white/95 px-4 text-sm font-black text-[#239d9a] shadow-sm hover:bg-white"
+              className="inline-flex h-11 items-center justify-center rounded-2xl bg-white/95 px-4 text-sm font-black text-[#5e2750] shadow-sm hover:bg-white"
             >
               <Download size={17} className="mr-2" />
               Exportar CSV
@@ -448,10 +448,10 @@ export default function DespesasPage() {
         </section>
 
         <section className="grid grid-cols-1 gap-3 md:grid-cols-4">
-          <div className="rounded-3xl border border-[#d9eeee] bg-white p-4 shadow-sm">
+          <div className="rounded-3xl border border-[#e7dee5] bg-white p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Total filtrado</p>
-              <Wallet size={19} className="text-[#239d9a]" />
+              <Wallet size={19} className="text-[#5e2750]" />
             </div>
             <div className="mt-3 text-2xl font-black text-slate-800">{formatCurrency(summary.total)}</div>
             <p className="mt-1 text-xs font-semibold text-slate-400">{periodLabel}</p>
@@ -487,7 +487,7 @@ export default function DespesasPage() {
 
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_360px]">
           <div className="space-y-5">
-            <form onSubmit={handleSubmit} className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <form onSubmit={handleSubmit} className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 <div>
                   <h2 className="text-lg font-black text-slate-800">
@@ -517,7 +517,7 @@ export default function DespesasPage() {
                     value={form.description}
                     onChange={(e) => updateForm("description", e.target.value)}
                     placeholder="Ex.: Laboratório, aluguel, material..."
-                    className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                    className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                   />
                 </div>
 
@@ -528,7 +528,7 @@ export default function DespesasPage() {
                     onChange={(e) => updateForm("category", e.target.value)}
                     placeholder="Categoria"
                     list="expense-categories"
-                    className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                    className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                   />
                   <datalist id="expense-categories">
                     {categories.map((category) => (
@@ -544,7 +544,7 @@ export default function DespesasPage() {
                     onChange={(e) => updateForm("amount", e.target.value)}
                     placeholder="0,00"
                     inputMode="decimal"
-                    className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                    className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                   />
                 </div>
 
@@ -554,7 +554,7 @@ export default function DespesasPage() {
                     type="date"
                     value={form.payment_date}
                     onChange={(e) => updateForm("payment_date", e.target.value)}
-                    className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                    className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ export default function DespesasPage() {
                   <select
                     value={form.status}
                     onChange={(e) => updateForm("status", e.target.value)}
-                    className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-2 text-xs font-black text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                    className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-2 text-xs font-black text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                   >
                     {STATUS_OPTIONS.map((status) => (
                       <option key={status.value} value={status.value}>{status.label}</option>
@@ -576,7 +576,7 @@ export default function DespesasPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex h-11 items-center justify-center rounded-2xl bg-[#239d9a] px-5 text-sm font-black text-white shadow-sm hover:bg-[#1e8c8a] disabled:opacity-60"
+                  className="inline-flex h-11 items-center justify-center rounded-2xl bg-[#5e2750] px-5 text-sm font-black text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
                 >
                   <PlusCircle size={17} className="mr-2" />
                   {saving ? "Salvando..." : editingExpense ? "Salvar edição" : "Adicionar despesa"}
@@ -584,7 +584,7 @@ export default function DespesasPage() {
               </div>
             </form>
 
-            <section className="rounded-3xl border border-[#d9eeee] bg-white p-4 shadow-sm">
+            <section className="rounded-3xl border border-[#e7dee5] bg-white p-4 shadow-sm">
               <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
                 <div>
                   <h2 className="text-lg font-black text-slate-800">Lista de despesas</h2>
@@ -598,14 +598,14 @@ export default function DespesasPage() {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Buscar..."
-                      className="h-11 w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#239d9a] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#5e2750] focus:bg-white"
                     />
                   </div>
 
                   <select
                     value={periodFilter}
                     onChange={(e) => setPeriodFilter(e.target.value as PeriodFilter)}
-                    className="h-11 rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-bold text-slate-700 outline-none"
+                    className="h-11 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-bold text-slate-700 outline-none"
                   >
                     <option value="todos">Todos os períodos</option>
                     <option value="hoje">Hoje</option>
@@ -618,7 +618,7 @@ export default function DespesasPage() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value as "todos" | ExpenseStatus)}
-                    className="h-11 rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-bold text-slate-700 outline-none"
+                    className="h-11 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-bold text-slate-700 outline-none"
                   >
                     <option value="todos">Todos os status</option>
                     <option value="pendente">Pendentes</option>
@@ -628,7 +628,7 @@ export default function DespesasPage() {
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="h-11 rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm font-bold text-slate-700 outline-none"
+                    className="h-11 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm font-bold text-slate-700 outline-none"
                   >
                     <option value="todos">Todas categorias</option>
                     {categories.map((category) => (
@@ -639,12 +639,12 @@ export default function DespesasPage() {
               </div>
 
               {loading ? (
-                <div className="rounded-2xl border border-[#eefafa] bg-[#fbffff] p-6 text-center text-sm font-bold text-slate-400">
+                <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-6 text-center text-sm font-bold text-slate-400">
                   Carregando despesas...
                 </div>
               ) : filteredExpenses.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#cfe8e8] bg-[#fbffff] p-8 text-center">
-                  <Filter size={26} className="mx-auto text-[#239d9a]" />
+                <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-8 text-center">
+                  <Filter size={26} className="mx-auto text-[#5e2750]" />
                   <p className="mt-3 text-sm font-bold text-slate-500">Nenhuma despesa encontrada para os filtros atuais.</p>
                 </div>
               ) : (
@@ -657,7 +657,7 @@ export default function DespesasPage() {
                           ? "border-red-200 bg-red-50/60"
                           : isPaid(expense)
                             ? "border-emerald-100 bg-white"
-                            : "border-[#e5f3f3] bg-white"
+                            : "border-[#e7dee5] bg-white"
                       }`}
                     >
                       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -688,7 +688,7 @@ export default function DespesasPage() {
 
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:justify-end">
                           <div className="text-left sm:text-right">
-                            <div className="text-lg font-black text-[#239d9a]">{formatCurrency(expense.amount)}</div>
+                            <div className="text-lg font-black text-[#5e2750]">{formatCurrency(expense.amount)}</div>
                             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                               {isPaid(expense) ? "Despesa paga" : "A pagar"}
                             </div>
@@ -717,7 +717,7 @@ export default function DespesasPage() {
                             <button
                               type="button"
                               onClick={() => startEdit(expense)}
-                              className="inline-flex h-9 items-center rounded-xl bg-[#eefafa] px-3 text-xs font-black text-[#239d9a] ring-1 ring-[#d9eeee] hover:bg-[#dff3f2]"
+                              className="inline-flex h-9 items-center rounded-xl bg-[#f2e8ef] px-3 text-xs font-black text-[#5e2750] ring-1 ring-[#e7dee5] hover:bg-[#eadde9]"
                             >
                               <Edit3 size={15} className="mr-1.5" />
                               Editar
@@ -742,13 +742,13 @@ export default function DespesasPage() {
           </div>
 
           <aside className="space-y-5">
-            <section className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <section className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <h2 className="text-base font-black text-slate-800">Categorias principais</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">Maiores centros de custo no filtro atual.</p>
 
               <div className="mt-4 space-y-3">
                 {categorySummary.length === 0 ? (
-                  <p className="rounded-2xl bg-[#fbffff] p-4 text-sm font-bold text-slate-400">Sem despesas no período.</p>
+                  <p className="rounded-2xl bg-[#fcfafb] p-4 text-sm font-bold text-slate-400">Sem despesas no período.</p>
                 ) : (
                   categorySummary.map((item) => {
                     const percent = summary.total > 0 ? Math.round((item.total / summary.total) * 100) : 0;
@@ -756,10 +756,10 @@ export default function DespesasPage() {
                       <div key={item.category}>
                         <div className="mb-1 flex items-center justify-between gap-2 text-sm">
                           <span className="truncate font-bold text-slate-700">{item.category}</span>
-                          <span className="font-black text-[#239d9a]">{formatCurrency(item.total)}</span>
+                          <span className="font-black text-[#5e2750]">{formatCurrency(item.total)}</span>
                         </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-[#eefafa]">
-                          <div className="h-full rounded-full bg-[#239d9a]" style={{ width: `${Math.max(6, percent)}%` }} />
+                        <div className="h-2 overflow-hidden rounded-full bg-[#f2e8ef]">
+                          <div className="h-full rounded-full bg-[#5e2750]" style={{ width: `${Math.max(6, percent)}%` }} />
                         </div>
                       </div>
                     );
