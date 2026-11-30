@@ -978,9 +978,9 @@ function NovoPacientePage() {
   };
 
   return (
-    <div className="min-h-screen overflow-y-auto bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-1.5 pb-28 sm:p-3 md:p-6">
+    <div className="min-h-screen overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-1.5 pb-28 sm:p-3 md:p-6">
       <div className="max-w-5xl mx-auto space-y-5 pb-20">
-        <div className="bg-white border border-[#d9eeee] rounded-3xl p-6 shadow-sm">
+        <div className="bg-white border border-[#e7dee5] rounded-3xl p-6 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <h1 className="text-base font-black leading-tight text-slate-800 md:text-3xl">
@@ -994,14 +994,14 @@ function NovoPacientePage() {
             <button
               type="button"
               onClick={() => router.push("/pacientes")}
-              className="px-5 py-3 rounded-2xl border border-[#d9eeee] bg-white text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+              className="px-5 py-3 rounded-2xl border border-[#e7dee5] bg-white text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
             >
               Voltar
             </button>
           </div>
         </div>
 
-        <div className="bg-white border border-[#d9eeee] rounded-3xl p-6 shadow-sm space-y-6">
+        <div className="bg-white border border-[#e7dee5] rounded-3xl p-6 shadow-sm space-y-6">
           <div>
             <h2 className="text-base font-black text-slate-800">
               Dados principais
@@ -1021,7 +1021,7 @@ function NovoPacientePage() {
                 value={form.name}
                 onChange={(e) => updateField("name", e.target.value)}
                 placeholder="Nome do paciente"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1033,7 +1033,7 @@ function NovoPacientePage() {
                 value={form.cpf}
                 onChange={(e) => updateField("cpf", e.target.value)}
                 placeholder="CPF"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1045,7 +1045,7 @@ function NovoPacientePage() {
                 value={form.phone}
                 onChange={(e) => updateField("phone", e.target.value)}
                 placeholder="Telefone"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1058,7 +1058,7 @@ function NovoPacientePage() {
                 value={form.email}
                 onChange={(e) => updateField("email", e.target.value)}
                 placeholder="E-mail"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1070,7 +1070,7 @@ function NovoPacientePage() {
                 type="date"
                 value={form.birth_date}
                 onChange={(e) => updateField("birth_date", e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1081,7 +1081,7 @@ function NovoPacientePage() {
               <select
                 value={form.gender}
                 onChange={(e) => updateField("gender", e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               >
                 <option value="">Não informado</option>
                 <option value="Feminino">Feminino</option>
@@ -1098,13 +1098,13 @@ function NovoPacientePage() {
                 value={form.plan}
                 onChange={(e) => updateField("plan", e.target.value)}
                 placeholder="Particular, convênio etc."
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-[#d9eeee] rounded-3xl p-6 shadow-sm space-y-6">
+        <div className="bg-white border border-[#e7dee5] rounded-3xl p-6 shadow-sm space-y-6">
           <div>
             <h2 className="text-base font-black text-slate-800">Endereço</h2>
             <p className="text-sm text-slate-500">Campos opcionais.</p>
@@ -1120,7 +1120,7 @@ function NovoPacientePage() {
                 onChange={(e) => searchAddressByCep(e.target.value)}
                 placeholder="CEP"
                 maxLength={9}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1132,7 +1132,7 @@ function NovoPacientePage() {
                 value={form.address}
                 onChange={(e) => updateField("address", e.target.value)}
                 placeholder="Rua, número, complemento"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1144,7 +1144,7 @@ function NovoPacientePage() {
                 value={form.neighborhood}
                 onChange={(e) => updateField("neighborhood", e.target.value)}
                 placeholder="Bairro"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1156,7 +1156,7 @@ function NovoPacientePage() {
                 value={form.city}
                 onChange={(e) => updateField("city", e.target.value)}
                 placeholder="Cidade"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1171,13 +1171,13 @@ function NovoPacientePage() {
                 }
                 placeholder="SC"
                 maxLength={2}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-[#d9eeee] rounded-3xl p-6 shadow-sm space-y-6">
+        <div className="bg-white border border-[#e7dee5] rounded-3xl p-6 shadow-sm space-y-6">
           <div>
             <h2 className="text-base font-black text-slate-800">
               Origem comercial
@@ -1196,7 +1196,7 @@ function NovoPacientePage() {
               <select
                 value={form.patient_source}
                 onChange={(e) => updateField("patient_source", e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               >
                 <option value="">Não informado</option>
                 <option value="Indicação">Indicação</option>
@@ -1221,7 +1221,7 @@ function NovoPacientePage() {
                 value={form.referral_name}
                 onChange={(e) => updateField("referral_name", e.target.value)}
                 placeholder="Nome de quem indicou, campanha ou anúncio"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1233,7 +1233,7 @@ function NovoPacientePage() {
                 value={form.origin_city}
                 onChange={(e) => updateField("origin_city", e.target.value)}
                 placeholder="Cidade"
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1248,7 +1248,7 @@ function NovoPacientePage() {
                 }
                 placeholder="SC"
                 maxLength={2}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
 
@@ -1259,7 +1259,7 @@ function NovoPacientePage() {
               <select
                 value={form.origin_region}
                 onChange={(e) => updateField("origin_region", e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               >
                 <option value="">Não informado</option>
                 <option value="Cidade">Da cidade</option>
@@ -1278,13 +1278,13 @@ function NovoPacientePage() {
                 value={form.origin_notes}
                 onChange={(e) => updateField("origin_notes", e.target.value)}
                 placeholder="Ex.: veio por indicação da Maria, viu anúncio de implante no Instagram, veio de outra cidade..."
-                className="w-full min-h-[90px] border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="w-full min-h-[90px] border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-[#d9eeee] rounded-3xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-[#e7dee5] rounded-3xl p-6 shadow-sm space-y-4">
           <div>
             <label className="block text-sm font-bold text-slate-600 mb-1">
               Observações
@@ -1293,7 +1293,7 @@ function NovoPacientePage() {
               value={form.notes}
               onChange={(e) => updateField("notes", e.target.value)}
               placeholder="Observações gerais"
-              className="w-full min-h-[120px] border border-[#d9eeee] rounded-2xl p-3 bg-[#fbffff] outline-none focus:bg-white focus:border-[#84d5d3]"
+              className="w-full min-h-[120px] border border-[#e7dee5] rounded-2xl p-3 bg-[#fcfafb] outline-none focus:bg-white focus:border-[#b48ca8]"
             />
           </div>
 
@@ -1301,7 +1301,7 @@ function NovoPacientePage() {
             <button
               type="button"
               onClick={() => router.push("/pacientes")}
-              className="px-5 py-3 rounded-2xl border border-[#d9eeee] bg-white text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+              className="px-5 py-3 rounded-2xl border border-[#e7dee5] bg-white text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
             >
               Cancelar
             </button>
@@ -1310,7 +1310,7 @@ function NovoPacientePage() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] text-sm font-black text-white shadow-sm disabled:opacity-60"
+              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-sm font-black text-white shadow-sm disabled:opacity-60"
             >
               {saving ? "Salvando..." : "Salvar paciente"}
             </button>
@@ -1560,7 +1560,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
       return "bg-cyan-50 border-cyan-200";
     }
 
-    return "bg-[#fbffff] border-[#e3f2f2]";
+    return "bg-[#fcfafb] border-[#e7dee5]";
   };
 
   const receiptBadgeClass = (value?: string | null) => {
@@ -3204,7 +3204,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
               min-height: 30mm;
               border-radius: 14px;
               overflow: hidden;
-              background: linear-gradient(135deg, #0f766e 0%, #1db7b3 62%, #7ccfce 100%);
+              background: linear-gradient(135deg, #0f766e 0%, #5e2750 62%, #925577 100%);
               color: #ffffff;
               display: grid;
               grid-template-columns: 1.15fr 0.85fr;
@@ -3685,7 +3685,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
           .clinic-letterhead {
             min-height: 30mm;
             border-radius: 14px;
-            background: linear-gradient(135deg, #0f766e 0%, #1db7b3 62%, #7ccfce 100%);
+            background: linear-gradient(135deg, #0f766e 0%, #5e2750 62%, #925577 100%);
             color: #ffffff;
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -5181,11 +5181,11 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
   }
 
   return (
-    <div className="h-screen w-full overflow-y-auto bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-3 pb-28 sm:p-4 md:p-5">
+    <div className="h-screen w-full overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-28 sm:p-4 md:p-5">
       <div className="w-full max-w-none space-y-3 pb-28 md:space-y-4 md:pb-24">
-        <div className="flex flex-col gap-3 rounded-3xl border border-[#d8eeee] bg-white/95 p-3 shadow-[0_8px_24px_rgba(35,157,154,0.06)] xl:flex-row xl:items-center xl:justify-between md:p-4">
+        <div className="flex flex-col gap-3 rounded-3xl border border-[#e7dee5] bg-white/95 p-3 shadow-[0_8px_24px_rgba(94,39,80,0.06)] xl:flex-row xl:items-center xl:justify-between md:p-4">
           <div className="flex min-w-0 flex-1 items-center gap-3 md:gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f7f6] text-base font-black text-[#239d9a] ring-1 ring-[#c9eeee] md:h-12 md:w-12 md:text-lg">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2e8ef] text-base font-black text-[#5e2750] ring-1 ring-[#e7dee5] md:h-12 md:w-12 md:text-lg">
               {patient.name?.charAt(0)?.toUpperCase() || "P"}
             </div>
 
@@ -5262,21 +5262,21 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             <button
               type="button"
               onClick={openPrescriptionModal}
-              className="h-8 flex-1 whitespace-nowrap rounded-xl border border-[#d9eeee] bg-white px-3 text-center text-xs font-black text-[#239d9a] shadow-sm hover:bg-[#fbffff] sm:flex-none sm:px-4"
+              className="h-8 flex-1 whitespace-nowrap rounded-xl border border-[#e7dee5] bg-white px-3 text-center text-xs font-black text-[#5e2750] shadow-sm hover:bg-[#fcfafb] sm:flex-none sm:px-4"
             >
               Novo documento
             </button>
 
             <Link
               href={`/pacientes/${params.id}/orcamento`}
-              className="inline-flex h-8 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] px-3 text-center text-xs font-black text-white shadow-sm sm:flex-none sm:px-4"
+              className="inline-flex h-8 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-3 text-center text-xs font-black text-white shadow-sm sm:flex-none sm:px-4"
             >
               Novo orçamento
             </Link>
           </div>
         </div>
 
-        <div className="sticky top-0 z-20 rounded-[1.05rem] border border-[#d8eeee] bg-white/95 px-1.5 pt-1.5 shadow-sm backdrop-blur md:static md:px-5 md:pt-3">
+        <div className="sticky top-0 z-20 rounded-[1.05rem] border border-[#e7dee5] bg-white/95 px-1.5 pt-1.5 shadow-sm backdrop-blur md:static md:px-5 md:pt-3">
           <div className="flex gap-1.5 overflow-x-auto scroll-smooth pb-1 md:gap-6 md:pb-0">
             {TABS.map((tab) => (
               <button
@@ -5284,7 +5284,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 onClick={() => setActiveTab(tab.id)}
                 className={`whitespace-nowrap rounded-t-xl border-b-2 px-2 pb-1.5 pt-0.5 text-[11px] transition md:px-0 md:pb-3 md:pt-0 md:text-sm ${
                   activeTab === tab.id
-                    ? "border-[#2ab7b3] text-[#239d9a] font-semibold"
+                    ? "border-[#5e2750] text-[#5e2750] font-semibold"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
@@ -5314,14 +5314,14 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
           <button
             type="button"
             onClick={() => setActiveTab("financeiro")}
-            className="rounded-full border border-[#d8eeee] bg-white px-3.5 py-2.5 text-xs font-black uppercase tracking-widest text-[#239d9a] shadow-lg shadow-slate-900/10"
+            className="rounded-full border border-[#e7dee5] bg-white px-3.5 py-2.5 text-xs font-black uppercase tracking-widest text-[#5e2750] shadow-lg shadow-slate-900/10"
           >
             Financeiro
           </button>
 
           <Link
             href={`/pacientes/${params.id}/orcamento`}
-            className="rounded-full bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] px-3.5 py-2.5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-cyan-900/10"
+            className="rounded-full bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-3.5 py-2.5 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-cyan-900/10"
           >
             Orçamento
           </Link>
@@ -5380,7 +5380,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 )}
               </div>
             )}
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
               <h2 className="text-base font-bold text-slate-800 mb-4">
                 Dados pessoais
                 <button
@@ -5388,7 +5388,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   onClick={() =>
                     (window.location.href = `/print/prontuario/${params.id}`)
                   }
-                  className="ml-4 mb-3 rounded-xl bg-[#239d9a] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#1f8f8c]"
+                  className="ml-4 mb-3 rounded-xl bg-[#5e2750] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#2c001e]"
                 >
                   Imprimir prontuário
                 </button>
@@ -5460,11 +5460,11 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-[#d8eeee] bg-[#fbffff] overflow-hidden">
+              <div className="mt-5 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setShowSecurityHistory((current) => !current)}
-                  className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#f5ffff] transition"
+                  className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#f7f5f7] transition"
                 >
                   <div>
                     <h3 className="text-base font-black text-slate-800">
@@ -5477,10 +5477,10 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#e8f7f6] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#239d9a]">
+                    <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#5e2750]">
                       Auditoria
                     </span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#d8eeee] text-slate-500 text-base font-black">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#e7dee5] text-slate-500 text-base font-black">
                       {showSecurityHistory ? "−" : "+"}
                     </span>
                   </div>
@@ -5497,7 +5497,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         {auditLogs.slice(0, 12).map((log) => (
                           <div
                             key={log.id}
-                            className="rounded-xl border border-[#e3f2f2] bg-white p-3 text-sm"
+                            className="rounded-xl border border-[#e7dee5] bg-white p-3 text-sm"
                           >
                             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
@@ -5535,7 +5535,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-[1.15rem] border border-[#d8eeee] bg-white p-4 shadow-sm">
+              <div className="rounded-[1.15rem] border border-[#e7dee5] bg-white p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-black text-slate-900">
@@ -5546,14 +5546,14 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-[#e8f7f6] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#239d9a]">
+                  <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#5e2750]">
                     {pendingChecklistItems.length} pendente(s)
                   </span>
                 </div>
 
                 <div className="mt-4 space-y-2">
                   {sessionChecklistItems.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-[#d8eeee] bg-[#fbffff] p-4 text-sm text-slate-500">
+                    <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-4 text-sm text-slate-500">
                       Nenhuma tarefa cadastrada para a próxima sessão.
                     </div>
                   ) : (
@@ -5563,7 +5563,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         className={`flex items-start gap-3 rounded-2xl border p-3 ${
                           item.completed
                             ? "border-slate-100 bg-slate-50 text-slate-400"
-                            : "border-[#d8eeee] bg-[#fbffff] text-slate-800"
+                            : "border-[#e7dee5] bg-[#fcfafb] text-slate-800"
                         }`}
                       >
                         <button
@@ -5573,7 +5573,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-sm font-black ${
                             item.completed
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-[#9ddfdd] bg-white text-[#239d9a]"
+                              : "border-[#b48ca8] bg-white text-[#5e2750]"
                           }`}
                         >
                           {item.completed ? "✓" : ""}
@@ -5618,7 +5618,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   )}
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-[#d8eeee] bg-[#f8ffff] p-3">
+                <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#f7f5f7] p-3">
                   <label className="block text-xs font-black uppercase tracking-widest text-slate-400">
                     Nova tarefa
                   </label>
@@ -5627,7 +5627,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     value={newChecklistTask}
                     onChange={(e) => setNewChecklistTask(e.target.value)}
                     placeholder="Ex.: conferir adaptação do provisório, fotografar para laboratório, solicitar RX..."
-                    className="mt-2 min-h-[82px] w-full rounded-2xl border border-[#d8eeee] bg-white p-3 text-sm outline-none focus:border-[#84d5d3]"
+                    className="mt-2 min-h-[82px] w-full rounded-2xl border border-[#e7dee5] bg-white p-3 text-sm outline-none focus:border-[#b48ca8]"
                   />
 
                   <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -5636,7 +5636,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       onChange={(e) =>
                         setNewChecklistPriority(e.target.value as "alta" | "media" | "baixa")
                       }
-                      className="rounded-2xl border border-[#d8eeee] bg-white px-3 py-2 text-sm font-bold text-slate-700 outline-none"
+                      className="rounded-2xl border border-[#e7dee5] bg-white px-3 py-2 text-sm font-bold text-slate-700 outline-none"
                     >
                       <option value="alta">Prioridade alta</option>
                       <option value="media">Prioridade média</option>
@@ -5647,7 +5647,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       type="button"
                       onClick={addChecklistItem}
                       disabled={submittingChecklistTask}
-                      className="rounded-2xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
+                      className="rounded-2xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
                     >
                       {submittingChecklistTask ? "Salvando..." : "+ Adicionar tarefa"}
                     </button>
@@ -5655,7 +5655,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+              <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-black text-slate-900">
@@ -5666,13 +5666,13 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-[#e8f7f6] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#239d9a]">
+                  <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#5e2750]">
                     Clínico
                   </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3">
+                  <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                     <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       Tratamentos ativos
                     </div>
@@ -5681,7 +5681,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3">
+                  <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                     <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       Finalizados
                     </div>
@@ -5690,7 +5690,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3">
+                  <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                     <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       Saldo em aberto
                     </div>
@@ -5699,7 +5699,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3">
+                  <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                     <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       Próximo retorno
                     </div>
@@ -5712,7 +5712,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+              <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
                 <h2 className="text-base font-bold text-slate-800 mb-4">
                   Última evolução
                 </h2>
@@ -5742,7 +5742,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 )}
               </div>
 
-              <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+              <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
                 <h2 className="text-base font-bold text-slate-800 mb-4">
                   Consultas
                 </h2>
@@ -5768,7 +5768,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         </div>
                       </div>
 
-                      <div className="text-sm text-[#239d9a] font-medium">
+                      <div className="text-sm text-[#5e2750] font-medium">
                         {a.status || "Agendada"}
                       </div>
                     </div>
@@ -5782,7 +5782,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
         {activeTab === "anamnese" && (
           <div className="space-y-4">
-            <div className="rounded-[1.15rem] border border-[#d8eeee] bg-white p-3 shadow-sm md:p-5">
+            <div className="rounded-[1.15rem] border border-[#e7dee5] bg-white p-3 shadow-sm md:p-5">
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div>
                   <h2 className="text-base font-black text-slate-800">
@@ -5797,7 +5797,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   type="button"
                   onClick={savePatientAnamnesis}
                   disabled={savingAnamnesis}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
                 >
                   {savingAnamnesis ? "Salvando..." : "Salvar anamnese"}
                 </button>
@@ -5829,7 +5829,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             )}
 
             {anamnesisTemplates.filter(isTemplateActive).length === 0 && (
-              <div className="rounded-[1.15rem] border border-dashed border-[#d8eeee] bg-white p-8 text-center shadow-sm">
+              <div className="rounded-[1.15rem] border border-dashed border-[#e7dee5] bg-white p-8 text-center shadow-sm">
                 <h3 className="text-base font-black text-slate-800">
                   Nenhuma pergunta de anamnese ativa
                 </h3>
@@ -5842,10 +5842,10 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             {Object.entries(groupedAnamnesisTemplates).map(([category, templates]) => (
               <div
                 key={category}
-                className="rounded-[1.15rem] border border-[#d8eeee] bg-white p-3 shadow-sm md:p-5"
+                className="rounded-[1.15rem] border border-[#e7dee5] bg-white p-3 shadow-sm md:p-5"
               >
                 <div className="mb-4">
-                  <h3 className="text-sm font-black uppercase tracking-[0.16em] text-[#239d9a]">
+                  <h3 className="text-sm font-black uppercase tracking-[0.16em] text-[#5e2750]">
                     {category}
                   </h3>
                   <p className="mt-1 text-xs text-slate-500">
@@ -5881,7 +5881,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     return (
                       <div
                         key={template.id}
-                        className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3"
+                        className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3"
                       >
                         <label className="block text-sm font-bold text-slate-700">
                           {question}
@@ -5893,7 +5893,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             onChange={(event) =>
                               updateAnamnesisAnswer(template.id, event.target.value)
                             }
-                            className="mt-2 w-full rounded-2xl border border-[#d8eeee] bg-white p-3 text-sm outline-none focus:border-[#84d5d3]"
+                            className="mt-2 w-full rounded-2xl border border-[#e7dee5] bg-white p-3 text-sm outline-none focus:border-[#b48ca8]"
                           >
                             <option value="">Não respondido</option>
                             <option value="Sim">Sim</option>
@@ -5908,7 +5908,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                               updateAnamnesisAnswer(template.id, event.target.value)
                             }
                             placeholder="Digite a resposta"
-                            className="mt-2 min-h-[96px] w-full rounded-2xl border border-[#d8eeee] bg-white p-3 text-sm outline-none focus:border-[#84d5d3]"
+                            className="mt-2 min-h-[96px] w-full rounded-2xl border border-[#e7dee5] bg-white p-3 text-sm outline-none focus:border-[#b48ca8]"
                           />
                         )}
 
@@ -5918,7 +5918,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             onChange={(event) =>
                               updateAnamnesisAnswer(template.id, event.target.value)
                             }
-                            className="mt-2 w-full rounded-2xl border border-[#d8eeee] bg-white p-3 text-sm outline-none focus:border-[#84d5d3]"
+                            className="mt-2 w-full rounded-2xl border border-[#e7dee5] bg-white p-3 text-sm outline-none focus:border-[#b48ca8]"
                           >
                             <option value="">Selecione</option>
                             {options.map((option) => (
@@ -5936,7 +5936,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                               updateAnamnesisAnswer(template.id, event.target.value)
                             }
                             placeholder="Digite a resposta"
-                            className="mt-2 w-full rounded-2xl border border-[#d8eeee] bg-white p-3 text-sm outline-none focus:border-[#84d5d3]"
+                            className="mt-2 w-full rounded-2xl border border-[#e7dee5] bg-white p-3 text-sm outline-none focus:border-[#b48ca8]"
                           />
                         )}
                       </div>
@@ -5947,7 +5947,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             ))}
 
             {patientAnamnesisAnswers.length > 0 && (
-              <div className="rounded-[1.15rem] border border-[#d8eeee] bg-white p-3 shadow-sm md:p-5">
+              <div className="rounded-[1.15rem] border border-[#e7dee5] bg-white p-3 shadow-sm md:p-5">
                 <h3 className="text-base font-black text-slate-800">
                   Última anamnese salva
                 </h3>
@@ -5958,7 +5958,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     .map((answer) => (
                       <div
                         key={answer.id}
-                        className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3"
+                        className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3"
                       >
                         <div className="text-xs font-black uppercase tracking-[0.14em] text-slate-400">
                           {answer.category || "Geral"}
@@ -5975,7 +5975,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
             )}
 
-            <div className="rounded-[1.15rem] border border-[#d8eeee] bg-white p-3 shadow-sm md:p-5">
+            <div className="rounded-[1.15rem] border border-[#e7dee5] bg-white p-3 shadow-sm md:p-5">
               <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div>
                   <h3 className="text-base font-black text-slate-800">
@@ -5999,7 +5999,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
 
               {latestAnamnesisSignature && (
-                <div className="mt-4 rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3">
+                <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_260px] md:items-center">
                     <div>
                       <div className="text-xs font-black uppercase tracking-[0.14em] text-slate-400">
@@ -6016,7 +6016,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     <img
                       src={latestAnamnesisSignature.signature_image}
                       alt="Assinatura da anamnese"
-                      className="h-24 w-full rounded-xl border border-[#d8eeee] bg-white object-contain p-2"
+                      className="h-24 w-full rounded-xl border border-[#e7dee5] bg-white object-contain p-2"
                     />
                   </div>
                 </div>
@@ -6031,16 +6031,16 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     value={signedBy}
                     onChange={(event) => setSignedBy(event.target.value)}
                     placeholder="Paciente ou responsável"
-                    className="mt-2 w-full rounded-2xl border border-[#d8eeee] bg-[#fbffff] p-3 text-sm outline-none focus:border-[#84d5d3]"
+                    className="mt-2 w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm outline-none focus:border-[#b48ca8]"
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3 text-xs text-slate-500">
+                <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-xs text-slate-500">
                   Ao salvar, será registrada uma imagem da assinatura vinculada ao prontuário deste paciente.
                 </div>
               </div>
 
-              <div className="mt-4 overflow-hidden rounded-2xl border border-[#d8eeee] bg-white">
+              <div className="mt-4 overflow-hidden rounded-2xl border border-[#e7dee5] bg-white">
                 <canvas
                   ref={signatureCanvasRef}
                   width={900}
@@ -6060,7 +6060,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 <button
                   type="button"
                   onClick={clearAnamnesisSignature}
-                  className="rounded-xl border border-[#d8eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                  className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                 >
                   Limpar assinatura
                 </button>
@@ -6069,7 +6069,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   type="button"
                   onClick={saveAnamnesisSignature}
                   disabled={savingAnamnesisSignature}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
                 >
                   {savingAnamnesisSignature ? "Salvando..." : "Salvar assinatura"}
                 </button>
@@ -6080,7 +6080,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
         {activeTab === "tratamentos" && (
           <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.22fr)_minmax(520px,1fr)] gap-3">
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-3 shadow-sm md:p-3.5">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-3 shadow-sm md:p-3.5">
               <div className="mb-2.5 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 <div>
                   <h2 className="text-[15px] font-semibold text-slate-800">
@@ -6103,7 +6103,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
               <div className="space-y-2">
                 {activeTreatments.length === 0 && (
-                  <div className="rounded-2xl border border-dashed border-[#d8eeee] bg-[#fbffff] p-3.5 text-center">
+                  <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-3.5 text-center">
                     <p className="text-sm font-semibold text-slate-700">
                       Nenhum tratamento em andamento.
                     </p>
@@ -6134,10 +6134,10 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   return (
                     <div
                       key={treatment.id}
-                      className={`rounded-2xl border px-3 py-2.5 transition hover:border-[#bde8e7] md:px-3.5 ${
+                      className={`rounded-2xl border px-3 py-2.5 transition hover:border-[#d6c9d3] md:px-3.5 ${
                         treatment.status === "finalizado"
                           ? "border-slate-200 bg-slate-50 opacity-80"
-                          : "border-[#d9eeee] bg-white shadow-sm"
+                          : "border-[#e7dee5] bg-white shadow-sm"
                       }`}
                     >
                       <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
@@ -6193,7 +6193,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           <button
                             type="button"
                             onClick={() => openEditTreatmentModal(treatment)}
-                            className="rounded-xl border border-[#d9eeee] bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-[#f7ffff]"
+                            className="rounded-xl border border-[#e7dee5] bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-[#f7f5f7]"
                           >
                             Editar
                           </button>
@@ -6210,7 +6210,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           <button
                             type="button"
                             onClick={() => openEvolutionModal(treatment)}
-                            className="rounded-xl border border-[#d9eeee] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#239d9a] hover:bg-[#f7ffff]"
+                            className="rounded-xl border border-[#e7dee5] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#5e2750] hover:bg-[#f7f5f7]"
                           >
                             Evolução
                           </button>
@@ -6219,7 +6219,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             <button
                               type="button"
                               onClick={() => openFinalizeModal(treatment)}
-                              className="rounded-xl bg-[#239d9a] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm hover:brightness-95"
+                              className="rounded-xl bg-[#5e2750] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm hover:brightness-95"
                             >
                               Finalizar
                             </button>
@@ -6227,7 +6227,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         </div>
                       </div>
 
-                      <div className="mt-2 border-t border-[#edf7f7] pt-1.5">
+                      <div className="mt-2 border-t border-[#f0eaf0] pt-1.5">
                         {notesForTreatment.length === 0 ? (
                           <p className="text-xs text-slate-400">
                             Sem evolução registrada neste tratamento.
@@ -6241,7 +6241,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             {notesForTreatment.map((note) => (
                               <div
                                 key={note.id}
-                                className="rounded-xl border border-[#e3f2f2] bg-[#fbffff] p-2.5"
+                                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] p-2.5"
                               >
                                 <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
                                   {note.title && (
@@ -6273,7 +6273,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
             </div>
 
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-3 shadow-sm md:p-3.5">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-3 shadow-sm md:p-3.5">
               <div className="mb-2.5 flex items-start justify-between gap-2">
                 <div>
                   <h2 className="text-[15px] font-semibold text-slate-800">
@@ -6287,8 +6287,8 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
               <div className="max-h-[720px] overflow-y-auto pr-1.5">
                 {clinicalTimeline.length === 0 && (
-                  <div className="rounded-2xl border border-dashed border-[#d8eeee] bg-[#fbffff] p-4 text-center">
-                    <div className="mx-auto mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#eefafa] text-sm font-semibold text-[#239d9a]">
+                  <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-4 text-center">
+                    <div className="mx-auto mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#f2e8ef] text-sm font-semibold text-[#5e2750]">
                       +
                     </div>
                     <p className="text-sm font-semibold text-slate-700">
@@ -6306,12 +6306,12 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     className="relative pb-4 last:pb-0"
                   >
                     <div className="sticky top-0 z-10 mb-2 bg-white/90 py-1 backdrop-blur">
-                      <span className="inline-flex rounded-full border border-[#d9eeee] bg-[#f7ffff] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#239d9a] shadow-sm">
+                      <span className="inline-flex rounded-full border border-[#e7dee5] bg-[#f7f5f7] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] shadow-sm">
                         {group.dateLabel}
                       </span>
                     </div>
 
-                    <div className="relative space-y-2.5 pl-4 before:absolute before:left-[6px] before:top-1 before:h-[calc(100%-0.25rem)] before:w-px before:bg-[#d8eeee]">
+                    <div className="relative space-y-2.5 pl-4 before:absolute before:left-[6px] before:top-1 before:h-[calc(100%-0.25rem)] before:w-px before:bg-[#e7dee5]">
                       {group.items.map((item) => {
                         const lines = String(item.content || "")
                           .split("\n")
@@ -6367,9 +6367,9 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         return (
                           <article
                             key={item.id}
-                            className="group relative rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3 shadow-sm transition hover:border-[#bde8e7] hover:bg-white"
+                            className="group relative rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 shadow-sm transition hover:border-[#d6c9d3] hover:bg-white"
                           >
-                            <div className="absolute -left-[15px] top-4 h-3 w-3 rounded-full border-2 border-white bg-[#239d9a] shadow-sm ring-2 ring-[#c8eeee]" />
+                            <div className="absolute -left-[15px] top-4 h-3 w-3 rounded-full border-2 border-white bg-[#5e2750] shadow-sm ring-2 ring-[#e7dee5]" />
 
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0 flex-1">
@@ -6388,13 +6388,13 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                                 {!isFinished &&
                                   item.title &&
                                   item.title !== procedureLine && (
-                                    <p className="mt-1 text-xs font-normal text-[#239d9a]">
+                                    <p className="mt-1 text-xs font-normal text-[#5e2750]">
                                       {item.title}
                                     </p>
                                   )}
                               </div>
 
-                              <div className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-[#e8f5f5]">
+                              <div className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-[#eee9ed]">
                                 {item.date
                                   ? new Date(item.date).toLocaleTimeString(
                                       "pt-BR",
@@ -6408,7 +6408,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             </div>
 
                             {descriptionLines.length > 0 && (
-                              <div className="mt-2 rounded-xl border border-[#edf7f7] bg-white/70 p-2.5 text-[13px] leading-relaxed text-slate-600">
+                              <div className="mt-2 rounded-xl border border-[#f0eaf0] bg-white/70 p-2.5 text-[13px] leading-relaxed text-slate-600">
                                 {descriptionLines.map((line, index) => (
                                   <p key={`${item.id}-line-${index}`}>{line}</p>
                                 ))}
@@ -6418,7 +6418,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             {(professionalLine || dateLine) && (
                               <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-medium text-slate-500">
                                 {professionalLine && (
-                                  <span className="rounded-full bg-[#eefafa] px-2.5 py-1 text-[#239d9a]">
+                                  <span className="rounded-full bg-[#f2e8ef] px-2.5 py-1 text-[#5e2750]">
                                     {professionalLine.replace(
                                       /^profissional:\s*/i,
                                       "",
@@ -6445,7 +6445,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
         )}
 
         {activeTab === "agendamentos" && (
-          <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+          <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
             <h2 className="text-base font-bold text-slate-800 mb-3">
               Histórico de agendamentos
             </h2>
@@ -6492,13 +6492,13 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
         )}
 
         {activeTab === "orcamentos" && (
-          <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+          <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-base font-bold text-slate-800">Orçamentos</h2>
 
               <Link
                 href={`/pacientes/${params.id}/orcamento`}
-                className="text-[#239d9a] font-medium text-sm"
+                className="text-[#5e2750] font-medium text-sm"
               >
                 Gerenciar
               </Link>
@@ -6547,7 +6547,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
         {activeTab === "financeiro" && (
           <div className="space-y-4">
-            <div className="flex flex-col gap-3 rounded-[1.15rem] border border-[#d8eeee] bg-white p-3 shadow-sm md:flex-row md:items-center md:justify-between md:p-5">
+            <div className="flex flex-col gap-3 rounded-[1.15rem] border border-[#e7dee5] bg-white p-3 shadow-sm md:flex-row md:items-center md:justify-between md:p-5">
               <div>
                 <h2 className="text-base font-black text-slate-800">
                   Financeiro do paciente
@@ -6568,7 +6568,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white rounded-2xl border border-[#d8eeee] p-3 shadow-sm md:p-4">
+              <div className="bg-white rounded-2xl border border-[#e7dee5] p-3 shadow-sm md:p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] font-black text-slate-400">
                   Total lançado
                 </div>
@@ -6577,7 +6577,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#d8eeee] p-3 shadow-sm md:p-4">
+              <div className="bg-white rounded-2xl border border-[#e7dee5] p-3 shadow-sm md:p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] font-black text-slate-400">
                   Já pagou
                 </div>
@@ -6586,17 +6586,17 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#d8eeee] p-3 shadow-sm md:p-4">
+              <div className="bg-white rounded-2xl border border-[#e7dee5] p-3 shadow-sm md:p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] font-black text-slate-400">
                   Falta pagar
                 </div>
-                <div className="mt-2 text-2xl font-black text-[#239d9a]">
+                <div className="mt-2 text-2xl font-black text-[#5e2750]">
                   {formatCurrency(totalAbertoPaciente)}
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
               <h2 className="text-base font-bold text-slate-800 mb-4">
                 Débitos do paciente
               </h2>
@@ -6670,7 +6670,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             onClick={() =>
                               (window.location.href = `/print/recibo/${record.id}`)
                             }
-                            className="bg-[#eefafa] text-[#239d9a] px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em] border border-[#d8eeee] hover:bg-[#dff3f2]"
+                            className="bg-[#f2e8ef] text-[#5e2750] px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em] border border-[#e7dee5] hover:bg-[#eadde9]"
                           >
                             Imprimir recibo
                           </button>
@@ -6691,7 +6691,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
                             <button
                               onClick={() => openPaymentModal(record)}
-                              className="bg-[#239d9a] text-white px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em]"
+                              className="bg-[#5e2750] text-white px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em]"
                             >
                               Receber
                             </button>
@@ -6702,7 +6702,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           <button
                             type="button"
                             onClick={() => setDetailRecord(record)}
-                            className="bg-white text-[#239d9a] px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em] border border-[#d8eeee] hover:bg-[#eefafa]"
+                            className="bg-white text-[#5e2750] px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.12em] border border-[#e7dee5] hover:bg-[#f2e8ef]"
                           >
                             Editar pagamento
                           </button>
@@ -6726,7 +6726,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
         {activeTab === "prescricoes" && (
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5 xl:col-span-2">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5 xl:col-span-2">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-800">
@@ -6741,7 +6741,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 <button
                   type="button"
                   onClick={openPrescriptionModal}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-sm font-black text-white shadow-sm"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-sm font-black text-white shadow-sm"
                 >
                   Nova prescrição
                 </button>
@@ -6749,7 +6749,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
               <div className="space-y-3">
                 {prescriptionNotes.length === 0 && (
-                  <div className="rounded-xl border border-dashed border-[#d8eeee] bg-[#fbffff] p-5 text-center">
+                  <div className="rounded-xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center">
                     <p className="text-sm text-slate-500">
                       Nenhuma prescrição registrada para este paciente.
                     </p>
@@ -6767,7 +6767,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   return (
                     <div
                       key={note.id}
-                      className="rounded-2xl border border-[#d9eeee] bg-white p-4 shadow-sm"
+                      className="rounded-2xl border border-[#e7dee5] bg-white p-4 shadow-sm"
                     >
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div>
@@ -6813,7 +6813,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                                     : "simples",
                               )
                             }
-                            className="rounded-xl border border-[#d9eeee] bg-white px-3 py-2 text-xs font-bold text-[#239d9a] hover:bg-[#fbffff]"
+                            className="rounded-xl border border-[#e7dee5] bg-white px-3 py-2 text-xs font-bold text-[#5e2750] hover:bg-[#fcfafb]"
                           >
                             Imprimir
                           </button>
@@ -6830,7 +6830,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                                     : "simples",
                               )
                             }
-                            className="rounded-xl border border-[#d9eeee] bg-[#e9f8f7] px-3 py-2 text-xs font-bold text-[#0f766e] hover:bg-[#d8f3f1] disabled:opacity-60"
+                            className="rounded-xl border border-[#e7dee5] bg-[#f2e8ef] px-3 py-2 text-xs font-bold text-[#0f766e] hover:bg-[#f2e8ef] disabled:opacity-60"
                             disabled={savingPrescriptionPdf}
                           >
                             {savingPrescriptionPdf ? "Gerando..." : "Salvar PDF"}
@@ -6846,7 +6846,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         </div>
                       </div>
 
-                      <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-[#e3f2f2] bg-[#fbffff] p-3 text-sm leading-relaxed text-slate-700 font-sans">
+                      <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm leading-relaxed text-slate-700 font-sans">
                         {note.content}
                       </pre>
                     </div>
@@ -6855,7 +6855,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
             </div>
 
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-4 shadow-sm h-fit">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-4 shadow-sm h-fit">
               <h3 className="text-sm font-black text-slate-800">
                 Tipos disponíveis
               </h3>
@@ -6883,7 +6883,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-[#d8eeee] bg-[#fbffff] p-3">
+              <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-black text-slate-800">
@@ -6893,21 +6893,21 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       Revisões e retornos automáticos gerados pelas prescrições.
                     </p>
                   </div>
-                  <span className="rounded-full bg-white border border-[#d8eeee] px-2.5 py-1 text-[10px] font-black text-[#239d9a]">
+                  <span className="rounded-full bg-white border border-[#e7dee5] px-2.5 py-1 text-[10px] font-black text-[#5e2750]">
                     {pendingClinicalFollowups.length}
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-2">
                   {pendingClinicalFollowups.length === 0 ? (
-                    <p className="rounded-xl border border-dashed border-[#d8eeee] bg-white p-3 text-xs text-slate-500">
+                    <p className="rounded-xl border border-dashed border-[#e7dee5] bg-white p-3 text-xs text-slate-500">
                       Nenhum acompanhamento clínico pendente para este paciente.
                     </p>
                   ) : (
                     pendingClinicalFollowups.slice(0, 5).map((followup) => (
                       <div
                         key={followup.id}
-                        className="rounded-xl border border-[#d8eeee] bg-white p-3"
+                        className="rounded-xl border border-[#e7dee5] bg-white p-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -6947,7 +6947,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
         )}
 
         {activeTab === "linha_tempo" && (
-          <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+          <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
               <div>
                 <h2 className="text-base font-black text-slate-800">
@@ -6959,28 +6959,28 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </p>
               </div>
 
-              <span className="rounded-full bg-[#e8f7f6] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#239d9a]">
+              <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-black uppercase tracking-widest text-[#5e2750]">
                 {completeTimeline.length} registros
               </span>
             </div>
 
             {completeTimeline.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#d8eeee] bg-[#fbffff] p-8 text-center">
+              <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-8 text-center">
                 <p className="text-sm text-slate-500">
                   Nenhum evento encontrado para este paciente.
                 </p>
               </div>
             ) : (
               <div className="relative space-y-2.5 md:space-y-4">
-                <div className="absolute left-[15px] top-2 bottom-2 w-px bg-[#d8eeee]" />
+                <div className="absolute left-[15px] top-2 bottom-2 w-px bg-[#e7dee5]" />
 
                 {completeTimeline.map((event) => (
                   <div key={event.id} className="relative pl-8 md:pl-10">
-                    <div className="absolute left-0 top-4 flex h-6 w-6 items-center justify-center rounded-full border border-[#d8eeee] bg-white shadow-sm md:h-8 md:w-8">
-                      <div className="h-2.5 w-2.5 rounded-full bg-[#239d9a] md:h-3 md:w-3" />
+                    <div className="absolute left-0 top-4 flex h-6 w-6 items-center justify-center rounded-full border border-[#e7dee5] bg-white shadow-sm md:h-8 md:w-8">
+                      <div className="h-2.5 w-2.5 rounded-full bg-[#5e2750] md:h-3 md:w-3" />
                     </div>
 
-                    <div className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] p-3 shadow-sm md:p-4">
+                    <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 shadow-sm md:p-4">
                       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
@@ -6993,7 +6993,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             </span>
 
                             {event.status && (
-                              <span className="rounded-full bg-white border border-[#d8eeee] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                              <span className="rounded-full bg-white border border-[#e7dee5] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
                                 {event.status}
                               </span>
                             )}
@@ -7047,7 +7047,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
         {activeTab === "imagens_rx" && (
           <div className="space-y-4">
-            <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+            <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                   <h2 className="text-base font-black text-slate-800">
@@ -7060,7 +7060,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
 
                 <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-                  <label className="inline-flex w-full cursor-pointer items-center justify-center rounded-2xl bg-[#239d9a] px-5 py-3 text-sm font-black text-white shadow-sm hover:bg-[#1f8f8c] sm:w-auto">
+                  <label className="inline-flex w-full cursor-pointer items-center justify-center rounded-2xl bg-[#5e2750] px-5 py-3 text-sm font-black text-white shadow-sm hover:bg-[#2c001e] sm:w-auto">
                     {uploadingPatientFile ? "Enviando..." : "Tirar foto"}
                     <input
                       type="file"
@@ -7072,7 +7072,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     />
                   </label>
 
-                  <label className="inline-flex w-full cursor-pointer items-center justify-center rounded-2xl border border-[#d8eeee] bg-white px-5 py-3 text-sm font-black text-[#239d9a] shadow-sm hover:bg-[#eefafa] sm:w-auto">
+                  <label className="inline-flex w-full cursor-pointer items-center justify-center rounded-2xl border border-[#e7dee5] bg-white px-5 py-3 text-sm font-black text-[#5e2750] shadow-sm hover:bg-[#f2e8ef] sm:w-auto">
                     {uploadingPatientFile ? "Enviando..." : "Enviar arquivo"}
                     <input
                       type="file"
@@ -7087,8 +7087,8 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             </div>
 
             {patientFiles.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-dashed border-[#d8eeee] p-8 text-center shadow-sm">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-[#eefafa] text-2xl">
+              <div className="bg-white rounded-2xl border border-dashed border-[#e7dee5] p-8 text-center shadow-sm">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-[#f2e8ef] text-2xl">
                   🩻
                 </div>
                 <h3 className="mt-4 text-base font-black text-slate-800">
@@ -7104,12 +7104,12 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 {patientFiles.map((file) => (
                   <div
                     key={file.id}
-                    className="overflow-hidden rounded-2xl border border-[#d8eeee] bg-white shadow-sm"
+                    className="overflow-hidden rounded-2xl border border-[#e7dee5] bg-white shadow-sm"
                   >
                     <button
                       type="button"
                       onClick={() => setSelectedPatientFile(file)}
-                      className="block w-full bg-[#f7ffff] text-left"
+                      className="block w-full bg-[#f7f5f7] text-left"
                     >
                       {isImageFile(file) ? (
                         <img
@@ -7118,10 +7118,10 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           className="h-44 w-full object-cover md:h-48"
                         />
                       ) : (
-                        <div className="flex h-44 w-full items-center justify-center bg-[#eefafa] md:h-48">
+                        <div className="flex h-44 w-full items-center justify-center bg-[#f2e8ef] md:h-48">
                           <div className="text-center">
                             <div className="text-4xl">📄</div>
-                            <div className="mt-2 text-xs font-black uppercase tracking-widest text-[#239d9a]">
+                            <div className="mt-2 text-xs font-black uppercase tracking-widest text-[#5e2750]">
                               Documento/PDF
                             </div>
                           </div>
@@ -7145,7 +7145,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           href={file.file_url || "#"}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-xl border border-[#d8eeee] bg-[#fbffff] px-3 py-2 text-xs font-black text-[#239d9a] hover:bg-[#eefafa]"
+                          className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-xs font-black text-[#5e2750] hover:bg-[#f2e8ef]"
                         >
                           Abrir
                         </a>
@@ -7153,7 +7153,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         <button
                           type="button"
                           onClick={() => setSelectedPatientFile(file)}
-                          className="rounded-xl border border-[#d8eeee] bg-white px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-50"
+                          className="rounded-xl border border-[#e7dee5] bg-white px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-50"
                         >
                           Visualizar
                         </button>
@@ -7175,7 +7175,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
         )}
 
         {activeTab === "documentos" && (
-          <div className="bg-white rounded-[1.15rem] border border-[#d8eeee] p-2.5 shadow-sm md:p-5">
+          <div className="bg-white rounded-[1.15rem] border border-[#e7dee5] p-2.5 shadow-sm md:p-5">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
               <div>
                 <h2 className="text-base font-bold text-slate-800">
@@ -7193,9 +7193,9 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 onClick={() =>
                   (window.location.href = `/print/prontuario/${params.id}`)
                 }
-                className="text-left rounded-2xl border border-[#d8eeee] bg-[#fbffff] p-5 hover:bg-[#eefafa] transition"
+                className="text-left rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-5 hover:bg-[#f2e8ef] transition"
               >
-                <div className="text-sm font-black uppercase tracking-widest text-[#239d9a]">
+                <div className="text-sm font-black uppercase tracking-widest text-[#5e2750]">
                   Prontuário
                 </div>
                 <div className="mt-2 text-base font-bold text-slate-800">
@@ -7212,9 +7212,9 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 onClick={() =>
                   (window.location.href = `/print/termo/${params.id}`)
                 }
-                className="text-left rounded-2xl border border-[#bde8e7] bg-[#f7ffff] p-5 hover:bg-[#eefafa] transition"
+                className="text-left rounded-2xl border border-[#d6c9d3] bg-[#f7f5f7] p-5 hover:bg-[#f2e8ef] transition"
               >
-                <div className="text-sm font-black uppercase tracking-widest text-[#239d9a]">
+                <div className="text-sm font-black uppercase tracking-widest text-[#5e2750]">
                   Consentimento
                 </div>
                 <div className="mt-2 text-base font-bold text-slate-800">
@@ -7228,9 +7228,9 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
               <Link
                 href={`/pacientes/${params.id}/orcamento`}
-                className="text-left rounded-2xl border border-[#d8eeee] bg-[#fbffff] p-5 hover:bg-[#eefafa] transition"
+                className="text-left rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-5 hover:bg-[#f2e8ef] transition"
               >
-                <div className="text-sm font-black uppercase tracking-widest text-[#239d9a]">
+                <div className="text-sm font-black uppercase tracking-widest text-[#5e2750]">
                   Orçamento
                 </div>
                 <div className="mt-2 text-base font-bold text-slate-800">
@@ -7247,8 +7247,8 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {selectedPatientFile && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#d8eeee]">
-            <div className="flex items-center justify-between gap-3 border-b border-[#d8eeee] p-4">
+          <div className="w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#e7dee5]">
+            <div className="flex items-center justify-between gap-3 border-b border-[#e7dee5] p-4">
               <div className="min-w-0">
                 <h3 className="truncate text-base font-black text-slate-800">
                   {selectedPatientFile.file_name || "Arquivo do paciente"}
@@ -7261,13 +7261,13 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={() => setSelectedPatientFile(null)}
-                className="rounded-xl border border-[#d8eeee] bg-white px-4 py-2 text-sm font-black text-slate-600 hover:bg-slate-50"
+                className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-black text-slate-600 hover:bg-slate-50"
               >
                 Fechar
               </button>
             </div>
 
-            <div className="max-h-[76vh] overflow-auto bg-[#f8ffff] p-4">
+            <div className="max-h-[76vh] overflow-auto bg-[#f7f5f7] p-4">
               {isImageFile(selectedPatientFile) ? (
                 <img
                   src={selectedPatientFile.file_url || ""}
@@ -7275,7 +7275,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   className="mx-auto max-h-[72vh] max-w-full rounded-2xl object-contain shadow-sm"
                 />
               ) : (
-                <div className="rounded-2xl border border-[#d8eeee] bg-white p-8 text-center">
+                <div className="rounded-2xl border border-[#e7dee5] bg-white p-8 text-center">
                   <div className="text-5xl">📄</div>
                   <h4 className="mt-4 text-base font-black text-slate-800">
                     Visualização direta disponível em nova aba
@@ -7287,7 +7287,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     href={selectedPatientFile.file_url || "#"}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-5 inline-flex rounded-xl bg-[#239d9a] px-5 py-3 text-sm font-black text-white hover:bg-[#1f8f8c]"
+                    className="mt-5 inline-flex rounded-xl bg-[#5e2750] px-5 py-3 text-sm font-black text-white hover:bg-[#2c001e]"
                   >
                     Abrir arquivo
                   </a>
@@ -7300,7 +7300,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showEditPatientModal && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#d8eeee]">
+          <div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#e7dee5]">
             <div className="p-5 border-b flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-2xl font-bold text-slate-800">
@@ -7421,7 +7421,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#d8eeee] bg-[#fbffff] p-4">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                 <h4 className="font-bold text-slate-800 mb-3">Endereço</h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -7516,7 +7516,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     onChange={(e) =>
                       updatePatientForm("patient_source", e.target.value)
                     }
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   >
                     <option value="">Não informado</option>
                     <option value="Indicação">Indicação</option>
@@ -7543,7 +7543,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       updatePatientForm("referral_name", e.target.value)
                     }
                     placeholder="Nome de quem indicou, campanha ou anúncio"
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
 
@@ -7557,7 +7557,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       updatePatientForm("origin_city", e.target.value)
                     }
                     placeholder="Cidade"
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
 
@@ -7575,7 +7575,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     }
                     placeholder="SC"
                     maxLength={2}
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
 
@@ -7588,7 +7588,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     onChange={(e) =>
                       updatePatientForm("origin_region", e.target.value)
                     }
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   >
                     <option value="">Não informado</option>
                     <option value="Cidade">Da cidade</option>
@@ -7609,7 +7609,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       updatePatientForm("origin_notes", e.target.value)
                     }
                     placeholder="Detalhes da origem, indicação ou campanha"
-                    className="min-h-[90px] w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="min-h-[90px] w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
               </div>
@@ -7640,7 +7640,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={savePatientEdit}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm font-semibold disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm font-semibold disabled:opacity-60"
                 disabled={submittingPatientEdit}
               >
                 {submittingPatientEdit ? "Salvando..." : "Salvar alterações"}
@@ -7652,7 +7652,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {detailRecord && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#d8eeee] overflow-hidden">
+          <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#e7dee5] overflow-hidden">
             <div className="p-5 border-b flex items-center justify-between">
               <h3 className="text-xl font-bold text-slate-800">
                 Detalhes do débito
@@ -7749,7 +7749,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                           <button
                             type="button"
                             onClick={() => openEditPaymentModal(tx)}
-                            className="rounded-lg border border-[#d8eeee] bg-[#fbffff] px-2 py-1 text-[11px] font-bold text-[#239d9a] hover:bg-[#eefafa]"
+                            className="rounded-lg border border-[#e7dee5] bg-[#fcfafb] px-2 py-1 text-[11px] font-bold text-[#5e2750] hover:bg-[#f2e8ef]"
                           >
                             Editar
                           </button>
@@ -7772,7 +7772,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showEvolutionModal && selectedEvolutionTreatment && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#d8eeee] overflow-hidden">
+          <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#e7dee5] overflow-hidden">
             <div className="p-5 border-b">
               <h3 className="text-2xl font-bold text-slate-800">
                 Adicionar evolução
@@ -7857,7 +7857,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={confirmEvolution}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm disabled:opacity-60"
                 disabled={submittingEvolution}
               >
                 {submittingEvolution ? "Salvando..." : "Salvar evolução"}
@@ -7869,7 +7869,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showPrescriptionModal && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#d8eeee]">
+          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#e7dee5]">
             <div className="p-5 border-b flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
                 <h3 className="text-2xl font-bold text-slate-800">
@@ -7881,7 +7881,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </p>
               </div>
 
-              <span className="rounded-full bg-[#e9f8f7] px-3 py-1 text-xs font-black text-[#239d9a]">
+              <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-xs font-black text-[#5e2750]">
                 {patient?.name}
               </span>
             </div>
@@ -7935,7 +7935,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
 
               {prescriptionType !== "atestado" && (
-                <div className="rounded-2xl border border-[#d9eeee] bg-gradient-to-br from-[#fbffff] to-[#eef8f8] p-4">
+                <div className="rounded-2xl border border-[#e7dee5] bg-gradient-to-br from-[#fcfafb] to-[#eee9ed] p-4">
                   <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
                     <div>
                       <h4 className="text-sm font-black text-slate-700">
@@ -7978,14 +7978,14 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         setPrescriptionQuantity("");
                         setPrescriptionInstructions("");
                       }}
-                      className="rounded-xl border border-[#cce9e7] bg-white px-4 py-3 text-sm font-black text-slate-600 hover:bg-[#fbffff]"
+                      className="rounded-xl border border-[#d6c9d3] bg-white px-4 py-3 text-sm font-black text-slate-600 hover:bg-[#fcfafb]"
                     >
                       Limpar modelo
                     </button>
                   </div>
 
                   {selectedPrescriptionProtocol ? (
-                    <p className="mt-2 text-xs font-semibold text-[#239d9a]">
+                    <p className="mt-2 text-xs font-semibold text-[#5e2750]">
                       {PRESCRIPTION_PROTOCOLS.find((protocol) => protocol.id === selectedPrescriptionProtocol)?.description}
                     </p>
                   ) : null}
@@ -8121,7 +8121,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               )}
 
               {prescriptionType !== "atestado" && (
-                <div className="space-y-4 rounded-2xl border border-[#d9eeee] bg-white p-4">
+                <div className="space-y-4 rounded-2xl border border-[#e7dee5] bg-white p-4">
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div>
                       <h4 className="text-sm font-black text-slate-700">
@@ -8135,14 +8135,14 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     <button
                       type="button"
                       onClick={addMedicationItem}
-                      className="rounded-xl bg-[#239d9a] px-4 py-2 text-xs font-black text-white transition hover:bg-[#1f8f8c]"
+                      className="rounded-xl bg-[#5e2750] px-4 py-2 text-xs font-black text-white transition hover:bg-[#2c001e]"
                     >
                       + Adicionar medicamento
                     </button>
                   </div>
 
                   {additionalMedications.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-[#cce9e7] bg-[#fbffff] p-4 text-xs font-semibold text-slate-500">
+                    <div className="rounded-xl border border-dashed border-[#d6c9d3] bg-[#fcfafb] p-4 text-xs font-semibold text-slate-500">
                       Nenhum medicamento adicional incluído. Clique em adicionar para montar uma receita com mais de uma medicação.
                     </div>
                   ) : (
@@ -8160,7 +8160,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         return (
                           <div
                             key={item.id}
-                            className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4"
+                            className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4"
                           >
                             <div className="mb-4 flex items-center justify-between gap-3">
                               <div>
@@ -8370,7 +8370,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               )}
 
               {prescriptionType !== "atestado" && (
-                <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+                <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                   <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
                     <div>
                       <h4 className="text-sm font-black text-slate-700">
@@ -8388,7 +8388,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                         key={item.name}
                         type="button"
                         onClick={() => applyMedicationTemplate(item.name)}
-                        className="rounded-full border border-[#cce9e7] bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-[#239d9a] hover:bg-[#e9f8f7] hover:text-[#239d9a]"
+                        className="rounded-full border border-[#d6c9d3] bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-[#5e2750] hover:bg-[#f2e8ef] hover:text-[#5e2750]"
                       >
                         {item.name}
                         <span className="ml-1 font-medium text-slate-400">
@@ -8489,7 +8489,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={() => confirmPrescription("save")}
-                className="px-4 py-2 border border-[#d9eeee] bg-white text-[#239d9a] rounded-xl text-sm font-bold disabled:opacity-60"
+                className="px-4 py-2 border border-[#e7dee5] bg-white text-[#5e2750] rounded-xl text-sm font-bold disabled:opacity-60"
                 disabled={submittingPrescription}
               >
                 {submittingPrescription ? "Salvando..." : "Salvar no histórico"}
@@ -8498,7 +8498,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={() => confirmPrescription("pdf")}
-                className="px-4 py-2 border border-[#239d9a] bg-[#e9f8f7] text-[#0f766e] rounded-xl text-sm font-black disabled:opacity-60"
+                className="px-4 py-2 border border-[#5e2750] bg-[#f2e8ef] text-[#0f766e] rounded-xl text-sm font-black disabled:opacity-60"
                 disabled={submittingPrescription || savingPrescriptionPdf}
               >
                 {savingPrescriptionPdf ? "Gerando PDF..." : "Salvar PDF"}
@@ -8516,7 +8516,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={() => confirmPrescription("print")}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm font-black disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm font-black disabled:opacity-60"
                 disabled={submittingPrescription}
               >
                 {submittingPrescription ? "Salvando..." : "Salvar e imprimir"}
@@ -8528,7 +8528,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showEditTreatmentModal && selectedTreatmentForEdit && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#d8eeee]">
+          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#e7dee5]">
             <div className="p-5 border-b flex flex-col gap-1">
               <h3 className="text-xl font-black text-slate-800">
                 Editar tratamento
@@ -8682,7 +8682,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={saveTreatmentEdit}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm font-black disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm font-black disabled:opacity-60"
                 disabled={submittingTreatmentEdit}
               >
                 {submittingTreatmentEdit ? "Salvando..." : "Salvar tratamento"}
@@ -8694,7 +8694,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showFinalizeModal && selectedTreatment && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#d8eeee] overflow-hidden">
+          <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#e7dee5] overflow-hidden">
             <div className="p-5 border-b">
               <h3 className="text-2xl font-bold text-slate-800">
                 Finalizar tratamento
@@ -8740,7 +8740,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4 flex items-center justify-between gap-3">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-bold text-slate-700">
                     Abrir recebimento após finalizar
@@ -8757,7 +8757,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                     onChange={(e) => setFinalizeShouldReceive(e.target.checked)}
                     className="peer sr-only"
                   />
-                  <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-[#239d9a] peer-checked:after:translate-x-5" />
+                  <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-[#5e2750] peer-checked:after:translate-x-5" />
                 </label>
               </div>
             </div>
@@ -8775,7 +8775,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={confirmFinalizeTreatment}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm disabled:opacity-60"
                 disabled={submittingFinalize}
               >
                 {submittingFinalize ? "Finalizando..." : "Finalizar"}
@@ -8787,7 +8787,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showEditPaymentModal && selectedPaymentTransaction && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-[#d8eeee] overflow-hidden">
+          <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-[#e7dee5] overflow-hidden">
             <div className="p-5 border-b">
               <h3 className="text-xl font-bold text-slate-800">
                 Editar pagamento recebido
@@ -8940,7 +8940,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={confirmEditPayment}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm disabled:opacity-60"
                 disabled={submittingEditPayment}
               >
                 {submittingEditPayment ? "Salvando..." : "Salvar alterações"}
@@ -8952,7 +8952,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
 
       {showPaymentModal && selectedRecord && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-[#d8eeee] overflow-hidden">
+          <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-[#e7dee5] overflow-hidden">
             <div className="p-5 border-b">
               <h3 className="text-xl font-bold text-slate-800">
                 Receber receita de {patient.name}
@@ -9103,7 +9103,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               <button
                 type="button"
                 onClick={confirmPayment}
-                className="px-4 py-2 bg-[#239d9a] text-white rounded-xl text-sm disabled:opacity-60"
+                className="px-4 py-2 bg-[#5e2750] text-white rounded-xl text-sm disabled:opacity-60"
                 disabled={submittingPayment}
               >
                 {submittingPayment ? "Salvando..." : "Receber"}
