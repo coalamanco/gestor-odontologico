@@ -738,6 +738,12 @@ export default function AgendaPage() {
     });
   }, [miniCalendarDate]);
 
+  const navigateAgenda = (direction: -1 | 1) => {
+    const step = isMobileAgenda && mobileView === "day" ? 1 : 7;
+    setWeekBaseDate((prev) => addDays(prev, direction * step));
+    setShowMiniCalendar(false);
+  };
+
   const selectMiniCalendarDay = (selectedDate: Date) => {
     setWeekBaseDate(selectedDate);
     setMiniCalendarDate(selectedDate);
@@ -2060,7 +2066,7 @@ export default function AgendaPage() {
               Hoje
             </button>
 
-            <div className="hidden w-[250px] items-center gap-2 rounded-[1.35rem] border border-[#e7dee5] bg-white px-2 py-1.5 shadow-[0_6px_18px_rgba(94,39,80,0.06)] md:flex">
+            <div className="hidden min-w-0 w-[250px] shrink items-center gap-2 rounded-[1.35rem] border border-[#e7dee5] bg-white px-2 py-1.5 shadow-[0_6px_18px_rgba(94,39,80,0.06)] md:flex">
               <div
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white shadow-sm"
                 style={{ backgroundColor: selectedProfessionalColor }}
@@ -2083,7 +2089,9 @@ export default function AgendaPage() {
               </select>
             </div>
 
-            <div className="relative z-[300] hidden md:block">
+            <div className="relative z-[300] hidden shrink-0 md:block">
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => navigateAgenda(-1)} aria-label={"Semana anterior"} title={"Semana anterior"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
               <button
                 type="button"
                 onClick={() => {
@@ -2095,6 +2103,9 @@ export default function AgendaPage() {
               >
                 📅
               </button>
+
+                <button type="button" onClick={() => navigateAgenda(1)} aria-label={"Semana seguinte"} title={"Semana seguinte"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+              </div>
 
               {showMiniCalendar && (
                 <div className="absolute left-0 top-10 z-[9999] w-[292px] rounded-3xl border border-[#e7dee5] bg-white p-3 shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
@@ -2282,9 +2293,11 @@ export default function AgendaPage() {
           <button type="button" onClick={() => { setShowMiniCalendar(false); setMiniCalendarDate(weekBaseDate); setShowMobileAgendaSheet(true); }} className="h-9 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 text-[12px] font-medium text-[#5e2750] shadow-sm active:scale-[0.98]">⚙ Agenda</button>
         </div>
         <div className="mt-1 flex items-center justify-center gap-2 text-center">
+          <button type="button" onClick={() => navigateAgenda(-1)} aria-label={mobileView === "day" ? "Dia anterior" : "Semana anterior"} title={mobileView === "day" ? "Dia anterior" : "Semana anterior"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
           <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">{mobileView === "day" ? "Modo dia" : "Modo semana"}</span>
           <span className="h-1 w-1 rounded-full bg-slate-300" />
           <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">{new Date(weekBaseDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}</span>
+          <button type="button" onClick={() => navigateAgenda(1)} aria-label={mobileView === "day" ? "Dia seguinte" : "Semana seguinte"} title={mobileView === "day" ? "Dia seguinte" : "Semana seguinte"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
         </div>
       </div>
 
