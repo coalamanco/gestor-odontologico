@@ -303,7 +303,7 @@ export default function EstoquePage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col gap-6">
-        <div className="rounded-3xl border border-[#b6e3e2] bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#88d4d3] px-6 py-3 shadow-md">
+        <div className="rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-6 py-3 shadow-md">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="min-w-[220px]">
               <h1 className="text-xl font-black tracking-tight text-white md:text-2xl">
@@ -319,7 +319,7 @@ export default function EstoquePage() {
                 <PackageSearch className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <Input
                   placeholder="Digite o nome do produto"
-                  className="h-10 w-full rounded-2xl border-white/40 bg-white/95 pl-11 text-sm shadow-sm focus:ring-[#85d4d2]"
+                  className="h-10 w-full rounded-2xl border-white/40 bg-white/95 pl-11 text-sm shadow-sm focus:ring-[#925577]"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -338,7 +338,7 @@ export default function EstoquePage() {
                 </Button>
 
                 {exportMenuOpen && (
-                  <div className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-[#d9eeee] bg-white shadow-xl">
+                  <div className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-[#e7dee5] bg-white shadow-xl">
                     <button
                       onClick={() => {
                         setExportMenuOpen(false);
@@ -359,7 +359,7 @@ export default function EstoquePage() {
                         setExportMenuOpen(false);
                         exportPdf();
                       }}
-                      className="w-full border-t border-[#eef6f6] px-5 py-4 text-left transition-colors hover:bg-slate-50"
+                      className="w-full border-t border-[#eee9ed] px-5 py-4 text-left transition-colors hover:bg-slate-50"
                     >
                       <p className="text-xs font-black uppercase tracking-widest text-slate-800">
                         PDF
@@ -374,7 +374,7 @@ export default function EstoquePage() {
 
               <Button
                 onClick={() => setIsModalOpen(true)}
-                className="flex h-10 gap-2 rounded-xl bg-white px-4 text-xs font-black uppercase tracking-widest text-[#239d9a] shadow-sm hover:bg-cyan-50"
+                className="flex h-10 gap-2 rounded-xl bg-white px-4 text-xs font-black uppercase tracking-widest text-[#5e2750] shadow-sm hover:bg-cyan-50"
               >
                 <Plus size={16} />
                 Nova Entrada
@@ -383,13 +383,13 @@ export default function EstoquePage() {
           </div>
         </div>
 
-        <div className="flex gap-2 bg-white p-2 rounded-[2rem] shadow-sm border border-[#d9eeee] w-fit">
+        <div className="flex gap-2 bg-white p-2 rounded-[2rem] shadow-sm border border-[#e7dee5] w-fit">
           <button
             onClick={() => setTab("EM_ESTOQUE")}
             className={cn(
               "px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-[0.2em] transition-all",
               tab === "EM_ESTOQUE"
-                ? "bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#7ccfce] text-white shadow-sm"
+                ? "bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-white shadow-sm"
                 : "text-slate-400 hover:text-slate-600 hover:bg-slate-50"
             )}
           >
@@ -401,7 +401,7 @@ export default function EstoquePage() {
             className={cn(
               "px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-[0.2em] transition-all",
               tab === "HISTORICO"
-                ? "bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#7ccfce] text-white shadow-sm"
+                ? "bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-white shadow-sm"
                 : "text-slate-400 hover:text-slate-600 hover:bg-slate-50"
             )}
           >
@@ -412,8 +412,8 @@ export default function EstoquePage() {
 
       {tab === "EM_ESTOQUE" && (
         <div className="grid grid-cols-1 gap-8">
-          <Card className="border border-[#d9eeee] shadow-sm overflow-hidden">
-            <CardHeader className="bg-white border-b border-[#eef6f6] py-7 px-8">
+          <Card className="border border-[#e7dee5] shadow-sm overflow-hidden">
+            <CardHeader className="bg-white border-b border-[#eee9ed] py-7 px-8">
               <CardTitle className="text-xl font-black text-slate-800 tracking-tight">
                 Materiais em Estoque
               </CardTitle>
@@ -424,7 +424,7 @@ export default function EstoquePage() {
 
             <CardContent className="p-0">
               <Table>
-                <TableHeader className="bg-[#f7ffff]">
+                <TableHeader className="bg-[#f7f5f7]">
                   <TableRow className="hover:bg-transparent border-none">
                     <TableHead className="px-8">Produto</TableHead>
                     <TableHead>Categoria</TableHead>
@@ -454,7 +454,7 @@ export default function EstoquePage() {
                       return (
                         <TableRow
                           key={p.id}
-                          className="hover:bg-[#fbffff] transition-all duration-300 border-[#eef6f6]"
+                          className="hover:bg-[#fcfafb] transition-all duration-300 border-[#eee9ed]"
                         >
                           <TableCell className="px-8 py-5">
                             <span className="font-black text-slate-800 tracking-tight">
@@ -490,7 +490,7 @@ export default function EstoquePage() {
                                 size="icon"
                                 disabled={loading}
                                 onClick={() => adjustQuantidade(p, -1)}
-                                className="rounded-2xl bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-[#eef6f6]"
+                                className="rounded-2xl bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-[#eee9ed]"
                               >
                                 <Minus size={18} />
                               </Button>
@@ -500,7 +500,7 @@ export default function EstoquePage() {
                                 size="icon"
                                 disabled={loading}
                                 onClick={() => adjustQuantidade(p, +1)}
-                                className="rounded-2xl bg-slate-50 hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border border-[#eef6f6]"
+                                className="rounded-2xl bg-slate-50 hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border border-[#eee9ed]"
                               >
                                 <Plus size={18} />
                               </Button>
@@ -518,8 +518,8 @@ export default function EstoquePage() {
       )}
 
       {tab === "HISTORICO" && (
-        <Card className="border border-[#d9eeee] shadow-sm overflow-hidden">
-          <CardHeader className="bg-white border-b border-[#eef6f6] py-7 px-8">
+        <Card className="border border-[#e7dee5] shadow-sm overflow-hidden">
+          <CardHeader className="bg-white border-b border-[#eee9ed] py-7 px-8">
             <CardTitle className="text-xl font-black text-slate-800 tracking-tight">
               Histórico de Retiradas
             </CardTitle>
@@ -530,7 +530,7 @@ export default function EstoquePage() {
 
           <CardContent className="p-0">
             <Table>
-              <TableHeader className="bg-[#f7ffff]">
+              <TableHeader className="bg-[#f7f5f7]">
                 <TableRow className="hover:bg-transparent border-none">
                   <TableHead className="px-8">Data/Hora</TableHead>
                   <TableHead>Produto</TableHead>
@@ -558,7 +558,7 @@ export default function EstoquePage() {
                     .map((h) => (
                       <TableRow
                         key={h.id}
-                        className="hover:bg-[#fbffff] transition-all duration-300 border-[#eef6f6]"
+                        className="hover:bg-[#fcfafb] transition-all duration-300 border-[#eee9ed]"
                       >
                         <TableCell className="px-8 py-5 font-bold text-slate-600">
                           {new Date(h.created_at).toLocaleString("pt-BR")}
@@ -592,10 +592,10 @@ export default function EstoquePage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-300">
-          <Card className="w-full max-w-xl border border-[#d9eeee] shadow-2xl animate-in zoom-in-95 duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#eef6f6]">
+          <Card className="w-full max-w-xl border border-[#e7dee5] shadow-2xl animate-in zoom-in-95 duration-300">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-[#eee9ed]">
               <div>
-                <CardTitle className="text-[#239d9a]">Nova Entrada</CardTitle>
+                <CardTitle className="text-[#5e2750]">Nova Entrada</CardTitle>
                 <CardDescription>
                   Cadastre um novo material no estoque.
                 </CardDescription>
@@ -619,7 +619,7 @@ export default function EstoquePage() {
                   </label>
                   <Input
                     required
-                    className="rounded-xl h-12 border-[#d9eeee]"
+                    className="rounded-xl h-12 border-[#e7dee5]"
                     value={newProduto.name}
                     onChange={(e) =>
                       setNewProduto((p) => ({ ...p, name: e.target.value }))
@@ -634,7 +634,7 @@ export default function EstoquePage() {
                       Categoria
                     </label>
                     <Input
-                      className="rounded-xl h-12 border-[#d9eeee]"
+                      className="rounded-xl h-12 border-[#e7dee5]"
                       value={newProduto.category}
                       onChange={(e) =>
                         setNewProduto((p) => ({ ...p, category: e.target.value }))
@@ -650,7 +650,7 @@ export default function EstoquePage() {
                     <Input
                       type="number"
                       min={0}
-                      className="rounded-xl h-12 border-[#d9eeee]"
+                      className="rounded-xl h-12 border-[#e7dee5]"
                       value={newProduto.min_stock}
                       onChange={(e) =>
                         setNewProduto((p) => ({
@@ -669,7 +669,7 @@ export default function EstoquePage() {
                   <Input
                     type="number"
                     min={0}
-                    className="rounded-xl h-12 border-[#d9eeee]"
+                    className="rounded-xl h-12 border-[#e7dee5]"
                     value={newProduto.quantity}
                     onChange={(e) =>
                       setNewProduto((p) => ({
@@ -684,7 +684,7 @@ export default function EstoquePage() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="flex-1 rounded-xl h-12 font-bold border-[#d9eeee]"
+                    className="flex-1 rounded-xl h-12 font-bold border-[#e7dee5]"
                     onClick={() => setIsModalOpen(false)}
                   >
                     Cancelar
@@ -692,7 +692,7 @@ export default function EstoquePage() {
 
                   <Button
                     type="submit"
-                    className="flex-1 bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#7ccfce] text-white rounded-xl h-12 font-bold shadow-sm"
+                    className="flex-1 bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-white rounded-xl h-12 font-bold shadow-sm"
                     disabled={loading}
                   >
                     {loading ? "Salvando..." : "Confirmar Entrada"}
