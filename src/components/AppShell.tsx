@@ -65,7 +65,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-slate-50">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -94,7 +94,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <div className="h-10 w-10 shrink-0" />
         </header>
 
-        <div className={`${pathname.startsWith("/print/") || pathname === "/agenda" ? "" : "clinic-workspace"} min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 md:pb-0`}>
+        <div className={`${pathname.startsWith("/print/") || pathname === "/agenda" ? "" : "clinic-workspace"} min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0`}>
           {children}
         </div>
       </main>

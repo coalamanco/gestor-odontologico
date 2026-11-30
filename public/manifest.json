@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7ffff",
-  "theme_color": "#239d9a",
+  "background_color": "#f7f5f7",
+  "theme_color": "#5e2750",
   "lang": "pt-BR",
   "categories": ["business", "medical", "productivity"],
   "icons": [

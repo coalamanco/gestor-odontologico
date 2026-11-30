@@ -292,7 +292,7 @@ export default function Sidebar({
         />
       </aside>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#e7dee5] bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#e7dee5] bg-[#5e2750] px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden">
         <div className="grid grid-cols-5">
           {mainMobileMenu.map((item) => {
             const active = isActiveRoute(pathname, item.href);
@@ -302,13 +302,13 @@ export default function Sidebar({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-semibold ${
-                  active ? "text-[#5e2750]" : "text-slate-500"
+                className={`flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[10px] font-semibold ${
+                  active ? "text-white" : "text-white/75"
                 }`}
               >
                 <span
                   className={`flex h-7.5 w-7.5 items-center justify-center rounded-2xl ${
-                    active ? "bg-[#f2e8ef]" : "bg-transparent"
+                    active ? "bg-white/20" : "bg-transparent"
                   }`}
                 >
                   <Icon size={16} />
