@@ -133,16 +133,16 @@ export default function ComunicadoMassaPage() {
   }
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-3 pb-28 sm:p-5 md:pb-10">
+    <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-28 sm:p-5 md:pb-10">
       <div className="mx-auto max-w-6xl space-y-4">
-        <section className="overflow-hidden rounded-[1.5rem] border border-[#bde4e3] bg-white shadow-sm">
-          <div className="relative bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] px-5 py-5 text-white">
+        <section className="overflow-hidden rounded-[1.5rem] border border-[#d6c9d3] bg-white shadow-sm">
+          <div className="relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white">
             <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
-            <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-cyan-200/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-[#d6c9d3]/20 blur-3xl" />
 
             <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
-                <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-50/90">
+                <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#fcfafb]/90">
                   Campanhas inteligentes
                 </div>
 
@@ -150,7 +150,7 @@ export default function ComunicadoMassaPage() {
                   Comunicado em Massa
                 </h1>
 
-                <p className="mt-1 max-w-3xl text-sm font-medium leading-6 text-cyan-50/90">
+                <p className="mt-1 max-w-3xl text-sm font-medium leading-6 text-[#fcfafb]/90">
                   Envie uma mensagem manual para todos os pacientes com telefone cadastrado.
                   Ideal para aviso de fechamento, recesso, feriados e comunicados gerais.
                 </p>
@@ -164,9 +164,9 @@ export default function ComunicadoMassaPage() {
         </section>
 
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm">
             <div className="mb-4 flex items-start gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
                 <Megaphone size={22} />
               </div>
 
@@ -190,7 +190,7 @@ export default function ComunicadoMassaPage() {
                 <input
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#239d9a] focus:ring-4 focus:ring-cyan-100"
+                  className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#5e2750] focus:ring-4 focus:ring-[#f2e8ef]"
                   placeholder="Ex: Aviso de fechamento"
                 />
               </label>
@@ -206,7 +206,7 @@ export default function ComunicadoMassaPage() {
                       key={template.label}
                       type="button"
                       onClick={() => setMessage(template.value)}
-                      className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-xs font-black text-slate-600 transition hover:bg-white hover:text-[#239d9a]"
+                      className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-xs font-black text-slate-600 transition hover:bg-white hover:text-[#5e2750]"
                     >
                       {template.label}
                     </button>
@@ -223,7 +223,7 @@ export default function ComunicadoMassaPage() {
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   rows={9}
-                  className="w-full resize-none rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-4 py-3 text-sm font-semibold leading-6 text-slate-700 outline-none transition focus:border-[#239d9a] focus:ring-4 focus:ring-cyan-100"
+                  className="w-full resize-none rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-4 py-3 text-sm font-semibold leading-6 text-slate-700 outline-none transition focus:border-[#5e2750] focus:ring-4 focus:ring-[#f2e8ef]"
                   placeholder="Digite a mensagem que será enviada aos pacientes..."
                 />
 
@@ -262,7 +262,7 @@ export default function ComunicadoMassaPage() {
                   type="button"
                   onClick={handlePreview}
                   disabled={loadingPreview || messageLength < 10}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#d9eeee] bg-white px-4 py-3 text-sm font-black text-[#239d9a] transition hover:bg-[#f2fcfc] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#e7dee5] bg-white px-4 py-3 text-sm font-black text-[#5e2750] transition hover:bg-[#f7f5f7] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loadingPreview ? (
                     <Loader2 className="animate-spin" size={18} />
@@ -276,7 +276,7 @@ export default function ComunicadoMassaPage() {
                   type="button"
                   onClick={handleSend}
                   disabled={!canSend || sending}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#239d9a] px-4 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[#1f8d8a] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#5e2750] px-4 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[#2c001e] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {sending ? (
                     <Loader2 className="animate-spin" size={18} />
@@ -290,7 +290,7 @@ export default function ComunicadoMassaPage() {
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-start gap-3">
                 <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-700">
                   <ShieldCheck size={22} />
@@ -323,13 +323,13 @@ export default function ComunicadoMassaPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-800">
-                <MessageCircle size={18} className="text-[#239d9a]" />
+                <MessageCircle size={18} className="text-[#5e2750]" />
                 Prévia da mensagem
               </div>
 
-              <div className="whitespace-pre-wrap rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4 text-sm font-semibold leading-6 text-slate-700">
+              <div className="whitespace-pre-wrap rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4 text-sm font-semibold leading-6 text-slate-700">
                 {previewText}
               </div>
             </div>

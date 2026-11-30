@@ -342,7 +342,7 @@ export default function FinanceiroPage() {
     }
 
     if (analysis.futureBalance > 0) {
-      return "border-l-4 border-l-cyan-200 bg-cyan-50/20 hover:bg-cyan-50/40";
+      return "border-l-4 border-l-cyan-200 bg-[#fcfafb]/20 hover:bg-[#fcfafb]/40";
     }
 
     if (analysis.visualStatus === "pago") {
@@ -449,7 +449,7 @@ export default function FinanceiroPage() {
     }
 
     if (v === "simples") {
-      return "bg-cyan-50 text-cyan-700 border border-cyan-200";
+      return "bg-[#fcfafb] text-[#5e2750] border border-[#d6c9d3]";
     }
 
     return "bg-slate-50 text-slate-500 border border-slate-200";
@@ -1962,19 +1962,19 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-cyan-100 bg-cyan-50 p-3">
-            <div className="mb-3 flex items-center gap-2 text-cyan-700">
+          <div className="rounded-3xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#5e2750]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 60 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-cyan-700">
+            <p className="text-xl font-semibold text-[#5e2750]">
               {formatCurrency(financialPrediction.net60)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-cyan-700">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#5e2750]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable60)}</span>
@@ -2192,11 +2192,11 @@ export default function FinanceiroPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-cyan-100 bg-cyan-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-700">
+          <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
               Recibos
             </p>
-            <p className="mt-2 text-[15px] font-semibold text-cyan-700">
+            <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
               {intelligentSummary.recibosPendentes}
             </p>
           </div>
@@ -2293,11 +2293,11 @@ export default function FinanceiroPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-cyan-100 bg-cyan-50/50 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-700">
+            <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
                 Simples
               </p>
-              <p className="mt-2 text-[15px] font-semibold text-cyan-700">
+              <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
                 {receiptSummary.simples}
               </p>
             </div>
@@ -2452,7 +2452,7 @@ export default function FinanceiroPage() {
                     <TableCell className="text-sm font-semibold text-red-600">
                       {formatCurrency(r.overdueBalance)}
                     </TableCell>
-                    <TableCell className="text-sm font-semibold text-cyan-700">
+                    <TableCell className="text-sm font-semibold text-[#5e2750]">
                       {formatCurrency(r.futureBalance + r.dueTodayBalance)}
                     </TableCell>
                     <TableCell className="px-4 text-right text-sm font-semibold text-[#5e2750]">
@@ -2614,7 +2614,7 @@ export default function FinanceiroPage() {
                             </div>
                           )}
                           {getFinancialRecordAnalysis(t).futureBalance > 0 && getFinancialRecordAnalysis(t).overdueBalance <= 0 && (
-                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-600">
+                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750]">
                               A vencer
                             </div>
                           )}

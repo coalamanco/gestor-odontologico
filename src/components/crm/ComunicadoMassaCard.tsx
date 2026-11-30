@@ -7,11 +7,11 @@ export default function ComunicadoMassaCard() {
   return (
     <Link
       href="/crm/campanhas/comunicado"
-      className="group block overflow-hidden rounded-[1.35rem] border border-[#bde4e3] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group block overflow-hidden rounded-[1.35rem] border border-[#d6c9d3] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-4">
-          <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a] transition group-hover:bg-[#239d9a] group-hover:text-white">
+          <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750] transition group-hover:bg-[#5e2750] group-hover:text-white">
             <Megaphone size={24} />
           </div>
 
@@ -30,25 +30,25 @@ export default function ComunicadoMassaCard() {
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="flex items-center gap-2 rounded-xl bg-[#fbffff] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#d9eeee]">
-                <Users size={15} className="text-[#239d9a]" />
+              <div className="flex items-center gap-2 rounded-xl bg-[#fcfafb] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#e7dee5]">
+                <Users size={15} className="text-[#5e2750]" />
                 Todos os pacientes
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl bg-[#fbffff] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#d9eeee]">
+              <div className="flex items-center gap-2 rounded-xl bg-[#fcfafb] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#e7dee5]">
                 <ShieldCheck size={15} className="text-emerald-600" />
                 Confirmação manual
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl bg-[#fbffff] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#d9eeee]">
-                <Send size={15} className="text-cyan-600" />
+              <div className="flex items-center gap-2 rounded-xl bg-[#fcfafb] px-3 py-2 text-xs font-black text-slate-600 ring-1 ring-[#e7dee5]">
+                <Send size={15} className="text-[#5e2750]" />
                 Envio gradual
               </div>
             </div>
           </div>
         </div>
 
-        <div className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-[#239d9a] px-4 py-3 text-sm font-black text-white shadow-sm transition group-hover:bg-[#1f8d8a]">
+        <div className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-[#5e2750] px-4 py-3 text-sm font-black text-white shadow-sm transition group-hover:bg-[#2c001e]">
           Abrir comunicado
         </div>
       </div>
