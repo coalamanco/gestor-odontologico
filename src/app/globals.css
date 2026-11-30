@@ -22,7 +22,7 @@
       variáveis em vez de cores fixas espalhadas em cada tela.
     */
 
-    --background: 190 45% 98%;
+    --background: 312 12% 96%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -31,43 +31,43 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 178 64% 38%;
+    --primary: 315 41% 26%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 184 48% 94%;
-    --secondary-foreground: 185 60% 18%;
+    --secondary: 315 19% 94%;
+    --secondary-foreground: 315 41% 22%;
 
-    --muted: 190 35% 95%;
+    --muted: 315 12% 95%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 184 60% 92%;
-    --accent-foreground: 185 60% 22%;
+    --accent: 315 23% 92%;
+    --accent-foreground: 315 41% 26%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 184 35% 88%;
-    --input: 184 35% 88%;
-    --ring: 178 64% 38%;
+    --border: 315 15% 88%;
+    --input: 315 15% 88%;
+    --ring: 315 41% 26%;
 
     --radius: 1.1rem;
 
     /* Cores principais do gestor */
-    --clinic-primary: #239d9a;
-    --clinic-primary-dark: #1f8f8c;
-    --clinic-primary-light: #46c1bf;
-    --clinic-primary-extra-light: #9be4e1;
-    --clinic-primary-soft: #eefafa;
-    --clinic-primary-softer: #f7ffff;
+    --clinic-primary: #5e2750;
+    --clinic-primary-dark: #2c001e;
+    --clinic-primary-light: #772953;
+    --clinic-primary-extra-light: #9f6986;
+    --clinic-primary-soft: #f2e8ef;
+    --clinic-primary-softer: #f7f5f7;
 
     /* Superfícies */
-    --clinic-bg: #f7ffff;
-    --clinic-bg-middle: #f4fbfb;
-    --clinic-bg-end: #eef8f8;
+    --clinic-bg: #f7f5f7;
+    --clinic-bg-middle: #f5f1f4;
+    --clinic-bg-end: #eee9ed;
     --clinic-surface: #ffffff;
-    --clinic-surface-soft: #fbffff;
-    --clinic-border: #d9eeee;
-    --clinic-border-strong: #bfe9e8;
+    --clinic-surface-soft: #fcfafb;
+    --clinic-border: #e7dee5;
+    --clinic-border-strong: #d6c9d3;
 
     /* Textos */
     --clinic-text: #0f172a;
@@ -81,9 +81,9 @@
     --premium-radius-lg: 30px;
 
     /* Sombras */
-    --premium-shadow-soft: 0 6px 18px rgba(35, 157, 154, 0.05);
-    --premium-shadow-card: 0 8px 24px rgba(35, 157, 154, 0.06);
-    --premium-shadow-header: 0 14px 34px rgba(35, 157, 154, 0.14);
+    --premium-shadow-soft: 0 6px 18px rgba(94, 39, 80, 0.05);
+    --premium-shadow-card: 0 8px 24px rgba(94, 39, 80, 0.06);
+    --premium-shadow-header: 0 14px 34px rgba(94, 39, 80, 0.14);
 
     /* Gradientes */
     --clinic-page-gradient: linear-gradient(
@@ -97,14 +97,14 @@
       90deg,
       var(--clinic-primary) 0%,
       var(--clinic-primary-light) 52%,
-      var(--clinic-primary-extra-light) 100%
+      #772953 100%
     );
 
     --clinic-gradient-diagonal: linear-gradient(
       135deg,
       var(--clinic-primary) 0%,
       var(--clinic-primary-light) 52%,
-      var(--clinic-primary-extra-light) 100%
+      #772953 100%
     );
   }
 
@@ -118,7 +118,7 @@
     --popover: 222 47% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 178 64% 45%;
+    --primary: 315 36% 65%;
     --primary-foreground: 222 47% 8%;
 
     --secondary: 217 33% 18%;
@@ -127,30 +127,30 @@
     --muted: 217 33% 18%;
     --muted-foreground: 215 20% 70%;
 
-    --accent: 180 35% 18%;
-    --accent-foreground: 180 55% 86%;
+    --accent: 315 35% 18%;
+    --accent-foreground: 315 35% 86%;
 
     --destructive: 0 63% 40%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 217 33% 20%;
     --input: 217 33% 20%;
-    --ring: 178 64% 45%;
+    --ring: 315 36% 65%;
 
-    --clinic-primary: #2dd4cf;
-    --clinic-primary-dark: #0f766e;
-    --clinic-primary-light: #5eead4;
-    --clinic-primary-extra-light: #99f6e4;
-    --clinic-primary-soft: #0f2f31;
-    --clinic-primary-softer: #071819;
+    --clinic-primary: #bb94a9;
+    --clinic-primary-dark: #772953;
+    --clinic-primary-light: #d6becb;
+    --clinic-primary-extra-light: #eadde9;
+    --clinic-primary-soft: #412039;
+    --clinic-primary-softer: #20121c;
 
-    --clinic-bg: #071819;
-    --clinic-bg-middle: #092325;
-    --clinic-bg-end: #0f2f31;
+    --clinic-bg: #20121c;
+    --clinic-bg-middle: #2c1927;
+    --clinic-bg-end: #412039;
     --clinic-surface: #0f172a;
     --clinic-surface-soft: #111827;
-    --clinic-border: #1f3f42;
-    --clinic-border-strong: #286468;
+    --clinic-border: #50364b;
+    --clinic-border-strong: #77536e;
 
     --clinic-text: #f8fafc;
     --clinic-text-soft: #e2e8f0;
@@ -170,16 +170,16 @@
 
     --clinic-gradient: linear-gradient(
       90deg,
-      var(--clinic-primary-dark) 0%,
-      var(--clinic-primary) 52%,
-      var(--clinic-primary-light) 100%
+      #2c001e 0%,
+      #5e2750 52%,
+      #772953 100%
     );
 
     --clinic-gradient-diagonal: linear-gradient(
       135deg,
-      var(--clinic-primary-dark) 0%,
-      var(--clinic-primary) 52%,
-      var(--clinic-primary-light) 100%
+      #2c001e 0%,
+      #5e2750 52%,
+      #772953 100%
     );
   }
 
@@ -313,6 +313,18 @@
     transition: 0.2s ease;
   }
 
+  .dark .premium-button,
+  .dark .btn-primary {
+    background: #772953;
+  }
+
+  .dark .premium-button:hover,
+  .dark .btn-primary:hover {
+    background: #5e2750;
+  }
+
+  .dark .premium-badge-primary { color: var(--clinic-primary-light); }
+
   .premium-button:hover {
     background: var(--clinic-primary-dark);
   }
@@ -356,7 +368,7 @@
     font-size: 0.78rem;
     font-weight: 800;
     color: #ffffff;
-    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 8px 22px rgba(94, 39, 80, 0.12);
     backdrop-filter: blur(10px);
     transition: 0.2s ease;
   }
@@ -378,12 +390,12 @@
     font-size: 0.78rem;
     font-weight: 800;
     color: var(--clinic-primary);
-    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 8px 22px rgba(94, 39, 80, 0.12);
     transition: 0.2s ease;
   }
 
   .premium-button-header-light:hover {
-    background: #f8ffff;
+    background: #faf6f9;
   }
 
   .premium-input {
