@@ -62,11 +62,11 @@ function formatCurrency(value: number) {
 }
 
 const CHART_COLORS = [
-  "#239d9a",
-  "#3dbdb9",
-  "#7bd6d3",
-  "#a7e5e3",
-  "#d7f5f4",
+  "#5e2750",
+  "#772953",
+  "#925577",
+  "#b48ca8",
+  "#d6c9d3",
 ];
 
 export default function ExecutiveCharts({
@@ -157,12 +157,12 @@ export default function ExecutiveCharts({
             <AreaChart data={safeRevenueData}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#239d9a" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#239d9a" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#5e2750" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#5e2750" stopOpacity={0} />
                 </linearGradient>
               </defs>
 
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee9ed" />
               <XAxis dataKey="month" tick={{ fontSize: 12 }} stroke="#94a3b8" />
               <YAxis
                 tickFormatter={(value) => `R$ ${Math.round(Number(value) / 1000)}k`}
@@ -174,7 +174,7 @@ export default function ExecutiveCharts({
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#239d9a"
+                stroke="#5e2750"
                 fillOpacity={1}
                 fill="url(#colorRevenue)"
                 strokeWidth={4}
@@ -198,12 +198,12 @@ export default function ExecutiveCharts({
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={safeConversionData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee9ed" />
               <XAxis dataKey="label" tick={{ fontSize: 12 }} stroke="#94a3b8" />
               <YAxis tick={{ fontSize: 12 }} stroke="#94a3b8" />
-              <Tooltip />
+              <Tooltip formatter={(value) => `${value}%`} cursor={{ fill: "#f2e8ef" }} />
 
-              <Bar dataKey="value" radius={[12, 12, 0, 0]}>
+              <Bar name="Percentual" dataKey="value" radius={[12, 12, 0, 0]}>
                 {safeConversionData.map((_, index) => (
                   <Cell
                     key={`conversion-cell-${index}`}
@@ -224,13 +224,13 @@ export default function ExecutiveCharts({
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={safeScheduleData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee9ed" />
               <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="#94a3b8" />
               <YAxis tick={{ fontSize: 12 }} stroke="#94a3b8" />
               <Tooltip />
 
-              <Bar dataKey="occupied" stackId="a" fill="#239d9a" radius={[10, 10, 0, 0]} />
-              <Bar dataKey="available" stackId="a" fill="#d9eeee" radius={[10, 10, 0, 0]} />
+              <Bar name="Ocupado" dataKey="occupied" stackId="a" fill="#5e2750" radius={[10, 10, 0, 0]} />
+              <Bar name="Disponível" dataKey="available" stackId="a" fill="#eadde9" radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>

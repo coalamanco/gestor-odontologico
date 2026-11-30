@@ -68,7 +68,7 @@ export default function ExecutiveMarketingCenter({
         </div>
       </div>
 
-      <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <MarketingKpi
           icon={<Users size={18} />}
           label="Pacientes com origem"
@@ -102,9 +102,9 @@ export default function ExecutiveMarketingCenter({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.4fr_0.9fr]">
-        <div className="premium-card-soft p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="grid grid-cols-1 gap-4 ">
+        <div className="premium-card-soft min-w-0 p-3 sm:p-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-black text-[var(--clinic-text)]">
                 Ranking de canais
@@ -123,7 +123,7 @@ export default function ExecutiveMarketingCenter({
             {safeSources.slice(0, 8).map((item) => (
               <div
                 key={item.source}
-                className="grid grid-cols-1 gap-3 rounded-2xl bg-white p-4 ring-1 ring-[var(--clinic-border)] md:grid-cols-4 md:items-center"
+                className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 rounded-2xl bg-white p-3 ring-1 ring-[var(--clinic-border)]"
               >
                 <MarketingColumn label="Origem" value={item.source} />
                 <MarketingColumn label="Pacientes" value={item.patients} />
@@ -189,14 +189,14 @@ function MarketingKpi({
   description: string;
 }) {
   return (
-    <div className="premium-kpi min-h-[150px]">
+    <div className="premium-kpi min-w-0 min-h-[150px]">
       <div className="mb-3 inline-flex rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
         {icon}
       </div>
 
       <p className="premium-kpi-label">{label}</p>
 
-      <p className="mt-2 text-xl font-black text-[var(--clinic-text)]">
+      <p className="mt-2 break-words text-lg font-black text-[var(--clinic-text)]">
         {value}
       </p>
 
@@ -217,11 +217,11 @@ function MarketingColumn({
   valueClassName?: string;
 }) {
   return (
-    <div>
-      <p className="text-xs font-black uppercase tracking-widest text-[var(--clinic-muted)]">
+    <div className="min-w-0">
+      <p className="break-words text-[10px] font-bold uppercase tracking-wide text-[var(--clinic-muted)]">
         {label}
       </p>
-      <p className={`font-black ${valueClassName}`}>{value}</p>
+      <p className={`mt-1 break-words text-sm font-bold leading-snug ${valueClassName}`}>{value}</p>
     </div>
   );
 }
@@ -234,7 +234,7 @@ function InsightLine({
   value: string | number;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/85 px-4 py-3 ring-1 ring-white/80">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/85 px-4 py-3 ring-1 ring-white/80">
       <span className="text-sm font-bold text-[var(--clinic-primary-dark)]">
         {label}
       </span>
