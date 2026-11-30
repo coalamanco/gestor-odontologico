@@ -353,7 +353,7 @@ export default function CrmPage() {
   const stats = [
     { title: "Sem retorno", value: returnRows.length, description: `${daysThreshold}+ dias sem nova consulta`, icon: CalendarClock, filter: "retorno" as CrmFilter, tone: "text-amber-600 bg-amber-50/70 border-amber-100" },
     { title: "Aniversariantes", value: birthdayRows.length, description: "Pacientes do mês", icon: Cake, filter: "aniversariantes" as CrmFilter, tone: "text-rose-500 bg-rose-50/70 border-rose-100" },
-    { title: "Orçamentos pendentes", value: openBudgetRows.length, description: formatCurrency(openBudgetRows.reduce((acc, row) => acc + Number(row.openBudgetTotal || 0), 0)), icon: FileText, filter: "orcamentos" as CrmFilter, tone: "text-[#239d9a] bg-[#eefafa] border-[#bde8e7]" },
+    { title: "Orçamentos pendentes", value: openBudgetRows.length, description: formatCurrency(openBudgetRows.reduce((acc, row) => acc + Number(row.openBudgetTotal || 0), 0)), icon: FileText, filter: "orcamentos" as CrmFilter, tone: "text-[#5e2750] bg-[#f2e8ef] border-[#d6c9d3]" },
     { title: "Tratamentos parados", value: stoppedTreatmentRows.length, description: "Há mais de 30 dias", icon: Stethoscope, filter: "tratamentos" as CrmFilter, tone: "text-violet-600 bg-violet-50/70 border-violet-100" },
   ];
 
@@ -385,7 +385,7 @@ export default function CrmPage() {
   }[activeFilter];
 
   return (
-    <div className="min-h-full overflow-y-auto bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-3 pb-28 md:p-5 md:pb-10">
+    <div className="min-h-full overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-28 md:p-5 md:pb-10">
       <div className="mx-auto max-w-7xl space-y-4">
         <PremiumPageHeader
           title="Relacionamento e Marketing"
@@ -396,7 +396,7 @@ export default function CrmPage() {
             <>
               <Link
                 href="/crm/automacoes"
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-2xl bg-white px-4 text-[11px] font-black uppercase tracking-[0.08em] text-[#239d9a] shadow-sm transition hover:bg-cyan-50"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-2xl bg-white px-4 text-[11px] font-black uppercase tracking-[0.08em] text-[#5e2750] shadow-sm transition hover:bg-[#f2e8ef]"
               >
                 <Bot size={16} />
                 Automações
@@ -417,10 +417,10 @@ export default function CrmPage() {
         <section className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           <Link
             href="/crm/campanhas"
-            className="group overflow-hidden rounded-[1.35rem] border border-[#d9eeee] bg-white p-4 shadow-[0_8px_24px_rgba(35,157,154,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group overflow-hidden rounded-[1.35rem] border border-[#e7dee5] bg-white p-4 shadow-[0_8px_24px_rgba(94,39,80,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="flex items-start gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a] transition group-hover:bg-[#239d9a] group-hover:text-white">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750] transition group-hover:bg-[#5e2750] group-hover:text-white">
                 <MessageCircle size={21} />
               </div>
 
@@ -442,10 +442,10 @@ export default function CrmPage() {
 
           <Link
             href="/crm/ia"
-            className="group overflow-hidden rounded-[1.35rem] border border-[#d9eeee] bg-white p-4 shadow-[0_8px_24px_rgba(35,157,154,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group overflow-hidden rounded-[1.35rem] border border-[#e7dee5] bg-white p-4 shadow-[0_8px_24px_rgba(94,39,80,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="flex items-start gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a] transition group-hover:bg-[#239d9a] group-hover:text-white">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750] transition group-hover:bg-[#5e2750] group-hover:text-white">
                 <Brain size={21} />
               </div>
 
@@ -467,10 +467,10 @@ export default function CrmPage() {
 
           <Link
             href="/crm/automacoes"
-            className="group overflow-hidden rounded-[1.35rem] border border-[#d9eeee] bg-white p-4 shadow-[0_8px_24px_rgba(35,157,154,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group overflow-hidden rounded-[1.35rem] border border-[#e7dee5] bg-white p-4 shadow-[0_8px_24px_rgba(94,39,80,0.05)] transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="flex items-start gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a] transition group-hover:bg-[#239d9a] group-hover:text-white">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750] transition group-hover:bg-[#5e2750] group-hover:text-white">
                 <Target size={21} />
               </div>
 
@@ -497,8 +497,8 @@ export default function CrmPage() {
               key={item.title}
               type="button"
               onClick={() => setActiveFilter(item.filter)}
-              className={`rounded-[1.35rem] border bg-white p-4 text-left shadow-[0_8px_24px_rgba(35,157,154,0.05)] transition hover:-translate-y-0.5 hover:shadow-md ${
-                activeFilter === item.filter ? "border-[#84d5d3] ring-2 ring-[#dff5f4]" : "border-[#d9eeee]"
+              className={`rounded-[1.35rem] border bg-white p-4 text-left shadow-[0_8px_24px_rgba(94,39,80,0.05)] transition hover:-translate-y-0.5 hover:shadow-md ${
+                activeFilter === item.filter ? "border-[#b48ca8] ring-2 ring-[#f2e8ef]" : "border-[#e7dee5]"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -515,10 +515,10 @@ export default function CrmPage() {
           ))}
         </section>
 
-        <section className="rounded-[1.35rem] border border-[#d9eeee] bg-white p-4 shadow-[0_8px_24px_rgba(35,157,154,0.05)]">
+        <section className="rounded-[1.35rem] border border-[#e7dee5] bg-white p-4 shadow-[0_8px_24px_rgba(94,39,80,0.05)]">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-2.5 text-[#239d9a]">
+              <div className="rounded-2xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
                 <Megaphone size={20} />
               </div>
               <div>
@@ -535,7 +535,7 @@ export default function CrmPage() {
                     type="button"
                     onClick={() => setDaysThreshold(days)}
                     className={`rounded-xl px-3 py-2 text-xs font-semibold ${
-                      daysThreshold === days ? "bg-[#239d9a] text-white" : "border border-[#d9eeee] bg-[#fbffff] text-slate-600"
+                      daysThreshold === days ? "bg-[#5e2750] text-white" : "border border-[#e7dee5] bg-[#fcfafb] text-slate-600"
                     }`}
                   >
                     {days}+ dias
@@ -545,7 +545,7 @@ export default function CrmPage() {
             )}
           </div>
 
-          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2">
+          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2">
             <Search size={17} className="text-slate-400" />
             <input
               value={search}
@@ -556,26 +556,26 @@ export default function CrmPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.35rem] border border-[#d9eeee] bg-white shadow-[0_8px_24px_rgba(35,157,154,0.05)]">
-          <div className="border-b border-[#e8f5f5] px-4 py-4">
+        <section className="rounded-[1.35rem] border border-[#e7dee5] bg-white shadow-[0_8px_24px_rgba(94,39,80,0.05)]">
+          <div className="border-b border-[#eee9ed] px-4 py-4">
             <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
                 <h2 className="text-[17px] font-semibold text-slate-800">{activeTitle}</h2>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">{visibleRows.length} paciente(s) encontrado(s)</p>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#f7ffff] px-3 py-1.5 text-xs font-bold text-[#239d9a] ring-1 ring-[#d9eeee]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#f7f5f7] px-3 py-1.5 text-xs font-bold text-[#5e2750] ring-1 ring-[#e7dee5]">
                 <CheckCircle2 size={14} />
                 Mensagens prontas
               </div>
             </div>
           </div>
 
-          <div className="divide-y divide-[#edf7f7]">
+          <div className="divide-y divide-[#f0eaf0]">
             {loading && <div className="p-6 text-center text-[13px] font-medium text-slate-500">Carregando CRM...</div>}
 
             {!loading && visibleRows.length === 0 && (
               <div className="p-8 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eefafa] text-[#239d9a]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f2e8ef] text-[#5e2750]">
                   <CheckCircle2 size={22} />
                 </div>
                 <h3 className="mt-3 text-[15px] font-semibold text-slate-800">Nenhum paciente nesta lista</h3>
@@ -591,10 +591,10 @@ export default function CrmPage() {
                 const whatsappHref = buildWhatsappHref(patient.phone, message);
 
                 return (
-                  <div key={patient.id} className="grid grid-cols-1 gap-4 p-4 transition hover:bg-[#fbffff] xl:grid-cols-[1fr_1.1fr_auto]">
+                  <div key={patient.id} className="grid grid-cols-1 gap-4 p-4 transition hover:bg-[#fcfafb] xl:grid-cols-[1fr_1.1fr_auto]">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link href={`/pacientes/${patient.id}`} className="truncate text-[15px] font-semibold text-slate-800 hover:text-[#239d9a]">
+                        <Link href={`/pacientes/${patient.id}`} className="truncate text-[15px] font-semibold text-slate-800 hover:text-[#5e2750]">
                           {patient.name || "Paciente"}
                         </Link>
                         {activeFilter === "aniversariantes" && isBirthdayToday(patient, new Date()) && (
@@ -608,14 +608,14 @@ export default function CrmPage() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-2 text-xs text-slate-600 md:grid-cols-2">
-                      <div className="rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-3">
+                      <div className="rounded-2xl border border-[#eee9ed] bg-[#fcfafb] p-3">
                         <div className="font-semibold uppercase tracking-[0.12em] text-slate-400">Última consulta</div>
                         <div className="mt-1 font-medium text-slate-700">
                           {row.lastAppointment ? `${formatDateBr(row.lastAppointment.date)} • ${row.lastAppointment.status || "agendado"}` : "Sem consulta registrada"}
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-3">
+                      <div className="rounded-2xl border border-[#eee9ed] bg-[#fcfafb] p-3">
                         <div className="font-semibold uppercase tracking-[0.12em] text-slate-400">Motivo do contato</div>
                         <div className="mt-1 font-medium text-slate-700">
                           {activeFilter === "retorno" && `${row.daysWithoutReturn || 0} dias sem retorno`}
@@ -627,7 +627,7 @@ export default function CrmPage() {
                     </div>
 
                     <div className="flex flex-col gap-2 sm:flex-row xl:flex-col xl:items-stretch">
-                      <Link href={`/pacientes/${patient.id}`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#fbffff]">
+                      <Link href={`/pacientes/${patient.id}`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#fcfafb]">
                         <Users size={15} />
                         Prontuário
                       </Link>
