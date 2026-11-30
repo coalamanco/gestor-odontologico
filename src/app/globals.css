@@ -728,3 +728,13 @@
   }
 
 }
+
+/* Unified operational page headers and legacy compatibility. */
+@media screen {
+  .clinic-workspace > :is(div,section) { min-width: 0; }
+  .clinic-workspace > :is(div,section) > .max-w-7xl { max-width: 1800px; width: 100%; }
+  .clinic-workspace .clinic-legacy-header { background: var(--clinic-gradient); color: white; padding: 12px 20px; min-height: 76px; box-shadow: var(--premium-shadow-soft); }
+  .clinic-workspace .clinic-legacy-header h1 { font-size: 23px; line-height: 1.2; font-weight: 800; color: white; margin-top: 4px; }
+  .clinic-workspace .clinic-legacy-header h1 + p { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.9); margin-top: 4px; }
+  .clinic-workspace .premium-header { width: 100%; }
+}

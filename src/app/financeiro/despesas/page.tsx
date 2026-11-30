@@ -422,7 +422,7 @@ export default function DespesasPage() {
   return (
     <div className="h-screen overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f7f5f7] to-[#eee9ed] p-3 pb-28 md:p-6">
       <div className="mx-auto max-w-7xl space-y-5">
-        <section className="rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 shadow-lg shadow-cyan-900/10 md:p-6">
+        <section className="clinic-legacy-header rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 shadow-lg shadow-cyan-900/10 md:p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.28em] text-cyan-50/90">

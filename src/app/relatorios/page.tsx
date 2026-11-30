@@ -545,7 +545,7 @@ export default function RelatoriosPage() {
         </div>
 
         <div className="rounded-3xl border border-[#d6c9d3] bg-white shadow-sm overflow-hidden no-print">
-          <div className="bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-6 md:p-8 text-white">
+          <div className="clinic-legacy-header bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-6 md:p-8 text-white">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-black uppercase tracking-widest border border-white/20">

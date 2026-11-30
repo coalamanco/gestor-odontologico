@@ -368,7 +368,7 @@ export default function RecepcaoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7f8] p-4">
+    <div className="min-h-screen premium-page premium-page-padding">
       <div className="mx-auto flex max-w-7xl flex-col gap-4">
 
         <div className="rounded-[24px] border border-[#d4e8e8] bg-white px-5 py-4 shadow-sm">

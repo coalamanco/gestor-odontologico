@@ -303,7 +303,7 @@ export default function EstoquePage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col gap-6">
-        <div className="rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-6 py-3 shadow-md">
+        <div className="clinic-legacy-header rounded-3xl border border-[#d6c9d3] bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-6 py-3 shadow-md">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="min-w-[220px]">
               <h1 className="text-xl font-black tracking-tight text-white md:text-2xl">

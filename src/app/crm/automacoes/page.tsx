@@ -669,7 +669,7 @@ export default function CrmAutomacoesPage() {
     <div className="min-h-full overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-2 pb-28 md:p-6 md:pb-10">
       <div className="mx-auto max-w-7xl space-y-4">
         <section className="overflow-hidden rounded-[1.35rem] border border-[#d6c9d3] bg-white shadow-sm md:rounded-[2rem]">
-          <div className="bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 text-white md:p-7">
+          <div className="clinic-legacy-header bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 text-white md:p-7">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#fcfafb] ring-1 ring-white/20">

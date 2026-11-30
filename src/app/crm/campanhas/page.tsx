@@ -731,7 +731,7 @@ export default function CampanhasInteligentesPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-4 md:p-6">
       <div className="mb-6 overflow-hidden rounded-[1.5rem] border border-[#d6c9d3] bg-white shadow-sm">
-        <div className="relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white md:px-6">
+        <div className="clinic-legacy-header relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white md:px-6">
           <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-[#f2e8ef]/30 blur-3xl" />
 

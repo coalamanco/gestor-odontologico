@@ -136,7 +136,7 @@ export default function ComunicadoMassaPage() {
     <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-28 sm:p-5 md:pb-10">
       <div className="mx-auto max-w-6xl space-y-4">
         <section className="overflow-hidden rounded-[1.5rem] border border-[#d6c9d3] bg-white shadow-sm">
-          <div className="relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white">
+          <div className="clinic-legacy-header relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white">
             <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
             <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-[#d6c9d3]/20 blur-3xl" />
 

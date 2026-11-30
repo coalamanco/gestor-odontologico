@@ -24,22 +24,22 @@ export default function DashboardHeader({
       <div className="pointer-events-none absolute -right-16 -top-24 h-44 w-44 rounded-full bg-white/20" />
       <div className="pointer-events-none absolute -bottom-24 left-12 h-40 w-40 rounded-full bg-white/10" />
 
-      <div className="relative z-10 flex min-h-[68px] flex-col justify-center gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-0">
+      <div className="relative z-10 flex min-h-[76px] flex-col justify-center gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-0">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] border border-white/25 bg-white/18 text-white shadow-sm backdrop-blur">
             <BarChart3 size={20} />
           </div>
 
           <div className="min-w-0">
-            <p className="truncate text-[9px] font-black uppercase tracking-[0.16em] text-cyan-50/95">
+            <p className="truncate text-[9px] font-black uppercase tracking-[0.16em] text-white/95">
               Dashboard da clínica
             </p>
 
-            <h1 className="truncate text-[18px] font-black leading-tight text-white md:text-[21px]">
+            <h1 className="truncate text-[18px] font-black leading-tight text-white md:text-[23px]">
               Visão geral do consultório
             </h1>
 
-            <p className="mt-0.5 max-w-3xl truncate text-[11px] font-medium text-cyan-50/90 md:text-[12px]">
+            <p className="mt-0.5 max-w-3xl truncate text-[11px] font-medium text-white/90 md:text-[13px]">
               Acompanhe operação, agenda, financeiro e alertas principais.
             </p>
           </div>
