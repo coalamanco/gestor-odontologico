@@ -16,18 +16,18 @@ type PredictiveInsightsPanelProps = {
 
 function getTone(riskLevel: PredictiveInsight["riskLevel"]) {
   if (riskLevel === "alto") {
-    return "border-rose-100 bg-rose-50 text-rose-800";
+    return "border-[#eadde9] bg-[#fcfafb] text-[#412039]";
   }
 
   if (riskLevel === "medio") {
-    return "border-amber-100 bg-amber-50 text-amber-800";
+    return "border-[#eadde9] bg-[#fcfafb] text-[#412039]";
   }
 
   if (riskLevel === "oportunidade") {
-    return "border-cyan-100 bg-cyan-50 text-cyan-800";
+    return "border-[#eadde9] bg-[#fcfafb] text-[#412039]";
   }
 
-  return "border-emerald-100 bg-emerald-50 text-emerald-800";
+  return "border-[#eadde9] bg-[#fcfafb] text-[#412039]";
 }
 
 function getIcon(area: PredictiveInsight["area"]) {
@@ -45,7 +45,7 @@ export default function PredictiveInsightsPanel({
   return (
     <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
       <div className="mb-6 flex items-start gap-3">
-        <div className="rounded-2xl bg-[#239d9a]/10 p-3 text-[#239d9a]">
+        <div className="rounded-2xl bg-[#5e2750]/10 p-3 text-[#5e2750]">
           <BrainCircuit className="h-6 w-6" />
         </div>
 

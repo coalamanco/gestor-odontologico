@@ -22,18 +22,18 @@ type ExecutiveAlertsProps = {
 
 function getAlertClass(severity: string) {
   if (severity === "critico") {
-    return "border-rose-100 bg-rose-50 text-rose-700 hover:border-rose-200";
+    return "border-[var(--clinic-border)] border-l-4 border-l-[#5e2750] bg-white text-[var(--clinic-text)] hover:border-[#b48ca8]";
   }
 
   if (severity === "atencao") {
-    return "border-amber-100 bg-amber-50 text-amber-700 hover:border-amber-200";
+    return "border-[var(--clinic-border)] border-l-4 border-l-[#b48ca8] bg-white text-[var(--clinic-text)] hover:border-[#b48ca8]";
   }
 
   if (severity === "oportunidade") {
     return "border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary-dark)] hover:border-[var(--clinic-border-strong)]";
   }
 
-  return "border-emerald-100 bg-emerald-50 text-emerald-700 hover:border-emerald-200";
+  return "border-[var(--clinic-border)] border-l-4 border-l-[#b48ca8] bg-white text-[var(--clinic-text)] hover:border-[#b48ca8]";
 }
 
 function getAlertLabel(severity: string) {
@@ -67,7 +67,7 @@ export default function ExecutiveAlerts({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-black text-rose-700 ring-1 ring-rose-100">
+          <span className="rounded-full bg-[#fcfafb] px-3 py-1 text-xs font-black text-[#5e2750] ring-1 ring-[#eadde9]">
             {criticalCount || 0} crítico(s)
           </span>
 
@@ -75,7 +75,7 @@ export default function ExecutiveAlerts({
             {opportunityCount || 0} oportunidade(s)
           </span>
 
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700 ring-1 ring-emerald-100">
+          <span className="rounded-full bg-[#fcfafb] px-3 py-1 text-xs font-black text-[#5e2750] ring-1 ring-[#eadde9]">
             {positiveCount || 0} positivo(s)
           </span>
         </div>
@@ -96,7 +96,7 @@ export default function ExecutiveAlerts({
               )}`}
             >
               <div className="mb-2 flex items-center justify-between gap-3">
-                <span className="rounded-full bg-white/75 px-3 py-1 text-[10px] font-black uppercase tracking-widest shadow-sm">
+                <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#5e2750]">
                   {getAlertLabel(alert.severity)}
                 </span>
 
@@ -109,11 +109,11 @@ export default function ExecutiveAlerts({
                 {alert.title || "Alerta executivo"}
               </h3>
 
-              <p className="mt-1 text-sm font-medium leading-6 opacity-90">
+              <p className="mt-1 text-sm leading-6 text-[var(--clinic-muted)]">
                 {alert.description || "Verifique este indicador no dashboard."}
               </p>
 
-              <div className="mt-3 inline-flex rounded-xl bg-white/75 px-3 py-2 text-xs font-black shadow-sm">
+              <div className="mt-3 inline-flex rounded-xl border border-[#e7dee5] bg-white px-3 py-2 text-xs font-semibold text-[#5e2750]">
                 {alert.actionLabel || "Ver detalhes"}
               </div>
             </Link>

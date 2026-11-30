@@ -33,9 +33,9 @@ function formatCurrency(value: number) {
 }
 
 function getRiskClass(riskLevel: string) {
-  if (riskLevel === "Alto") return "text-rose-600";
-  if (riskLevel === "Médio") return "text-amber-600";
-  return "text-emerald-600";
+  if (riskLevel === "Alto") return "text-[#5e2750]";
+  if (riskLevel === "Médio") return "text-[#5e2750]";
+  return "text-[#5e2750]";
 }
 
 export default function ExecutiveForecast({
@@ -88,7 +88,7 @@ export default function ExecutiveForecast({
         <MetricCard
           label="Meta anual sugerida"
           value={formatCurrency(suggestedAnnualGoal)}
-          valueClassName="text-emerald-600"
+          valueClassName="text-[#5e2750]"
         />
 
         <MetricCard
@@ -100,7 +100,7 @@ export default function ExecutiveForecast({
         <MetricCard
           label="Confiança da IA"
           value={confidence}
-          valueClassName="text-blue-600"
+          valueClassName="text-[#5e2750]"
         />
 
         <MetricCard
@@ -112,7 +112,7 @@ export default function ExecutiveForecast({
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <div className="premium-card-soft p-5">
-          <p className="text-xs font-black uppercase tracking-widest text-amber-600">
+          <p className="text-xs font-black uppercase tracking-widest text-[#5e2750]">
             Atenção executiva
           </p>
           <p className="mt-2 text-sm leading-6 text-[var(--clinic-muted)]">
@@ -121,7 +121,7 @@ export default function ExecutiveForecast({
         </div>
 
         <div className="premium-card-soft p-5">
-          <p className="text-xs font-black uppercase tracking-widest text-emerald-600">
+          <p className="text-xs font-black uppercase tracking-widest text-[#5e2750]">
             Oportunidade comercial
           </p>
           <p className="mt-2 text-sm leading-6 text-[var(--clinic-muted)]">

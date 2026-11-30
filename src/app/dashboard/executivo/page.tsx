@@ -1156,7 +1156,7 @@ export default function DashboardExecutivoPage() {
       </div>
 
       {loading && (
-        <div className="mb-4 rounded-[18px] border border-cyan-100 bg-[var(--clinic-primary-soft)] px-4 py-3 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
+        <div className="mb-4 rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
           Atualizando informações executivas...
         </div>
       )}
@@ -1518,7 +1518,7 @@ export default function DashboardExecutivoPage() {
 
                 <Link
                   href="/configuracoes/precificacao"
-                  className="inline-flex items-center justify-center rounded-[18px] border border-cyan-100 bg-[var(--clinic-primary-soft)] px-4 py-3 text-[11px] font-semibold text-[var(--clinic-primary)] hover:bg-[var(--clinic-primary-soft)]"
+                  className="inline-flex items-center justify-center rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[11px] font-semibold text-[var(--clinic-primary)] hover:bg-[var(--clinic-primary-soft)]"
                 >
                   Abrir precificação
                 </Link>
