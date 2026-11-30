@@ -138,7 +138,7 @@ export default function ConfiguracoesMetasPage() {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#239d9a] px-5 py-4 text-sm font-black text-white shadow-sm hover:bg-[#1f8f8c]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#5e2750] px-5 py-4 text-sm font-black text-white shadow-sm hover:bg-[#2c001e]"
           >
             <Save size={18} />
             Salvar metas
@@ -182,7 +182,7 @@ export default function ConfiguracoesMetasPage() {
                   onChange={(e) =>
                     setMonthlyGoal(Number(e.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#239d9a]"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#5e2750]"
                 />
               </div>
 
@@ -197,7 +197,7 @@ export default function ConfiguracoesMetasPage() {
                   onChange={(e) =>
                     setAnnualGoal(Number(e.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#239d9a]"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#5e2750]"
                 />
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function ConfiguracoesMetasPage() {
                   onChange={(e) =>
                     setCrmGoal(Number(e.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#239d9a]"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#5e2750]"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export default function ConfiguracoesMetasPage() {
                   onChange={(e) =>
                     setCommercialGoal(Number(e.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#239d9a]"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#5e2750]"
                 />
               </div>
 
@@ -262,7 +262,7 @@ export default function ConfiguracoesMetasPage() {
                   onChange={(e) =>
                     setConversionGoal(Number(e.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#239d9a]"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-black text-slate-800 outline-none focus:border-[#5e2750]"
                 />
               </div>
             </div>
@@ -294,7 +294,7 @@ export default function ConfiguracoesMetasPage() {
 
             <div className="h-5 overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-[#239d9a]"
+                className="h-full rounded-full bg-[#5e2750]"
                 style={{
                   width: `${monthlyProgress}%`,
                 }}
