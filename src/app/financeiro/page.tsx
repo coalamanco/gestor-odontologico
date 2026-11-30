@@ -1890,16 +1890,16 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-sky-50 p-2.5 text-sky-700">
+            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <PlusCircle size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Saldo real
               </p>
-              <p className="text-[15px] font-semibold text-sky-700">
+              <p className="text-[15px] font-semibold text-[#5e2750]">
                 {formatCurrency(summary.saldo)}
               </p>
             </div>
@@ -1910,7 +1910,7 @@ export default function FinanceiroPage() {
       <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
         <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-emerald-50 p-2.5 text-emerald-600">
+            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <TrendingUp size={24} />
             </div>
 
@@ -1938,19 +1938,19 @@ export default function FinanceiroPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-3">
-          <div className="rounded-2xl border border-[#e7dee5] bg-white p-3">
-            <div className="mb-3 flex items-center gap-2 text-emerald-600">
+          <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#772953]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 30 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-emerald-600">
+            <p className="text-xl font-semibold text-[#772953]">
               {formatCurrency(financialPrediction.net30)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-emerald-600">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#772953]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable30)}</span>
@@ -1986,19 +1986,19 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-blue-100 bg-blue-50 p-3">
-            <div className="mb-3 flex items-center gap-2 text-blue-700">
+          <div className="rounded-3xl border border-[#d6c9d3] bg-[#eadde9] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#2c001e]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 90 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-blue-700">
+            <p className="text-xl font-semibold text-[#2c001e]">
               {formatCurrency(financialPrediction.net90)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-blue-700">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#2c001e]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable90)}</span>
