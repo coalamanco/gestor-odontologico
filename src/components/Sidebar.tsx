@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
@@ -140,17 +141,15 @@ function SidebarContent({
         <div className="flex items-start justify-between gap-3">
           <div className="w-full rounded-2xl border border-white/10 bg-white/10 p-3 shadow-sm backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-2xl bg-white text-[#5e2750] shadow-sm">
-                <span className="text-[13px] font-bold">HP</span>
-              </div>
+              <Image src="/icons/icon-192-bordo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-white/20" />
 
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold leading-tight">
+                <div className="text-[13px] font-bold leading-tight">
                   Dr. Henrique S. Pasquali
                 </div>
 
-                <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-100/70">
-                  Implantodontia
+                <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                  CRO SC 8308
                 </div>
               </div>
             </div>
