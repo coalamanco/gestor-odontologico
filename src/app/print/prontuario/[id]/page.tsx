@@ -107,7 +107,7 @@ function SectionTitle({
   right?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-4 border-b border-[#d9eeee] pb-3">
+    <div className="mb-4 flex items-start justify-between gap-4 border-b border-[#e7dee5] pb-3">
       <div>
         <h2 className="text-[18px] font-black text-slate-800">{title}</h2>
         {subtitle && <p className="mt-1 text-xs font-semibold text-slate-500">{subtitle}</p>}
@@ -119,7 +119,7 @@ function SectionTitle({
 
 function EmptyBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-center text-sm font-semibold text-slate-400">
+    <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center text-sm font-semibold text-slate-400">
       {text}
     </div>
   );
@@ -545,7 +545,7 @@ export default function PrintProntuarioPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f7ffff] p-6 text-slate-600">
+      <div className="min-h-screen bg-[#f7f5f7] p-6 text-slate-600">
         Carregando prontuário...
       </div>
     );
@@ -553,7 +553,7 @@ export default function PrintProntuarioPage() {
 
   if (!patient) {
     return (
-      <div className="min-h-screen bg-[#f7ffff] p-6">
+      <div className="min-h-screen bg-[#f7f5f7] p-6">
         <div className="mx-auto max-w-4xl rounded-2xl bg-white p-6 shadow-sm">
           <h1 className="text-xl font-black text-slate-800">
             Paciente não encontrado
@@ -570,7 +570,7 @@ export default function PrintProntuarioPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-3 print:bg-white print:p-0 md:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f5f7] via-[#fcfafb] to-[#f5eef3] p-3 print:bg-white print:p-0 md:p-6">
       <style jsx global>{`
         @media print {
           .no-print {
@@ -604,7 +604,7 @@ export default function PrintProntuarioPage() {
       <div className="no-print mx-auto mb-4 flex max-w-5xl flex-col gap-2 sm:flex-row sm:justify-between">
         <button
           onClick={goBackToPatient}
-          className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fbffff]"
+          className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fcfafb]"
         >
           Voltar ao paciente
         </button>
@@ -612,7 +612,7 @@ export default function PrintProntuarioPage() {
         <div className="flex flex-col gap-2 sm:flex-row">
           <button
             onClick={() => window.print()}
-            className="rounded-xl bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm"
+            className="rounded-xl bg-gradient-to-r from-[#5e2750] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm"
           >
             Imprimir prontuário
           </button>
@@ -627,8 +627,8 @@ export default function PrintProntuarioPage() {
         </div>
       </div>
 
-      <main ref={printRef} className="print-page mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#d9eeee] bg-white shadow-sm">
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#139895] via-[#2ebbb8] to-[#8bd7d5] px-8 py-9 text-white md:px-10">
+      <main ref={printRef} className="print-page mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#e7dee5] bg-white shadow-sm">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#5e2750] via-[#772953] to-[#b58ba7] px-8 py-9 text-white md:px-10">
           <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-white/15" />
           <div className="absolute -bottom-28 left-1/2 h-64 w-64 rounded-full bg-white/10" />
 
@@ -662,9 +662,9 @@ export default function PrintProntuarioPage() {
           </div>
         </section>
 
-        <section className="border-b border-[#d9eeee] bg-[#fbffff] px-8 py-6 md:px-10">
+        <section className="border-b border-[#e7dee5] bg-[#fcfafb] px-8 py-6 md:px-10">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#d9eeee] bg-white p-4">
+            <div className="rounded-2xl border border-[#e7dee5] bg-white p-4">
               <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Clínica</div>
               <div className="mt-1 font-black text-slate-800">
                 {clinicSettings?.name || clinicSettings?.display_name || "Consultório Odontológico"}
@@ -676,7 +676,7 @@ export default function PrintProntuarioPage() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-[#d9eeee] bg-white p-4">
+            <div className="rounded-2xl border border-[#e7dee5] bg-white p-4">
               <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Contato</div>
               <div className="mt-1 font-bold text-slate-800">
                 {clinicSettings?.phone || clinicSettings?.whatsapp || patient?.phone || "-"}
@@ -686,7 +686,7 @@ export default function PrintProntuarioPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#d9eeee] bg-white p-4">
+            <div className="rounded-2xl border border-[#e7dee5] bg-white p-4">
               <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Resumo clínico</div>
               <div className="mt-1 font-bold text-slate-800">
                 {allTreatments.length} tratamento(s) • {appointments.length} consulta(s)
@@ -703,27 +703,27 @@ export default function PrintProntuarioPage() {
             <SectionTitle title="Dados do paciente" subtitle="Identificação e dados cadastrais principais" />
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4 md:col-span-2">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4 md:col-span-2">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Nome completo</div>
                 <div className="mt-1 font-black text-slate-800">{patientName}</div>
               </div>
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Documento</div>
                 <div className="mt-1 font-bold text-slate-800">{patientDocument || "-"}</div>
               </div>
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Nascimento</div>
                 <div className="mt-1 font-bold text-slate-800">{formatDateBr(patientBirth) || "-"}</div>
               </div>
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Telefone</div>
                 <div className="mt-1 font-bold text-slate-800">{patient?.phone || patient?.whatsapp || "-"}</div>
               </div>
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email</div>
                 <div className="mt-1 break-words font-bold text-slate-800">{patient?.email || "-"}</div>
               </div>
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4 md:col-span-2">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4 md:col-span-2">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Endereço</div>
                 <div className="mt-1 font-bold text-slate-800">{patientAddress || "-"}</div>
               </div>
@@ -740,7 +740,7 @@ export default function PrintProntuarioPage() {
             <SectionTitle title="Resumo financeiro do paciente" subtitle="Valores vinculados ao prontuário" />
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-5">
+              <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-5">
                 <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total lançado</div>
                 <div className="mt-2 text-2xl font-black text-slate-800">{formatCurrency(totalPlanned)}</div>
               </div>
@@ -763,18 +763,18 @@ export default function PrintProntuarioPage() {
             ) : (
               <div className="space-y-3">
                 {clinicalTimeline.map((item) => (
-                  <div key={item.id} className="avoid-break rounded-2xl border border-[#d9eeee] bg-white p-4">
+                  <div key={item.id} className="avoid-break rounded-2xl border border-[#e7dee5] bg-white p-4">
                     <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
                       <div>
-                        <div className="text-[10px] font-black uppercase tracking-widest text-[#239d9a]">{item.type}</div>
+                        <div className="text-[10px] font-black uppercase tracking-widest text-[#5e2750]">{item.type}</div>
                         <div className="mt-1 font-black text-slate-800">{item.title}</div>
                       </div>
-                      <div className="rounded-full bg-[#eefafa] px-3 py-1 text-xs font-black text-[#239d9a]">
+                      <div className="rounded-full bg-[#f2e8ef] px-3 py-1 text-xs font-black text-[#5e2750]">
                         {formatDateTimeBr(item.date)}
                       </div>
                     </div>
                     {item.content && (
-                      <div className="mt-3 whitespace-pre-wrap rounded-xl bg-[#fbffff] p-3 text-sm leading-6 text-slate-600">
+                      <div className="mt-3 whitespace-pre-wrap rounded-xl bg-[#fcfafb] p-3 text-sm leading-6 text-slate-600">
                         {item.content}
                       </div>
                     )}
@@ -790,10 +790,10 @@ export default function PrintProntuarioPage() {
             {anamnesisAnswers.length === 0 ? (
               <EmptyBox text="Nenhuma resposta de anamnese registrada." />
             ) : (
-              <div className="overflow-hidden rounded-2xl border border-[#d9eeee]">
+              <div className="overflow-hidden rounded-2xl border border-[#e7dee5]">
                 {anamnesisAnswers.map((item, index) => (
-                  <div key={item.id || index} className="grid grid-cols-1 border-b border-[#edf7f7] last:border-b-0 md:grid-cols-[1.2fr_1fr]">
-                    <div className="bg-[#fbffff] p-3 text-sm font-black text-slate-700">
+                  <div key={item.id || index} className="grid grid-cols-1 border-b border-[#f5eef3] last:border-b-0 md:grid-cols-[1.2fr_1fr]">
+                    <div className="bg-[#fcfafb] p-3 text-sm font-black text-slate-700">
                       {getValue(item, ["question", "pergunta", "label"]) || `Pergunta ${index + 1}`}
                     </div>
                     <div className="p-3 text-sm font-semibold text-slate-600">
@@ -813,7 +813,7 @@ export default function PrintProntuarioPage() {
             ) : (
               <div className="space-y-3">
                 {appointments.map((item) => (
-                  <div key={item.id} className="avoid-break rounded-2xl border border-[#d9eeee] bg-white p-4">
+                  <div key={item.id} className="avoid-break rounded-2xl border border-[#e7dee5] bg-white p-4">
                     <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                       <div>
                         <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
@@ -845,7 +845,7 @@ export default function PrintProntuarioPage() {
                   const description = getValue(item, ["description", "notes", "observations", "content"]);
 
                   return (
-                    <div key={item.id || index} className="avoid-break rounded-2xl border border-[#d9eeee] bg-white p-4">
+                    <div key={item.id || index} className="avoid-break rounded-2xl border border-[#e7dee5] bg-white p-4">
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div className="min-w-0">
                           <div className="font-black text-slate-800">{name}</div>
@@ -854,20 +854,20 @@ export default function PrintProntuarioPage() {
                           </div>
                           <div className="mt-2 flex flex-wrap gap-2">
                             <StatusBadge value={getValue(item, ["status"])} />
-                            <span className="rounded-full border border-[#d9eeee] bg-[#fbffff] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                            <span className="rounded-full border border-[#e7dee5] bg-[#fcfafb] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
                               {formatDateBr(getValue(item, ["completed_at", "date", "created_at"])) || "Sem data"}
                             </span>
                           </div>
                         </div>
 
                         {value && (
-                          <div className="rounded-2xl bg-[#eefafa] px-4 py-3 text-right font-black text-[#239d9a]">
+                          <div className="rounded-2xl bg-[#f2e8ef] px-4 py-3 text-right font-black text-[#5e2750]">
                             {formatCurrency(value)}
                           </div>
                         )}
                       </div>
 
-                      {description && <div className="mt-3 whitespace-pre-wrap rounded-xl bg-[#fbffff] p-3 text-sm leading-6 text-slate-600">{description}</div>}
+                      {description && <div className="mt-3 whitespace-pre-wrap rounded-xl bg-[#fcfafb] p-3 text-sm leading-6 text-slate-600">{description}</div>}
                     </div>
                   );
                 })}
@@ -889,7 +889,7 @@ export default function PrintProntuarioPage() {
                   const transactions = paymentsByRecord[record.id] || [];
 
                   return (
-                    <div key={record.id} className="avoid-break rounded-2xl border border-[#d9eeee] bg-white p-4">
+                    <div key={record.id} className="avoid-break rounded-2xl border border-[#e7dee5] bg-white p-4">
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div className="min-w-0">
                           <div className="font-black text-slate-800">{record.description || "Lançamento financeiro"}</div>
@@ -905,7 +905,7 @@ export default function PrintProntuarioPage() {
                         </div>
 
                         <div className="grid grid-cols-3 gap-2 text-right text-xs md:min-w-[320px]">
-                          <div className="rounded-xl bg-[#fbffff] p-2">
+                          <div className="rounded-xl bg-[#fcfafb] p-2">
                             <div className="font-black uppercase text-slate-400">Valor</div>
                             <div className="mt-1 font-black text-slate-800">{formatCurrency(amount)}</div>
                           </div>
@@ -921,7 +921,7 @@ export default function PrintProntuarioPage() {
                       </div>
 
                       {transactions.length > 0 && (
-                        <div className="mt-3 rounded-xl border border-[#edf7f7] bg-[#fbffff] p-3">
+                        <div className="mt-3 rounded-xl border border-[#f5eef3] bg-[#fcfafb] p-3">
                           <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400">Pagamentos registrados</div>
                           <div className="space-y-2">
                             {transactions.map((tx) => (
@@ -950,14 +950,14 @@ export default function PrintProntuarioPage() {
             ) : (
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {patientFiles.map((file) => (
-                  <div key={file.id} className="avoid-break rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4">
+                  <div key={file.id} className="avoid-break rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                     <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       {file.file_type?.startsWith("image/") ? "Imagem/RX" : "Documento"}
                     </div>
                     <div className="mt-1 break-words font-black text-slate-800">{file.file_name || "Arquivo"}</div>
                     <div className="mt-1 text-xs font-semibold text-slate-500">Enviado em {formatDateBr(file.created_at)}</div>
                     {file.file_url && (
-                      <div className="mt-2 break-all text-[11px] text-[#239d9a]">{file.file_url}</div>
+                      <div className="mt-2 break-all text-[11px] text-[#5e2750]">{file.file_url}</div>
                     )}
                   </div>
                 ))}
@@ -968,7 +968,7 @@ export default function PrintProntuarioPage() {
           <section className="page-break pt-10">
             <SectionTitle title="Assinaturas" subtitle="Validação do paciente/responsável e do profissional" />
 
-            <div className="no-print mb-8 rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-5">
+            <div className="no-print mb-8 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-5">
               <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div>
                   <h3 className="text-sm font-black uppercase tracking-widest text-slate-500">
@@ -983,7 +983,7 @@ export default function PrintProntuarioPage() {
                   <button
                     type="button"
                     onClick={allowNewSignature}
-                    className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                    className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                   >
                     Refazer assinatura
                   </button>
@@ -996,7 +996,7 @@ export default function PrintProntuarioPage() {
                     ref={canvasRef}
                     width={900}
                     height={260}
-                    className="h-[190px] w-full touch-none cursor-crosshair rounded-2xl border border-[#d9eeee] bg-white"
+                    className="h-[190px] w-full touch-none cursor-crosshair rounded-2xl border border-[#e7dee5] bg-white"
                     onMouseDown={startDrawingSignature}
                     onMouseMove={drawSignature}
                     onMouseUp={stopDrawingSignature}
@@ -1010,7 +1010,7 @@ export default function PrintProntuarioPage() {
                     <button
                       type="button"
                       onClick={clearSignatureCanvas}
-                      className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                      className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                       disabled={savingSignature}
                     >
                       Limpar
@@ -1019,7 +1019,7 @@ export default function PrintProntuarioPage() {
                     <button
                       type="button"
                       onClick={saveSignature}
-                      className="rounded-xl bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
+                      className="rounded-xl bg-gradient-to-r from-[#5e2750] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm disabled:opacity-60"
                       disabled={savingSignature}
                     >
                       {savingSignature ? "Salvando..." : "Salvar assinatura"}
@@ -1056,7 +1056,7 @@ export default function PrintProntuarioPage() {
               </div>
             </div>
 
-            <div className="mt-12 rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-4 text-center text-xs font-semibold text-slate-500">
+            <div className="mt-12 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4 text-center text-xs font-semibold text-slate-500">
               Documento impresso em {formatDateTimeBr(new Date().toISOString())}. Este relatório consolida informações clínicas e financeiras registradas no sistema.
             </div>
           </section>

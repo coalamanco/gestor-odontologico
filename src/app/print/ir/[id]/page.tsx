@@ -218,14 +218,14 @@ export default function PrintIRPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#edf8f8] p-6 text-slate-600">
+      <div className="min-h-screen bg-[#f5eef3] p-6 text-slate-600">
         Carregando declaração...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#edf8f8] p-3 print:bg-white print:p-0 md:p-6">
+    <div className="min-h-screen bg-[#f5eef3] p-3 print:bg-white print:p-0 md:p-6">
       <style jsx global>{`
         @media print {
           .no-print {
@@ -255,7 +255,7 @@ export default function PrintIRPage() {
       <div className="no-print mx-auto mb-4 flex max-w-4xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <button
           onClick={goBackToPatient}
-          className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fbffff]"
+          className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fcfafb]"
         >
           Voltar
         </button>
@@ -264,7 +264,7 @@ export default function PrintIRPage() {
           <select
             value={year}
             onChange={(e) => setYear(e.target.value)}
-            className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
+            className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
           >
             {Array.from({ length: 6 }).map((_, index) => {
               const optionYear = String(new Date().getFullYear() - index);
@@ -278,7 +278,7 @@ export default function PrintIRPage() {
 
           <button
             onClick={() => window.print()}
-            className="rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm"
+            className="rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm"
           >
             Imprimir declaração
           </button>
@@ -295,9 +295,9 @@ export default function PrintIRPage() {
 
       <main
         ref={printRef}
-        className="ir-page mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-[#d9eeee] bg-white shadow-xl"
+        className="ir-page mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-[#e7dee5] bg-white shadow-xl"
       >
-        <header className="relative overflow-hidden bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-8 text-white md:p-10">
+        <header className="relative overflow-hidden bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#b58ba7] p-8 text-white md:p-10">
           <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/15" />
           <div className="absolute -bottom-24 left-10 h-52 w-52 rounded-full bg-white/10" />
 
@@ -330,8 +330,8 @@ export default function PrintIRPage() {
 
         <section className="space-y-8 p-6 md:p-10">
           <section className="print-avoid-break grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-6">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-6">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Emitente
               </div>
 
@@ -357,8 +357,8 @@ export default function PrintIRPage() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-[#d9eeee] bg-white p-6">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="rounded-3xl border border-[#e7dee5] bg-white p-6">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Paciente
               </div>
 
@@ -378,7 +378,7 @@ export default function PrintIRPage() {
             </div>
           </section>
 
-          <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-6">
+          <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-6">
             <h2 className="text-lg font-black text-slate-800">
               Declaração
             </h2>
@@ -393,12 +393,12 @@ export default function PrintIRPage() {
               ) : null}
               , realizou pagamentos referentes a serviços odontológicos no ano-calendário de{" "}
               <strong>{year}</strong>, totalizando a importância de{" "}
-              <strong className="text-[#239d9a]">{formatCurrency(totalPaid)}</strong>.
+              <strong className="text-[#5e2750]">{formatCurrency(totalPaid)}</strong>.
             </p>
           </section>
 
-          <section className="rounded-3xl border border-[#d9eeee] bg-white shadow-sm">
-            <div className="border-b border-[#e8f5f5] bg-[#fbffff] px-5 py-4">
+          <section className="rounded-3xl border border-[#e7dee5] bg-white shadow-sm">
+            <div className="border-b border-[#f2e8ef] bg-[#fcfafb] px-5 py-4">
               <h2 className="text-lg font-black text-slate-800">
                 Pagamentos considerados
               </h2>
@@ -412,7 +412,7 @@ export default function PrintIRPage() {
                 Nenhum pagamento encontrado para o ano selecionado.
               </div>
             ) : (
-              <div className="divide-y divide-[#edf7f7]">
+              <div className="divide-y divide-[#f5eef3]">
                 {records.map((record, index) => {
                   const value = getRecordAmount(record);
                   const date = getPaymentDate(record);
@@ -449,7 +449,7 @@ export default function PrintIRPage() {
                         <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                           Valor
                         </div>
-                        <div className="mt-1 text-base font-black text-[#239d9a]">
+                        <div className="mt-1 text-base font-black text-[#5e2750]">
                           {formatCurrency(value)}
                         </div>
                       </div>
@@ -460,11 +460,11 @@ export default function PrintIRPage() {
             )}
           </section>
 
-          <section className="print-avoid-break rounded-3xl border border-[#239d9a] bg-[#f7ffff] p-6 text-center">
-            <div className="text-xs font-black uppercase tracking-[0.2em] text-[#239d9a]">
+          <section className="print-avoid-break rounded-3xl border border-[#5e2750] bg-[#f7f5f7] p-6 text-center">
+            <div className="text-xs font-black uppercase tracking-[0.2em] text-[#5e2750]">
               Total declarado
             </div>
-            <div className="mt-2 text-3xl font-black text-[#239d9a]">
+            <div className="mt-2 text-3xl font-black text-[#5e2750]">
               {formatCurrency(totalPaid)}
             </div>
           </section>
@@ -495,7 +495,7 @@ export default function PrintIRPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-4 text-center text-xs leading-6 text-slate-500">
+          <section className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-4 text-center text-xs leading-6 text-slate-500">
             <strong>{clinicName}</strong>
             <br />
             {professionalName}
