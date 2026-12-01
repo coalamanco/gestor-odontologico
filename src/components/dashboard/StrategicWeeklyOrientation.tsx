@@ -43,7 +43,7 @@ function getStrategicReading({
           openBudgetValue,
         )} em orçamentos pendentes. A postura mais inteligente é agir em duas frentes: cobrança preventiva com tom humanizado e recuperação dos orçamentos de maior valor.`,
       priority: "Alta prioridade",
-      tone: "border-amber-100 bg-amber-50 text-amber-900",
+      tone: "border-[#eadde9] bg-[#fcfafb] text-[#2c001e]",
       icon: AlertTriangle,
     };
   }
@@ -56,7 +56,7 @@ function getStrategicReading({
           openBudgetValue,
         )}. A recomendação é priorizar os pacientes com maior valor e oferecer uma decisão simples: ajustar o plano, parcelar ou agendar uma nova conversa.`,
       priority: "Oportunidade comercial",
-      tone: "border-cyan-100 bg-cyan-50 text-cyan-900",
+      tone: "border-[#eadde9] bg-[#fcfafb] text-[#2c001e]",
       icon: DollarSign,
     };
   }
@@ -67,7 +67,7 @@ function getStrategicReading({
       text:
         `Existem ${inactivePatientsCount} pacientes sem retorno há mais de 180 dias. Essa base pode gerar movimento na agenda com campanhas de revisão, limpeza e prevenção, sem depender apenas de novos pacientes.`,
       priority: "Relacionamento",
-      tone: "border-emerald-100 bg-emerald-50 text-emerald-900",
+      tone: "border-[#eadde9] bg-[#fcfafb] text-[#2c001e]",
       icon: Megaphone,
     };
   }
@@ -78,7 +78,7 @@ function getStrategicReading({
       text:
         "Os dados indicam presença relevante de implantes ou reabilitações. Vale reforçar autoridade com conteúdos educativos, casos explicativos e abordagem consultiva para tratamentos de maior ticket.",
       priority: "Crescimento premium",
-      tone: "border-violet-100 bg-violet-50 text-violet-900",
+      tone: "border-[#eadde9] bg-[#fcfafb] text-[#2c001e]",
       icon: TrendingUp,
     };
   }
@@ -119,7 +119,7 @@ export default function StrategicWeeklyOrientation(props: StrategicWeeklyOrienta
     <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
       <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-3">
-          <div className="rounded-2xl bg-[#239d9a]/10 p-3 text-[#239d9a]">
+          <div className="rounded-2xl bg-[#5e2750]/10 p-3 text-[#5e2750]">
             <Brain className="h-6 w-6" />
           </div>
 
@@ -134,7 +134,7 @@ export default function StrategicWeeklyOrientation(props: StrategicWeeklyOrienta
           </div>
         </div>
 
-        <span className="w-fit rounded-full bg-[#239d9a]/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#239d9a]">
+        <span className="w-fit rounded-full bg-[#5e2750]/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#5e2750]">
           IA local
         </span>
       </div>
@@ -169,7 +169,7 @@ export default function StrategicWeeklyOrientation(props: StrategicWeeklyOrienta
               className="rounded-2xl border border-slate-100 bg-slate-50 p-4"
             >
               <div className="mb-2 flex items-center gap-2">
-                <div className="rounded-xl bg-white p-2 text-[#239d9a]">
+                <div className="rounded-xl bg-white p-2 text-[#5e2750]">
                   <ActionIcon className="h-4 w-4" />
                 </div>
 

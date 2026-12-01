@@ -45,7 +45,7 @@ function SummaryCard({
           )}
         </div>
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-[#eefafa] text-[#239d9a]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-[#f2e8ef] text-[#5e2750]">
           <DollarSign size={18} />
         </div>
       </div>
@@ -72,7 +72,7 @@ function InsightCard({
             {label}
           </p>
 
-          <p className="mt-2 truncate text-[18px] font-semibold tracking-[-0.01em] text-[#239d9a]">
+          <p className="mt-2 truncate text-[18px] font-semibold tracking-[-0.01em] text-[#5e2750]">
             {value}
           </p>
 
@@ -83,7 +83,7 @@ function InsightCard({
           )}
         </div>
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-[#eefafa] text-[#239d9a]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-[#f2e8ef] text-[#5e2750]">
           {icon}
         </div>
       </div>

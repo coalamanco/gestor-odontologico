@@ -45,13 +45,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f7ffff] to-[#dff3f2] p-6">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f7f5f7] to-[#eadde9] p-6">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md rounded-3xl border border-[#d9eeee] bg-white p-8 shadow-sm"
+        className="w-full max-w-md rounded-3xl border border-[#e7dee5] bg-white p-8 shadow-sm"
       >
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#239d9a] text-2xl font-black text-white">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#5e2750] text-2xl font-black text-white">
             H
           </div>
 
@@ -68,7 +68,7 @@ export default function LoginPage() {
             placeholder="E-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-[#c2dddd] p-3 outline-none focus:border-[#239d9a]"
+            className="w-full rounded-xl border border-[#d6c9d3] p-3 outline-none focus:border-[#5e2750]"
           />
 
           <input
@@ -76,12 +76,12 @@ export default function LoginPage() {
             placeholder="Senha"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-[#c2dddd] p-3 outline-none focus:border-[#239d9a]"
+            className="w-full rounded-xl border border-[#d6c9d3] p-3 outline-none focus:border-[#5e2750]"
           />
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] py-3 font-black text-white shadow-sm"
+            className="w-full rounded-xl bg-gradient-to-r from-[#5e2750] to-[#772953] py-3 font-black text-white shadow-sm"
           >
             Entrar
           </button>
@@ -89,7 +89,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleResetPassword}
-            className="w-full text-sm font-bold text-[#239d9a] hover:underline"
+            className="w-full text-sm font-bold text-[#5e2750] hover:underline"
           >
             Esqueci minha senha
           </button>

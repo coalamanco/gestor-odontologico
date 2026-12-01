@@ -1581,7 +1581,7 @@ export default function ConfiguracoesPage() {
   };
 
   return (
-    <div className="min-h-screen space-y-5 bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#eef8f8] p-3 pb-24 md:p-5">
+    <div className="min-h-screen space-y-5 bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-24 md:p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-[24px] font-semibold tracking-tight text-slate-800">
@@ -1594,7 +1594,7 @@ export default function ConfiguracoesPage() {
         </div>
 
         {(loadingSettings || procedureLoading || teamLoading || anamnesisLoading || messageLoading || financialLoading) && (
-          <div className="rounded-full bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] ring-1 ring-[#d9eeee]">
+          <div className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] ring-1 ring-[#e7dee5]">
             Carregando...
           </div>
         )}
@@ -1604,10 +1604,10 @@ export default function ConfiguracoesPage() {
       <section className="grid grid-cols-1 gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <Link
           href="/configuracoes?tab=clinica"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <Settings2 size={20} />
             </div>
 
@@ -1629,10 +1629,10 @@ export default function ConfiguracoesPage() {
 
         <Link
           href="/configuracoes?tab=equipe"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <Users2 size={20} />
             </div>
 
@@ -1654,10 +1654,10 @@ export default function ConfiguracoesPage() {
 
         <Link
           href="/configuracoes?tab=procedimentos"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <Wallet size={20} />
             </div>
 
@@ -1679,10 +1679,10 @@ export default function ConfiguracoesPage() {
 
         <Link
           href="/configuracoes?tab=comunicacao"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <CalendarDays size={20} />
             </div>
 
@@ -1704,10 +1704,10 @@ export default function ConfiguracoesPage() {
 
         <Link
           href="/configuracoes?tab=financeiro"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <ShieldCheck size={20} />
             </div>
 
@@ -1729,10 +1729,10 @@ export default function ConfiguracoesPage() {
 
         <Link
           href="/configuracoes?tab=backup"
-          className="group rounded-[24px] border border-[#d9eeee] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group rounded-[24px] border border-[#e7dee5] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)] transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="flex items-start gap-3">
-            <div className="rounded-[18px] bg-[#eefafa] p-2.5 text-[#239d9a]">
+            <div className="rounded-[18px] bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <Database size={20} />
             </div>
 
@@ -1753,14 +1753,14 @@ export default function ConfiguracoesPage() {
         </Link>
       </section>
 
-      <div className="flex flex-wrap gap-1.5 rounded-[24px] border border-[#d9eeee] bg-white/95 p-1.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+      <div className="flex flex-wrap gap-1.5 rounded-[24px] border border-[#e7dee5] bg-white/95 p-1.5 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
         <button
           type="button"
           onClick={() => setTab("clinica")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "clinica"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Clínica
@@ -1771,8 +1771,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("procedimentos")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "procedimentos"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Procedimentos
@@ -1783,8 +1783,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("equipe")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "equipe"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Equipe
@@ -1795,8 +1795,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("anamnese")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "anamnese"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Anamnese
@@ -1807,8 +1807,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("comunicacao")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "comunicacao"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Comunicação
@@ -1819,8 +1819,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("financeiro")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "financeiro"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Financeiro/Fiscal
@@ -1831,8 +1831,8 @@ export default function ConfiguracoesPage() {
           onClick={() => setTab("backup")}
           className={`rounded-[18px] border-b-0 px-3.5 py-2.5 text-[12px] font-semibold transition ${
             tab === "backup"
-              ? "bg-[#239d9a] text-white shadow-sm"
-              : "text-slate-500 hover:bg-[#eefafa] hover:text-[#239d9a]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f2e8ef] hover:text-[#5e2750]"
           }`}
         >
           Backup
@@ -1841,7 +1841,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "clinica" && (
         <>
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <h2 className="text-[15px] font-semibold text-slate-700">Dados do Consultório</h2>
 
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
@@ -1849,14 +1849,14 @@ export default function ConfiguracoesPage() {
                 placeholder="Nome do consultório"
                 value={form.name}
                 onChange={(e) => handleChange("name", e.target.value)}
-                className="xl:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="xl:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <div className="flex gap-2">
                 <select
                   value={form.document_type}
                   onChange={(e) => handleChange("document_type", e.target.value)}
-                  className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm w-28 bg-white"
+                  className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm w-28 bg-white"
                 >
                   <option value="cpf">CPF</option>
                   <option value="cnpj">CNPJ</option>
@@ -1866,7 +1866,7 @@ export default function ConfiguracoesPage() {
                   placeholder={form.document_type === "cpf" ? "CPF" : "CNPJ"}
                   value={form.document}
                   onChange={(e) => handleChange("document", e.target.value)}
-                  className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm flex-1"
+                  className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm flex-1"
                 />
               </div>
 
@@ -1874,26 +1874,26 @@ export default function ConfiguracoesPage() {
                 placeholder="Nome para comunicação"
                 value={form.display_name}
                 onChange={(e) => handleChange("display_name", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Responsável pelo consultório"
                 value={form.owner}
                 onChange={(e) => handleChange("owner", e.target.value)}
-                className="xl:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="xl:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="CRO do responsável técnico"
                 value={form.cro}
                 onChange={(e) => handleChange("cro", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <h2 className="text-[15px] font-semibold text-slate-700">
               Horário de funcionamento
             </h2>
@@ -1903,7 +1903,7 @@ export default function ConfiguracoesPage() {
                 type="number"
                 value={form.start_hour}
                 onChange={(e) => handleChange("start_hour", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 placeholder="Horário inicial"
               />
 
@@ -1911,14 +1911,14 @@ export default function ConfiguracoesPage() {
                 type="number"
                 value={form.end_hour}
                 onChange={(e) => handleChange("end_hour", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 placeholder="Horário final"
               />
 
               <select
                 value={form.timezone}
                 onChange={(e) => handleChange("timezone", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm md:col-span-2 bg-white"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm md:col-span-2 bg-white"
               >
                 <option value="America/Sao_Paulo">
                   Brasília / São Paulo
@@ -1931,13 +1931,13 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   handleChange("max_patients_day", e.target.value)
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 placeholder="Máx pacientes"
               />
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <h2 className="text-[15px] font-semibold text-slate-700">
               Informações do consultório
             </h2>
@@ -1947,26 +1947,26 @@ export default function ConfiguracoesPage() {
                 placeholder="Email"
                 value={form.email}
                 onChange={(e) => handleChange("email", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Telefone"
                 value={form.phone}
                 onChange={(e) => handleChange("phone", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="WhatsApp"
                 value={form.whatsapp}
                 onChange={(e) => handleChange("whatsapp", e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <h2 className="text-[15px] font-semibold text-slate-700">Endereço do consultório</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
@@ -1974,35 +1974,35 @@ export default function ConfiguracoesPage() {
                 placeholder="CEP"
                 value={form.zip_code}
                 onChange={(e) => handleChange("zip_code", e.target.value)}
-                className="md:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="md:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Rua / Avenida"
                 value={form.address}
                 onChange={(e) => handleChange("address", e.target.value)}
-                className="md:col-span-4 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="md:col-span-4 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Número"
                 value={form.number}
                 onChange={(e) => handleChange("number", e.target.value)}
-                className="md:col-span-1 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="md:col-span-1 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Bairro"
                 value={form.district}
                 onChange={(e) => handleChange("district", e.target.value)}
-                className="md:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="md:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
                 placeholder="Cidade"
                 value={form.city}
                 onChange={(e) => handleChange("city", e.target.value)}
-                className="md:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="md:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2010,7 +2010,7 @@ export default function ConfiguracoesPage() {
                 value={form.state}
                 onChange={(e) => handleChange("state", e.target.value)}
                 maxLength={2}
-                className="md:col-span-1 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm uppercase"
+                className="md:col-span-1 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm uppercase"
               />
             </div>
 
@@ -2019,11 +2019,11 @@ export default function ConfiguracoesPage() {
             </p>
           </div>
 
-          <div className="sticky bottom-0 flex justify-end border-t border-[#d9eeee] bg-[#f7ffff]/90 py-3 backdrop-blur-sm">
+          <div className="sticky bottom-0 flex justify-end border-t border-[#e7dee5] bg-[#f7f5f7]/90 py-3 backdrop-blur-sm">
             <button
               onClick={saveClinicSettings}
               disabled={loading}
-              className="rounded-xl bg-[#239d9a] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-[#1f8f8c] disabled:opacity-60"
+              className="rounded-xl bg-[#5e2750] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
             >
               {loading ? "Salvando..." : "Salvar configurações"}
             </button>
@@ -2033,7 +2033,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "procedimentos" && (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-slate-700">
@@ -2048,7 +2048,7 @@ export default function ConfiguracoesPage() {
                 placeholder="Buscar procedimento"
                 value={procedureSearch}
                 onChange={(e) => setProcedureSearch(e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm lg:w-80"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm lg:w-80"
               />
             </div>
 
@@ -2059,7 +2059,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setProcedureForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="xl:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="xl:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2071,7 +2071,7 @@ export default function ConfiguracoesPage() {
                     categoria: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2081,7 +2081,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setProcedureForm((prev) => ({ ...prev, price: e.target.value }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
 
@@ -2090,7 +2090,7 @@ export default function ConfiguracoesPage() {
                 <button
                   type="button"
                   onClick={resetProcedureForm}
-                  className="rounded-xl border border-[#d9eeee] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fbffff]"
+                  className="rounded-xl border border-[#e7dee5] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fcfafb]"
                 >
                   Cancelar edição
                 </button>
@@ -2100,15 +2100,15 @@ export default function ConfiguracoesPage() {
                 type="button"
                 onClick={saveProcedure}
                 disabled={procedureLoading}
-                className="rounded-xl bg-[#239d9a] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#1f8f8c] disabled:opacity-60"
+                className="rounded-xl bg-[#5e2750] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
               >
                 {procedureForm.id ? "Salvar alteração" : "Adicionar procedimento"}
               </button>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-[#d9eeee] bg-white/95 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
-            <div className="grid grid-cols-[2fr_1fr_1fr_150px] border-b border-[#d9eeee] bg-[#fbffff] text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white/95 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
+            <div className="grid grid-cols-[2fr_1fr_1fr_150px] border-b border-[#e7dee5] bg-[#fcfafb] text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               <div className="p-3">Procedimento</div>
               <div className="p-3">Categoria</div>
               <div className="p-3">Valor</div>
@@ -2123,7 +2123,7 @@ export default function ConfiguracoesPage() {
               filteredProcedures.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[2fr_1fr_1fr_150px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                  className="grid grid-cols-[2fr_1fr_1fr_150px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                 >
                   <div className="p-3 font-medium text-slate-700">
                     {item.name}
@@ -2141,7 +2141,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => editProcedure(item)}
-                      className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                     >
                       Editar
                     </button>
@@ -2149,7 +2149,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => deleteProcedure(item)}
-                      className="rounded-lg border border-[#d9eeee] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fbffff]"
+                      className="rounded-lg border border-[#e7dee5] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fcfafb]"
                     >
                       Excluir
                     </button>
@@ -2163,7 +2163,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "equipe" && (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-slate-700">
@@ -2178,7 +2178,7 @@ export default function ConfiguracoesPage() {
                 placeholder="Buscar profissional"
                 value={teamSearch}
                 onChange={(e) => setTeamSearch(e.target.value)}
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm lg:w-80"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm lg:w-80"
               />
             </div>
 
@@ -2189,7 +2189,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setMemberForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="xl:col-span-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="xl:col-span-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2198,7 +2198,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setMemberForm((prev) => ({ ...prev, cro: e.target.value }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2210,7 +2210,7 @@ export default function ConfiguracoesPage() {
                     specialty: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2219,7 +2219,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setMemberForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <input
@@ -2228,7 +2228,7 @@ export default function ConfiguracoesPage() {
                 onChange={(e) =>
                   setMemberForm((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
 
@@ -2252,7 +2252,7 @@ export default function ConfiguracoesPage() {
                   <button
                     type="button"
                     onClick={resetMemberForm}
-                    className="rounded-xl border border-[#d9eeee] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fbffff]"
+                    className="rounded-xl border border-[#e7dee5] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fcfafb]"
                   >
                     Cancelar edição
                   </button>
@@ -2262,7 +2262,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={saveMember}
                   disabled={teamLoading}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#1f8f8c] disabled:opacity-60"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
                 >
                   {memberForm.id ? "Salvar alteração" : "Adicionar profissional"}
                 </button>
@@ -2270,13 +2270,13 @@ export default function ConfiguracoesPage() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-sm text-slate-600">
-            <span className="font-semibold text-[#239d9a]">Google Agenda individual:</span>{" "}
+          <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-sm text-slate-600">
+            <span className="font-semibold text-[#5e2750]">Google Agenda individual:</span>{" "}
             conecte cada profissional ao próprio calendário. Na próxima etapa, cada consulta poderá ser enviada para o calendário do profissional selecionado.
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-[#d9eeee] bg-white/95 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
-            <div className="grid grid-cols-[1.4fr_0.8fr_1fr_1fr_1.3fr_220px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white/95 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
+            <div className="grid grid-cols-[1.4fr_0.8fr_1fr_1fr_1.3fr_220px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               <div className="p-3">Profissional</div>
               <div className="p-3">CRO</div>
               <div className="p-3">Especialidade</div>
@@ -2296,7 +2296,7 @@ export default function ConfiguracoesPage() {
                 return (
                   <div
                     key={item.id}
-                    className="grid grid-cols-[1.4fr_0.8fr_1fr_1fr_1.3fr_220px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                    className="grid grid-cols-[1.4fr_0.8fr_1fr_1fr_1.3fr_220px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                   >
                     <div className="p-3">
                       <div className="font-semibold text-slate-700">
@@ -2324,7 +2324,7 @@ export default function ConfiguracoesPage() {
                       <div
                         className={`inline-flex rounded-full px-3 py-1 text-[12px] font-semibold ${
                           isGoogleConnected
-                            ? "bg-emerald-100 text-[#239d9a]"
+                            ? "bg-emerald-100 text-[#5e2750]"
                             : "bg-slate-100 text-slate-500"
                         }`}
                       >
@@ -2347,7 +2347,7 @@ export default function ConfiguracoesPage() {
                         <button
                           type="button"
                           onClick={() => editMember(item)}
-                          className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                          className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                         >
                           Editar
                         </button>
@@ -2355,7 +2355,7 @@ export default function ConfiguracoesPage() {
                         <button
                           type="button"
                           onClick={() => deleteMember(item)}
-                          className="rounded-lg border border-[#d9eeee] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fbffff]"
+                          className="rounded-lg border border-[#e7dee5] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fcfafb]"
                         >
                           Excluir
                         </button>
@@ -2365,7 +2365,7 @@ export default function ConfiguracoesPage() {
                         <button
                           type="button"
                           onClick={() => connectProfessionalGoogle(item)}
-                          className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                          className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                         >
                           {isGoogleConnected ? "Reconectar Google" : "Conectar Google"}
                         </button>
@@ -2374,7 +2374,7 @@ export default function ConfiguracoesPage() {
                           <button
                             type="button"
                             onClick={() => removeProfessionalGoogleConnection(item)}
-                            className="rounded-lg bg-[#f7ffff] px-3 py-1 text-[12px] font-semibold text-[#0f766e] hover:bg-amber-100"
+                            className="rounded-lg bg-[#f7f5f7] px-3 py-1 text-[12px] font-semibold text-[#0f766e] hover:bg-amber-100"
                           >
                             Remover Google
                           </button>
@@ -2391,7 +2391,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "anamnese" && (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-slate-700">
@@ -2407,7 +2407,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={seedDefaultAnamnesis}
                   disabled={anamnesisLoading}
-                  className="rounded-xl border border-[#c2dddd] bg-[#eefafa] px-4 py-3 text-[13px] font-semibold text-[#239d9a] hover:bg-[#dff3f2] disabled:opacity-60"
+                  className="rounded-xl border border-[#d6c9d3] bg-[#f2e8ef] px-4 py-3 text-[13px] font-semibold text-[#5e2750] hover:bg-[#eadde9] disabled:opacity-60"
                 >
                   Inserir anamnese completa
                 </button>
@@ -2416,7 +2416,7 @@ export default function ConfiguracoesPage() {
                   placeholder="Buscar pergunta"
                   value={anamnesisSearch}
                   onChange={(e) => setAnamnesisSearch(e.target.value)}
-                  className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm lg:w-80"
+                  className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm lg:w-80"
                 />
               </div>
             </div>
@@ -2431,7 +2431,7 @@ export default function ConfiguracoesPage() {
                     question: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
 
               <select
@@ -2442,7 +2442,7 @@ export default function ConfiguracoesPage() {
                     type: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm bg-white"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm bg-white"
               >
                 <option value="yes_no">Sim/Não</option>
                 <option value="text">Texto</option>
@@ -2458,7 +2458,7 @@ export default function ConfiguracoesPage() {
                     options: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
 
@@ -2482,7 +2482,7 @@ export default function ConfiguracoesPage() {
                   <button
                     type="button"
                     onClick={resetAnamnesisForm}
-                    className="rounded-xl border border-[#d9eeee] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fbffff]"
+                    className="rounded-xl border border-[#e7dee5] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fcfafb]"
                   >
                     Cancelar edição
                   </button>
@@ -2492,7 +2492,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={saveAnamnesisQuestion}
                   disabled={anamnesisLoading}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#1f8f8c] disabled:opacity-60"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
                 >
                   {anamnesisForm.id ? "Salvar alteração" : "Adicionar pergunta"}
                 </button>
@@ -2500,8 +2500,8 @@ export default function ConfiguracoesPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-[#d9eeee] bg-white/95 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
-            <div className="grid grid-cols-[2fr_180px_120px_150px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white/95 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
+            <div className="grid grid-cols-[2fr_180px_120px_150px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               <div className="p-3">Pergunta</div>
               <div className="p-3">Tipo</div>
               <div className="p-3">Status</div>
@@ -2516,7 +2516,7 @@ export default function ConfiguracoesPage() {
               filteredAnamnesis.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[2fr_180px_120px_150px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                  className="grid grid-cols-[2fr_180px_120px_150px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                 >
                   <div className="p-3">
                     <div className="font-semibold text-slate-700">
@@ -2538,7 +2538,7 @@ export default function ConfiguracoesPage() {
                       className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
                         item.active === false
                           ? "bg-slate-100 text-slate-500"
-                          : "bg-emerald-100 text-[#239d9a]"
+                          : "bg-emerald-100 text-[#5e2750]"
                       }`}
                     >
                       {item.active === false ? "Inativa" : "Ativa"}
@@ -2549,7 +2549,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => editAnamnesisQuestion(item)}
-                      className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                     >
                       Editar
                     </button>
@@ -2557,7 +2557,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => deleteAnamnesisQuestion(item)}
-                      className="rounded-lg border border-[#d9eeee] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fbffff]"
+                      className="rounded-lg border border-[#e7dee5] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fcfafb]"
                     >
                       Excluir
                     </button>
@@ -2571,7 +2571,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "comunicacao" && (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-slate-700">
@@ -2587,7 +2587,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={seedDefaultMessages}
                   disabled={messageLoading}
-                  className="rounded-xl border border-[#c2dddd] bg-[#eefafa] px-4 py-3 text-[13px] font-semibold text-[#239d9a] hover:bg-[#dff3f2] disabled:opacity-60"
+                  className="rounded-xl border border-[#d6c9d3] bg-[#f2e8ef] px-4 py-3 text-[13px] font-semibold text-[#5e2750] hover:bg-[#eadde9] disabled:opacity-60"
                 >
                   Inserir mensagens padrão
                 </button>
@@ -2596,13 +2596,13 @@ export default function ConfiguracoesPage() {
                   placeholder="Buscar mensagem"
                   value={messageSearch}
                   onChange={(e) => setMessageSearch(e.target.value)}
-                  className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm lg:w-80"
+                  className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm lg:w-80"
                 />
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-[12px] text-slate-600">
-              <span className="font-semibold text-[#239d9a]">Campos disponíveis:</span>{" "}
+            <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-[12px] text-slate-600">
+              <span className="font-semibold text-[#5e2750]">Campos disponíveis:</span>{" "}
               {"{{nome}}"}, {"{{data}}"}, {"{{hora}}"}, {"{{valor}}"}, {"{{procedimento}}"}.
               Eles serão preenchidos automaticamente nas próximas integrações.
             </div>
@@ -2616,7 +2616,7 @@ export default function ConfiguracoesPage() {
                     type: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm bg-white"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm bg-white"
               >
                 <option value="confirmacao">Confirmação</option>
                 <option value="lembrete">Lembrete</option>
@@ -2635,7 +2635,7 @@ export default function ConfiguracoesPage() {
                     title: e.target.value,
                   }))
                 }
-                className="rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
 
@@ -2648,7 +2648,7 @@ export default function ConfiguracoesPage() {
                   content: e.target.value,
                 }))
               }
-              className="min-h-[140px] w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+              className="min-h-[140px] w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2671,7 +2671,7 @@ export default function ConfiguracoesPage() {
                   <button
                     type="button"
                     onClick={resetMessageForm}
-                    className="rounded-xl border border-[#d9eeee] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fbffff]"
+                    className="rounded-xl border border-[#e7dee5] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-[#fcfafb]"
                   >
                     Cancelar edição
                   </button>
@@ -2681,7 +2681,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={saveMessageTemplate}
                   disabled={messageLoading}
-                  className="rounded-xl bg-[#239d9a] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#1f8f8c] disabled:opacity-60"
+                  className="rounded-xl bg-[#5e2750] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-[#2c001e] disabled:opacity-60"
                 >
                   {messageForm.id ? "Salvar alteração" : "Adicionar mensagem"}
                 </button>
@@ -2689,8 +2689,8 @@ export default function ConfiguracoesPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-[#d9eeee] bg-white/95 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
-            <div className="grid grid-cols-[160px_1fr_120px_150px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white/95 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
+            <div className="grid grid-cols-[160px_1fr_120px_150px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               <div className="p-3">Tipo</div>
               <div className="p-3">Mensagem</div>
               <div className="p-3">Status</div>
@@ -2705,7 +2705,7 @@ export default function ConfiguracoesPage() {
               filteredMessages.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[160px_1fr_120px_150px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                  className="grid grid-cols-[160px_1fr_120px_150px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                 >
                   <div className="p-3 font-bold text-slate-600">
                     {getMessageTypeLabel(item.type)}
@@ -2725,7 +2725,7 @@ export default function ConfiguracoesPage() {
                       className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
                         item.active === false
                           ? "bg-slate-100 text-slate-500"
-                          : "bg-emerald-100 text-[#239d9a]"
+                          : "bg-emerald-100 text-[#5e2750]"
                       }`}
                     >
                       {item.active === false ? "Inativa" : "Ativa"}
@@ -2736,7 +2736,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => editMessageTemplate(item)}
-                      className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                     >
                       Editar
                     </button>
@@ -2744,7 +2744,7 @@ export default function ConfiguracoesPage() {
                     <button
                       type="button"
                       onClick={() => deleteMessageTemplate(item)}
-                      className="rounded-lg border border-[#d9eeee] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fbffff]"
+                      className="rounded-lg border border-[#e7dee5] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fcfafb]"
                     >
                       Excluir
                     </button>
@@ -2758,7 +2758,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "financeiro" && (
         <div className="space-y-4">
-          <div className="rounded-[24px] border border-[#d9eeee] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+          <div className="rounded-[24px] border border-[#e7dee5] bg-white/95 p-4 space-y-4 shadow-[0_6px_18px_rgba(94,39,80,0.045)]">
             <div>
               <h2 className="text-[15px] font-semibold text-slate-700">
                 Configurações financeiro/fiscal
@@ -2778,7 +2778,7 @@ export default function ConfiguracoesPage() {
                   onChange={(e) =>
                     handleFinancialChange("default_receipt_type", e.target.value)
                   }
-                  className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm bg-white"
+                  className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm bg-white"
                 >
                   <option value="simples">Recibo simples</option>
                   <option value="ir">Recibo para declaração de IR</option>
@@ -2797,7 +2797,7 @@ export default function ConfiguracoesPage() {
                     handleFinancialChange("default_due_days", e.target.value)
                   }
                   placeholder="Dias após lançamento"
-                  className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                  className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 />
               </div>
 
@@ -2809,7 +2809,7 @@ export default function ConfiguracoesPage() {
                   value={financialSettings.pix_key}
                   onChange={(e) => handleFinancialChange("pix_key", e.target.value)}
                   placeholder="CPF, celular, e-mail ou chave aleatória"
-                  className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                  className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 />
               </div>
             </div>
@@ -2824,7 +2824,7 @@ export default function ConfiguracoesPage() {
                   handleFinancialChange("accepted_payment_methods", e.target.value)
                 }
                 placeholder="Pix, Dinheiro, Cartão de crédito..."
-                className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
               <p className="mt-1 text-[11px] text-slate-400">
                 Separe as formas de pagamento por vírgula.
@@ -2842,7 +2842,7 @@ export default function ConfiguracoesPage() {
                   onChange={(e) =>
                     handleFinancialChange("late_fee_percent", e.target.value)
                   }
-                  className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                  className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 />
               </div>
 
@@ -2856,7 +2856,7 @@ export default function ConfiguracoesPage() {
                   onChange={(e) =>
                     handleFinancialChange("interest_percent_month", e.target.value)
                   }
-                  className="w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                  className="w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
                 />
               </div>
             </div>
@@ -2871,7 +2871,7 @@ export default function ConfiguracoesPage() {
                   handleFinancialChange("receipt_note", e.target.value)
                 }
                 placeholder="Ex.: Recebemos a importância referente aos serviços odontológicos prestados."
-                className="min-h-[120px] w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#84d5d3] focus:bg-white focus:shadow-sm"
+                className="min-h-[120px] w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700 outline-none transition focus:border-[#b48ca8] focus:bg-white focus:shadow-sm"
               />
             </div>
 
@@ -2880,15 +2880,15 @@ export default function ConfiguracoesPage() {
                 type="button"
                 onClick={saveFinancialSettings}
                 disabled={financialLoading}
-                className="rounded-xl bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] px-6 py-3 text-[13px] font-semibold text-white shadow-sm disabled:opacity-60"
+                className="rounded-xl bg-gradient-to-r from-[#5e2750] to-[#925577] px-6 py-3 text-[13px] font-semibold text-white shadow-sm disabled:opacity-60"
               >
                 {financialLoading ? "Salvando..." : "Salvar financeiro/fiscal"}
               </button>
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-sm text-slate-600">
-            <span className="font-semibold text-[#239d9a]">Próxima integração:</span>{" "}
+          <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-sm text-slate-600">
+            <span className="font-semibold text-[#5e2750]">Próxima integração:</span>{" "}
             usar estas configurações automaticamente no financeiro do paciente,
             emissão de recibo e mensagem de cobrança por WhatsApp.
           </div>
@@ -2898,7 +2898,7 @@ export default function ConfiguracoesPage() {
 
       {tab === "backup" && (
         <div className="space-y-4">
-          <div className="rounded-[20px] border border-[#c2dddd] bg-white p-6 shadow-sm">
+          <div className="rounded-[20px] border border-[#d6c9d3] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-xl font-semibold text-slate-800">
@@ -2914,14 +2914,14 @@ export default function ConfiguracoesPage() {
               <button
                 type="button"
                 onClick={generateSystemBackup}
-                className="rounded-[20px] bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] px-6 py-4 text-[13px] font-semibold text-white shadow-sm hover:opacity-90"
+                className="rounded-[20px] bg-gradient-to-r from-[#5e2750] to-[#925577] px-6 py-4 text-[13px] font-semibold text-white shadow-sm hover:opacity-90"
               >
                 Gerar backup completo
               </button>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
-              <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+              <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                 <div className="text-[13px] font-semibold text-slate-800">
                   Dados incluídos
                 </div>
@@ -2930,7 +2930,7 @@ export default function ConfiguracoesPage() {
                 </p>
               </div>
 
-              <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+              <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                 <div className="text-[13px] font-semibold text-slate-800">
                   Formato
                 </div>
@@ -2939,7 +2939,7 @@ export default function ConfiguracoesPage() {
                 </p>
               </div>
 
-              <div className="rounded-[20px] border border-amber-200 bg-[#f7ffff] p-4">
+              <div className="rounded-[20px] border border-amber-200 bg-[#f7f5f7] p-4">
                 <div className="text-[13px] font-semibold text-amber-800">
                   Recomendação
                 </div>
@@ -2950,7 +2950,7 @@ export default function ConfiguracoesPage() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#c2dddd] bg-white p-6 shadow-sm">
+          <div className="rounded-[20px] border border-[#d6c9d3] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-xl font-semibold text-slate-800">
@@ -2967,7 +2967,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={loadCloudBackups}
                   disabled={cloudBackupLoading}
-                  className="rounded-[20px] border border-[#c2dddd] bg-[#f7ffff] px-5 py-3 text-[13px] font-semibold text-[#239d9a] hover:bg-[#eefafa] disabled:opacity-60"
+                  className="rounded-[20px] border border-[#d6c9d3] bg-[#f7f5f7] px-5 py-3 text-[13px] font-semibold text-[#5e2750] hover:bg-[#f2e8ef] disabled:opacity-60"
                 >
                   Atualizar histórico
                 </button>
@@ -2976,7 +2976,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={generateCloudBackupNow}
                   disabled={cloudBackupLoading}
-                  className="rounded-[20px] bg-gradient-to-r from-[#1db7b3] to-[#7ccfce] px-5 py-3 text-[13px] font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
+                  className="rounded-[20px] bg-gradient-to-r from-[#5e2750] to-[#925577] px-5 py-3 text-[13px] font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
                 >
                   {cloudBackupLoading ? "Processando..." : "Gerar backup online agora"}
                 </button>
@@ -2985,7 +2985,7 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={connectGoogleDriveBackup}
                   disabled={cloudBackupLoading}
-                  className="rounded-[20px] border border-[#c2dddd] bg-white px-5 py-3 text-[13px] font-semibold text-[#239d9a] shadow-sm hover:bg-[#eefafa] disabled:opacity-60"
+                  className="rounded-[20px] border border-[#d6c9d3] bg-white px-5 py-3 text-[13px] font-semibold text-[#5e2750] shadow-sm hover:bg-[#f2e8ef] disabled:opacity-60"
                 >
                   Conectar Google Drive
                 </button>
@@ -2994,20 +2994,20 @@ export default function ConfiguracoesPage() {
                   type="button"
                   onClick={generateGoogleDriveBackupNow}
                   disabled={cloudBackupLoading}
-                  className="rounded-[20px] border border-emerald-200 bg-[#eefafa] px-5 py-3 text-[13px] font-semibold text-[#239d9a] shadow-sm hover:bg-emerald-100 disabled:opacity-60"
+                  className="rounded-[20px] border border-emerald-200 bg-[#f2e8ef] px-5 py-3 text-[13px] font-semibold text-[#5e2750] shadow-sm hover:bg-emerald-100 disabled:opacity-60"
                 >
                   {cloudBackupLoading ? "Processando..." : "Enviar ao Google Drive"}
                 </button>
               </div>
             </div>
 
-            <div className="mt-5 rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-[12px] text-slate-600">
-              <span className="font-semibold text-[#239d9a]">Modo atual:</span>{" "}
+            <div className="mt-5 rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-[12px] text-slate-600">
+              <span className="font-semibold text-[#5e2750]">Modo atual:</span>{" "}
               backup manual online. Para usar o Drive, conecte primeiro o Google Drive por esta aba. Essa conexão é global do sistema e não depende do profissional selecionado na agenda.
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[20px] border border-[#c2dddd] bg-white">
-              <div className="grid grid-cols-[1fr_130px_170px_180px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+            <div className="mt-5 overflow-hidden rounded-[20px] border border-[#d6c9d3] bg-white">
+              <div className="grid grid-cols-[1fr_130px_170px_180px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                 <div className="p-3">Arquivo</div>
                 <div className="p-3 text-center">Tamanho</div>
                 <div className="p-3 text-center">Criado em</div>
@@ -3022,7 +3022,7 @@ export default function ConfiguracoesPage() {
                 cloudBackups.map((item) => (
                   <div
                     key={item.path}
-                    className="grid grid-cols-[1fr_130px_170px_180px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                    className="grid grid-cols-[1fr_130px_170px_180px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                   >
                     <div className="p-3">
                       <div className="font-semibold text-slate-700 break-all">{item.name}</div>
@@ -3041,7 +3041,7 @@ export default function ConfiguracoesPage() {
                       <button
                         type="button"
                         onClick={() => downloadCloudBackup(item.path)}
-                        className="rounded-lg bg-[#eefafa] px-3 py-1 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                        className="rounded-lg bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                       >
                         Download
                       </button>
@@ -3049,7 +3049,7 @@ export default function ConfiguracoesPage() {
                       <button
                         type="button"
                         onClick={() => deleteCloudBackup(item.path)}
-                        className="rounded-lg border border-[#d9eeee] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fbffff]"
+                        className="rounded-lg border border-[#e7dee5] bg-white px-3 py-1 text-[11px] font-semibold text-slate-500 hover:bg-[#fcfafb]"
                       >
                         Excluir
                       </button>
@@ -3060,7 +3060,7 @@ export default function ConfiguracoesPage() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#c2dddd] bg-white p-6 shadow-sm">
+          <div className="rounded-[20px] border border-[#d6c9d3] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-xl font-semibold text-slate-800">
@@ -3073,7 +3073,7 @@ export default function ConfiguracoesPage() {
                 </p>
               </div>
 
-              <label className="cursor-pointer rounded-[20px] border border-[#c2dddd] bg-[#f7ffff] px-6 py-4 text-center text-[13px] font-semibold text-[#239d9a] hover:bg-[#eefafa]">
+              <label className="cursor-pointer rounded-[20px] border border-[#d6c9d3] bg-[#f7f5f7] px-6 py-4 text-center text-[13px] font-semibold text-[#5e2750] hover:bg-[#f2e8ef]">
                 Selecionar arquivo JSON
                 <input
                   type="file"
@@ -3085,14 +3085,14 @@ export default function ConfiguracoesPage() {
             </div>
 
             {backupFileName && (
-              <div className="mt-4 rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-sm text-slate-600">
-                <span className="font-semibold text-[#239d9a]">Arquivo selecionado:</span>{" "}
+              <div className="mt-4 rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-sm text-slate-600">
+                <span className="font-semibold text-[#5e2750]">Arquivo selecionado:</span>{" "}
                 {backupFileName}
               </div>
             )}
 
             {backupChecking && (
-              <div className="mt-4 rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-[13px] font-semibold text-[#239d9a]">
+              <div className="mt-4 rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-[13px] font-semibold text-[#5e2750]">
                 Verificando backup...
               </div>
             )}
@@ -3102,8 +3102,8 @@ export default function ConfiguracoesPage() {
                 <div
                   className={`rounded-[20px] border p-4 ${
                     backupValidation.valid
-                      ? "border-emerald-200 bg-[#eefafa]"
-                      : "border-[#d9eeee] bg-[#f7ffff]"
+                      ? "border-emerald-200 bg-[#f2e8ef]"
+                      : "border-[#e7dee5] bg-[#f7f5f7]"
                   }`}
                 >
                   <div
@@ -3118,7 +3118,7 @@ export default function ConfiguracoesPage() {
 
                   <p
                     className={`mt-1 text-[12px] ${
-                      backupValidation.valid ? "text-[#239d9a]" : "text-[#0f766e]"
+                      backupValidation.valid ? "text-[#5e2750]" : "text-[#0f766e]"
                     }`}
                   >
                     A verificação foi feita apenas no navegador. Nenhum dado foi enviado ou alterado no banco.
@@ -3126,7 +3126,7 @@ export default function ConfiguracoesPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                     <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       Data do backup
                     </div>
@@ -3135,7 +3135,7 @@ export default function ConfiguracoesPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                     <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       Versão
                     </div>
@@ -3144,7 +3144,7 @@ export default function ConfiguracoesPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                     <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       Pacientes
                     </div>
@@ -3153,7 +3153,7 @@ export default function ConfiguracoesPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                     <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       Consultas
                     </div>
@@ -3162,7 +3162,7 @@ export default function ConfiguracoesPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                     <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       Financeiro
                     </div>
@@ -3172,7 +3172,7 @@ export default function ConfiguracoesPage() {
                   </div>
                 </div>
 
-                <div className="rounded-[20px] border border-[#c2dddd] bg-white p-5 shadow-sm">
+                <div className="rounded-[20px] border border-[#d6c9d3] bg-white p-5 shadow-sm">
                   <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <div>
                       <h3 className="text-base font-semibold text-slate-800">
@@ -3186,36 +3186,36 @@ export default function ConfiguracoesPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-full bg-[#eefafa] px-4 py-2 text-[13px] font-semibold text-[#239d9a]">
+                    <div className="rounded-full bg-[#f2e8ef] px-4 py-2 text-[13px] font-semibold text-[#5e2750]">
                       {backupValidation.compatibilityPercent}% compatível
                     </div>
                   </div>
 
                   <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className={backupValidation.valid ? "h-full rounded-full bg-[#239d9a]" : "h-full rounded-full bg-[#f7ffff]0"}
+                      className={backupValidation.valid ? "h-full rounded-full bg-[#5e2750]" : "h-full rounded-full bg-[#f7f5f7]0"}
                       style={{ width: `${Math.max(backupValidation.compatibilityPercent, 6)}%` }}
                     />
                   </div>
 
                   <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
-                    <div className="rounded-xl border border-[#d9eeee] bg-[#f7ffff] p-3">
+                    <div className="rounded-xl border border-[#e7dee5] bg-[#f7f5f7] p-3">
                       <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">Total</div>
                       <div className="mt-1 text-lg font-semibold text-slate-800">{backupValidation.totalRecords}</div>
                     </div>
-                    <div className="rounded-xl border border-[#d9eeee] bg-[#f7ffff] p-3">
+                    <div className="rounded-xl border border-[#e7dee5] bg-[#f7f5f7] p-3">
                       <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">Obrigatórias OK</div>
                       <div className="mt-1 text-lg font-semibold text-slate-800">{backupValidation.requiredPresentCount}/{backupValidation.requiredTotalCount}</div>
                     </div>
-                    <div className="rounded-xl border border-[#d9eeee] bg-[#f7ffff] p-3">
+                    <div className="rounded-xl border border-[#e7dee5] bg-[#f7f5f7] p-3">
                       <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">Opcionais presentes</div>
                       <div className="mt-1 text-lg font-semibold text-slate-800">{backupValidation.optionalPresentCount}/{backupValidation.optionalTotalCount}</div>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-[20px] border border-[#c2dddd] bg-white overflow-hidden">
-                  <div className="grid grid-cols-[1fr_120px_120px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                <div className="rounded-[20px] border border-[#d6c9d3] bg-white overflow-hidden">
+                  <div className="grid grid-cols-[1fr_120px_120px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                     <div className="p-3">Tabela</div>
                     <div className="p-3 text-center">Registros</div>
                     <div className="p-3 text-right">Status</div>
@@ -3224,7 +3224,7 @@ export default function ConfiguracoesPage() {
                   {backupValidation.tables.map((item) => (
                     <div
                       key={item.key}
-                      className="grid grid-cols-[1fr_120px_120px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                      className="grid grid-cols-[1fr_120px_120px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                     >
                       <div className="p-3">
                         <div className="font-semibold text-slate-700">{item.label}</div>
@@ -3241,9 +3241,9 @@ export default function ConfiguracoesPage() {
                         <span
                           className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
                             item.present
-                              ? "bg-emerald-100 text-[#239d9a]"
+                              ? "bg-emerald-100 text-[#5e2750]"
                               : item.required
-                                ? "bg-[#eefafa] text-[#0f766e]"
+                                ? "bg-[#f2e8ef] text-[#0f766e]"
                                 : "bg-amber-100 text-[#0f766e]"
                           }`}
                         >
@@ -3255,8 +3255,8 @@ export default function ConfiguracoesPage() {
                 </div>
 
                 {backupValidation.optionalMissingCount > 0 && backupValidation.valid && (
-                  <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4 text-sm text-slate-600">
-                    <span className="font-semibold text-[#239d9a]">Observação:</span>{" "}
+                  <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4 text-sm text-slate-600">
+                    <span className="font-semibold text-[#5e2750]">Observação:</span>{" "}
                     este backup não contém algumas tabelas opcionais. Isso é normal em backups antigos ou quando essas áreas ainda não tinham registros.
                   </div>
                 )}
@@ -3264,7 +3264,7 @@ export default function ConfiguracoesPage() {
                 {(backupValidation.errors.length > 0 || backupValidation.warnings.length > 0) && (
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {backupValidation.errors.length > 0 && (
-                      <div className="rounded-[20px] border border-[#d9eeee] bg-[#f7ffff] p-4">
+                      <div className="rounded-[20px] border border-[#e7dee5] bg-[#f7f5f7] p-4">
                         <div className="text-[13px] font-semibold text-[#0f766e]">
                           Erros encontrados
                         </div>
@@ -3277,7 +3277,7 @@ export default function ConfiguracoesPage() {
                     )}
 
                     {backupValidation.warnings.length > 0 && (
-                      <div className="rounded-[20px] border border-amber-200 bg-[#f7ffff] p-4">
+                      <div className="rounded-[20px] border border-amber-200 bg-[#f7f5f7] p-4">
                         <div className="text-[13px] font-semibold text-amber-800">
                           Alertas importantes
                         </div>
@@ -3292,7 +3292,7 @@ export default function ConfiguracoesPage() {
                 )}
 
                 {backupValidation.valid && (
-                  <div className="rounded-[20px] border border-amber-200 bg-[#f7ffff] p-5 space-y-4">
+                  <div className="rounded-[20px] border border-amber-200 bg-[#f7f5f7] p-5 space-y-4">
                     <div>
                       <h3 className="text-lg font-semibold text-amber-900">
                         Restaurar backup
@@ -3344,8 +3344,8 @@ export default function ConfiguracoesPage() {
                 )}
 
                 {backupRestoreResults.length > 0 && (
-                  <div className="rounded-[20px] border border-[#c2dddd] bg-white overflow-hidden">
-                    <div className="grid grid-cols-[1fr_120px_160px] bg-[#f7ffff] border-b border-[#c2dddd] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <div className="rounded-[20px] border border-[#d6c9d3] bg-white overflow-hidden">
+                    <div className="grid grid-cols-[1fr_120px_160px] bg-[#f7f5f7] border-b border-[#d6c9d3] text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                       <div className="p-3">Restauração</div>
                       <div className="p-3 text-center">Registros</div>
                       <div className="p-3 text-right">Resultado</div>
@@ -3354,7 +3354,7 @@ export default function ConfiguracoesPage() {
                     {backupRestoreResults.map((item) => (
                       <div
                         key={item.key}
-                        className="grid grid-cols-[1fr_120px_160px] border-b border-[#edf7f7] text-[13px] last:border-b-0"
+                        className="grid grid-cols-[1fr_120px_160px] border-b border-[#f0eaf0] text-[13px] last:border-b-0"
                       >
                         <div className="p-3">
                           <div className="font-semibold text-slate-700">{item.label}</div>
@@ -3369,8 +3369,8 @@ export default function ConfiguracoesPage() {
                           <span
                             className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
                               item.success
-                                ? "bg-emerald-100 text-[#239d9a]"
-                                : "bg-[#eefafa] text-[#0f766e]"
+                                ? "bg-emerald-100 text-[#5e2750]"
+                                : "bg-[#f2e8ef] text-[#0f766e]"
                             }`}
                           >
                             {item.success ? "OK" : "Erro"}

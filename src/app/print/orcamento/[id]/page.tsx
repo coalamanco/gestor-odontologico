@@ -369,7 +369,7 @@ export default function PrintOrcamentoPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7ffff] p-6 text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f5f7] p-6 text-slate-600">
         Carregando orçamento...
       </div>
     );
@@ -377,8 +377,8 @@ export default function PrintOrcamentoPage() {
 
   if (!budget) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7ffff] p-6">
-        <div className="rounded-3xl border border-[#d9eeee] bg-white p-8 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f5f7] p-6">
+        <div className="rounded-3xl border border-[#e7dee5] bg-white p-8 text-center shadow-sm">
           <h1 className="text-xl font-black text-slate-800">
             Orçamento não encontrado
           </h1>
@@ -386,7 +386,7 @@ export default function PrintOrcamentoPage() {
           <button
             type="button"
             onClick={goBackToBudget}
-            className="mt-4 rounded-xl bg-[#239d9a] px-5 py-2 text-sm font-black text-white"
+            className="mt-4 rounded-xl bg-[#5e2750] px-5 py-2 text-sm font-black text-white"
           >
             Voltar
           </button>
@@ -396,7 +396,7 @@ export default function PrintOrcamentoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#edf8f8] p-3 print:bg-white print:p-0 md:p-6">
+    <div className="min-h-screen bg-[#f5eef3] p-3 print:bg-white print:p-0 md:p-6">
       <style jsx global>{`
         @media print {
           .no-print {
@@ -431,7 +431,7 @@ export default function PrintOrcamentoPage() {
         <button
           type="button"
           onClick={goBackToBudget}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fbffff]"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fcfafb]"
         >
           <ArrowLeft size={17} />
           Voltar
@@ -441,7 +441,7 @@ export default function PrintOrcamentoPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm"
           >
             <Printer size={17} />
             Imprimir
@@ -461,9 +461,9 @@ export default function PrintOrcamentoPage() {
 
       <main
         ref={printRef}
-        className="print-document mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#d9eeee] bg-white shadow-xl"
+        className="print-document mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#e7dee5] bg-white shadow-xl"
       >
-        <section className="relative overflow-hidden bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-8 text-white md:p-10">
+        <section className="relative overflow-hidden bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#b58ba7] p-8 text-white md:p-10">
           <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/15" />
           <div className="absolute -bottom-24 left-10 h-52 w-52 rounded-full bg-white/10" />
 
@@ -509,8 +509,8 @@ export default function PrintOrcamentoPage() {
 
         <section className="space-y-6 p-6 md:p-10">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-5 md:col-span-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-5 md:col-span-2">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Paciente
               </div>
 
@@ -534,12 +534,12 @@ export default function PrintOrcamentoPage() {
               </div>
             </div>
 
-            <div className="print-avoid-break rounded-3xl border border-[#bde8e7] bg-[#f2fcfc] p-5">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="print-avoid-break rounded-3xl border border-[#d6c9d3] bg-[#fcfafb] p-5">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Status
               </div>
 
-              <div className="mt-2 inline-flex rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-widest text-[#239d9a] ring-1 ring-[#d9eeee]">
+              <div className="mt-2 inline-flex rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-widest text-[#5e2750] ring-1 ring-[#e7dee5]">
                 {normalizeStatus(budget.status)}
               </div>
 
@@ -554,7 +554,7 @@ export default function PrintOrcamentoPage() {
           </div>
 
           <div className="print-avoid-break grid grid-cols-1 gap-4 md:grid-cols-4">
-            <div className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
                 Subtotal
               </div>
@@ -588,19 +588,19 @@ export default function PrintOrcamentoPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#239d9a] bg-[#f7ffff] p-5 shadow-sm">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="rounded-3xl border border-[#5e2750] bg-[#f7f5f7] p-5 shadow-sm">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Total
               </div>
 
-              <div className="mt-2 text-2xl font-black text-[#239d9a]">
+              <div className="mt-2 text-2xl font-black text-[#5e2750]">
                 {formatCurrency(total)}
               </div>
             </div>
           </div>
 
-          <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-white shadow-sm">
-            <div className="border-b border-[#e8f5f5] bg-[#fbffff] px-5 py-4">
+          <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-white shadow-sm">
+            <div className="border-b border-[#f2e8ef] bg-[#fcfafb] px-5 py-4">
               <h2 className="text-lg font-black text-slate-800">
                 Procedimentos propostos
               </h2>
@@ -615,7 +615,7 @@ export default function PrintOrcamentoPage() {
                 Nenhum item encontrado neste orçamento.
               </div>
             ) : (
-              <div className="divide-y divide-[#edf7f7]">
+              <div className="divide-y divide-[#f5eef3]">
                 {items.map((item, index) => {
                   const quantity = Number(item.quantity || 1);
                   const unit = parseMoney(item.unit_price);
@@ -674,7 +674,7 @@ export default function PrintOrcamentoPage() {
                           Total
                         </div>
 
-                        <div className="mt-1 text-base font-black text-[#239d9a]">
+                        <div className="mt-1 text-base font-black text-[#5e2750]">
                           {formatCurrency(itemTotal)}
                         </div>
                       </div>
@@ -686,23 +686,23 @@ export default function PrintOrcamentoPage() {
           </section>
 
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-6">
+            <div className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-6">
               <h2 className="text-lg font-black text-slate-800">
                 Condições de pagamento
               </h2>
 
               <div className="mt-4 space-y-3 text-sm text-slate-700">
-                <div className="flex justify-between gap-4 border-b border-[#e8f5f5] pb-2">
+                <div className="flex justify-between gap-4 border-b border-[#f2e8ef] pb-2">
                   <span>Entrada</span>
                   <strong>{formatCurrency(entryValue)}</strong>
                 </div>
 
-                <div className="flex justify-between gap-4 border-b border-[#e8f5f5] pb-2">
+                <div className="flex justify-between gap-4 border-b border-[#f2e8ef] pb-2">
                   <span>Saldo a parcelar</span>
                   <strong>{formatCurrency(remaining)}</strong>
                 </div>
 
-                <div className="flex justify-between gap-4 border-b border-[#e8f5f5] pb-2">
+                <div className="flex justify-between gap-4 border-b border-[#f2e8ef] pb-2">
                   <span>Parcelas do saldo</span>
                   <strong>
                     {installments}x de {formatCurrency(installmentValue)}
@@ -711,14 +711,14 @@ export default function PrintOrcamentoPage() {
 
                 <div className="flex justify-between gap-4">
                   <span>Total geral</span>
-                  <strong className="text-[#239d9a]">
+                  <strong className="text-[#5e2750]">
                     {formatCurrency(total)}
                   </strong>
                 </div>
               </div>
             </div>
 
-            <div className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-white p-6">
+            <div className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-white p-6">
               <h2 className="text-lg font-black text-slate-800">
                 Observações
               </h2>
@@ -730,7 +730,7 @@ export default function PrintOrcamentoPage() {
             </div>
           </section>
 
-          <section className="signature-drawing-box print-avoid-break rounded-3xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+          <section className="signature-drawing-box print-avoid-break rounded-3xl border border-[#e7dee5] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 <h2 className="text-lg font-black text-slate-800">
@@ -746,13 +746,13 @@ export default function PrintOrcamentoPage() {
               <button
                 type="button"
                 onClick={clearSignature}
-                className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
               >
                 Limpar assinatura
               </button>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-[#d9eeee] bg-white">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#e7dee5] bg-white">
               <canvas
                 ref={signatureCanvasRef}
                 width={900}
@@ -812,7 +812,7 @@ export default function PrintOrcamentoPage() {
               </div>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-4 text-center text-xs leading-6 text-slate-500">
+            <div className="mt-10 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-4 text-center text-xs leading-6 text-slate-500">
               <strong>{clinicName}</strong>
               <br />
               {professionalName} {clinicSettings?.cro ? `• CRO ${clinicSettings.cro}` : ""}

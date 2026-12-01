@@ -468,7 +468,7 @@ export default function RelatoriosPage() {
       title: "Lançado",
       value: formatCurrency(summary.lancado),
       icon: Wallet,
-      className: "text-[#239d9a] bg-[#eefafa] border-[#d9eeee]",
+      className: "text-[#5e2750] bg-[#f2e8ef] border-[#e7dee5]",
     },
     {
       title: "Ticket médio",
@@ -492,8 +492,8 @@ export default function RelatoriosPage() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-6">
-        <div className="rounded-3xl bg-white border border-[#d9eeee] p-8 text-slate-500">
+      <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-6">
+        <div className="rounded-3xl bg-white border border-[#e7dee5] p-8 text-slate-500">
           Carregando relatórios...
         </div>
       </div>
@@ -501,7 +501,7 @@ export default function RelatoriosPage() {
   }
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-6">
+    <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-6">
       <style jsx global>{`
         @media print {
           body {
@@ -544,8 +544,8 @@ export default function RelatoriosPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-[#bde4e3] bg-white shadow-sm overflow-hidden no-print">
-          <div className="bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-6 md:p-8 text-white">
+        <div className="rounded-3xl border border-[#d6c9d3] bg-white shadow-sm overflow-hidden no-print">
+          <div className="clinic-legacy-header bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-6 md:p-8 text-white">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-black uppercase tracking-widest border border-white/20">
@@ -602,8 +602,8 @@ export default function RelatoriosPage() {
                   onClick={() => applyPeriod(value as PeriodFilter)}
                   className={`rounded-xl px-4 py-2 text-xs font-black uppercase tracking-widest transition ${
                     period === value
-                      ? "bg-[#239d9a] text-white"
-                      : "bg-[#eefafa] text-[#239d9a] hover:bg-[#def5f4]"
+                      ? "bg-[#5e2750] text-white"
+                      : "bg-[#f2e8ef] text-[#5e2750] hover:bg-[#f2e8ef]"
                   }`}
                 >
                   {label}
@@ -621,7 +621,7 @@ export default function RelatoriosPage() {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm"
+                    className="mt-1 h-11 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm"
                   />
                 </div>
 
@@ -633,15 +633,15 @@ export default function RelatoriosPage() {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 text-sm"
+                    className="mt-1 h-11 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm"
                   />
                 </div>
               </div>
             )}
 
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-[#fbffff] border border-[#d9eeee] px-3 py-2 text-sm text-slate-500">
-                <CalendarDays size={16} className="text-[#239d9a]" />
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#fcfafb] border border-[#e7dee5] px-3 py-2 text-sm text-slate-500">
+                <CalendarDays size={16} className="text-[#5e2750]" />
                 {new Date(`${startDate}T12:00:00`).toLocaleDateString("pt-BR")} até{" "}
                 {new Date(`${endDate}T12:00:00`).toLocaleDateString("pt-BR")}
               </div>
@@ -650,7 +650,7 @@ export default function RelatoriosPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar paciente, procedimento, status ou recibo..."
-                className="h-11 w-full md:max-w-md rounded-xl border border-[#d9eeee] bg-[#fbffff] px-4 text-sm outline-none focus:bg-white focus:border-[#84d5d3]"
+                className="h-11 w-full md:max-w-md rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-4 text-sm outline-none focus:bg-white focus:border-[#b48ca8]"
               />
             </div>
           </div>
@@ -685,7 +685,7 @@ export default function RelatoriosPage() {
           {cards.map((card) => (
             <div
               key={card.title}
-              className="print-card rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm"
+              className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -706,7 +706,7 @@ export default function RelatoriosPage() {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="print-card xl:col-span-2 rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+          <div className="print-card xl:col-span-2 rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Recebimentos no período
@@ -721,11 +721,11 @@ export default function RelatoriosPage() {
                 <AreaChart data={monthlyChart}>
                   <defs>
                     <linearGradient id="reportGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#239d9a" stopOpacity={0.22} />
-                      <stop offset="95%" stopColor="#239d9a" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#5e2750" stopOpacity={0.22} />
+                      <stop offset="95%" stopColor="#5e2750" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9eeee" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7dee5" />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
@@ -737,13 +737,13 @@ export default function RelatoriosPage() {
                     formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                     contentStyle={{
                       borderRadius: "16px",
-                      border: "1px solid #d9eeee",
+                      border: "1px solid #e7dee5",
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="amount"
-                    stroke="#239d9a"
+                    stroke="#5e2750"
                     strokeWidth={4}
                     fill="url(#reportGradient)"
                   />
@@ -752,7 +752,7 @@ export default function RelatoriosPage() {
             </div>
           </div>
 
-          <div className="print-card rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Formas de pagamento
@@ -765,7 +765,7 @@ export default function RelatoriosPage() {
             <div className="h-[320px] min-h-[320px] min-w-0 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={paymentMethodChart}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9eeee" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7dee5" />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
@@ -777,12 +777,12 @@ export default function RelatoriosPage() {
                     formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                     contentStyle={{
                       borderRadius: "16px",
-                      border: "1px solid #d9eeee",
+                      border: "1px solid #e7dee5",
                     }}
                   />
                   <Bar dataKey="amount" radius={[10, 10, 0, 0]}>
                     {paymentMethodChart.map((_, index) => (
-                      <Cell key={index} fill="#239d9a" />
+                      <Cell key={index} fill="#5e2750" />
                     ))}
                   </Bar>
                 </BarChart>
@@ -792,7 +792,7 @@ export default function RelatoriosPage() {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <div className="print-card rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Ranking de pacientes
@@ -804,7 +804,7 @@ export default function RelatoriosPage() {
 
             <div className="space-y-3">
               {patientRanking.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center text-sm text-slate-400">
                   Nenhum pagamento no período.
                 </div>
               )}
@@ -812,10 +812,10 @@ export default function RelatoriosPage() {
               {patientRanking.map((item, index) => (
                 <div
                   key={item.patientId}
-                  className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 flex items-center justify-between gap-3"
+                  className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-9 w-9 rounded-2xl bg-[#eefafa] text-[#239d9a] flex items-center justify-center font-black">
+                    <div className="h-9 w-9 rounded-2xl bg-[#f2e8ef] text-[#5e2750] flex items-center justify-center font-black">
                       {index + 1}
                     </div>
                     <div className="min-w-0">
@@ -826,7 +826,7 @@ export default function RelatoriosPage() {
                     </div>
                   </div>
 
-                  <div className="font-black text-[#239d9a]">
+                  <div className="font-black text-[#5e2750]">
                     {formatCurrency(item.amount)}
                   </div>
                 </div>
@@ -834,7 +834,7 @@ export default function RelatoriosPage() {
             </div>
           </div>
 
-          <div className="print-card rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Maiores saldos em aberto
@@ -846,7 +846,7 @@ export default function RelatoriosPage() {
 
             <div className="space-y-3">
               {openBalances.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center text-sm text-slate-400">
                   Nenhum saldo em aberto.
                 </div>
               )}
@@ -879,7 +879,7 @@ export default function RelatoriosPage() {
           </div>
         </div>
 
-        <div className="print-card rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+        <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
           <div className="mb-5">
             <h2 className="text-xl font-black text-slate-800">
               Lançamentos do período
@@ -892,7 +892,7 @@ export default function RelatoriosPage() {
           <div className="overflow-x-auto">
             <table className="print-table min-w-full text-sm">
               <thead>
-                <tr className="border-b border-[#d9eeee] text-left text-xs uppercase tracking-widest text-slate-400">
+                <tr className="border-b border-[#e7dee5] text-left text-xs uppercase tracking-widest text-slate-400">
                   <th className="py-3 pr-4">Paciente</th>
                   <th className="py-3 pr-4">Descrição</th>
                   <th className="py-3 pr-4">Valor</th>
@@ -910,7 +910,7 @@ export default function RelatoriosPage() {
                   const balance = Math.max(0, amount - paid);
 
                   return (
-                    <tr key={record.id} className="border-b border-[#edf7f7]">
+                    <tr key={record.id} className="border-b border-[#f0eaf0]">
                       <td className="py-3 pr-4 font-semibold text-slate-800">
                         {record.patient_id
                           ? patientNameById.get(record.patient_id) || "Paciente"
@@ -929,7 +929,7 @@ export default function RelatoriosPage() {
                         {formatCurrency(balance)}
                       </td>
                       <td className="py-3 pr-4">
-                        <span className="rounded-full bg-[#eefafa] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#239d9a]">
+                        <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#5e2750]">
                           {record.status || "pendente"}
                         </span>
                       </td>

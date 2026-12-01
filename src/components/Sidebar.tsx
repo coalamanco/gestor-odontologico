@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
@@ -135,22 +136,20 @@ function SidebarContent({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#168f8d] via-[#239d9a] to-[#6ad3cf] text-white shadow-[inset_-1px_0_0_rgba(255,255,255,0.08)]">
+    <div className="flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#2c001e] via-[#5e2750] to-[#772953] text-white shadow-[inset_-1px_0_0_rgba(255,255,255,0.08)]">
       <div className="border-b border-white/10 p-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="w-full rounded-2xl border border-white/10 bg-white/10 p-3 shadow-sm backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-2xl bg-white text-[#159e96] shadow-sm">
-                <span className="text-[13px] font-bold">HP</span>
-              </div>
+              <Image src="/icons/icon-192-bordo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-white/20" />
 
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold leading-tight">
+                <div className="text-[13px] font-bold leading-tight">
                   Dr. Henrique S. Pasquali
                 </div>
 
-                <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-100/70">
-                  Implantodontia
+                <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                  CRO SC 8308
                 </div>
               </div>
             </div>
@@ -196,18 +195,18 @@ function SidebarContent({
                         onClick={onNavigate}
                         className={`group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-bold transition-all duration-200 ${
                           active
-                            ? "bg-white text-[#159e96] shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
+                            ? "bg-white text-[#5e2750] shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
                             : "text-white/75 hover:translate-x-1 hover:bg-white/10 hover:text-white"
                         }`}
                       >
                         {active && (
-                          <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-[#159e96]" />
+                          <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-[#5e2750]" />
                         )}
 
                         <span
                           className={`flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-[14px] transition ${
                             active
-                              ? "bg-[#dff8f5] text-[#159e96]"
+                              ? "bg-[#f2e8ef] text-[#5e2750]"
                               : "bg-white/10 text-white/85 group-hover:bg-white/15 group-hover:text-white"
                           }`}
                         >
@@ -292,7 +291,7 @@ export default function Sidebar({
         />
       </aside>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#d8f1ee] bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#e7dee5] bg-[#5e2750] px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden">
         <div className="grid grid-cols-5">
           {mainMobileMenu.map((item) => {
             const active = isActiveRoute(pathname, item.href);
@@ -302,13 +301,13 @@ export default function Sidebar({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-semibold ${
-                  active ? "text-[#159e96]" : "text-slate-500"
+                className={`flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[10px] font-semibold ${
+                  active ? "text-white" : "text-white/75"
                 }`}
               >
                 <span
                   className={`flex h-7.5 w-7.5 items-center justify-center rounded-2xl ${
-                    active ? "bg-[#dff8f5]" : "bg-transparent"
+                    active ? "bg-white/20" : "bg-transparent"
                   }`}
                 >
                   <Icon size={16} />

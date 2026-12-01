@@ -124,8 +124,8 @@ function ToothIcon({
              C28 112, 22 106, 22 96
              C22 82, 20 66, 16 52
              C12 38, 10 22, 20 12Z"
-          fill={selected ? "#d5f5f4" : "#ffffff"}
-          stroke={selected ? "#1db7b3" : "#cbd5e1"}
+          fill={selected ? "#f2e8ef" : "#ffffff"}
+          stroke={selected ? "#5e2750" : "#cbd5e1"}
           strokeWidth="2.4"
         />
       ) : (
@@ -138,8 +138,8 @@ function ToothIcon({
              C36 118, 34 106, 32 94
              C30 78, 23 66, 18 56
              C12 44, 12 26, 20 18Z"
-          fill={selected ? "#d5f5f4" : "#ffffff"}
-          stroke={selected ? "#1db7b3" : "#cbd5e1"}
+          fill={selected ? "#f2e8ef" : "#ffffff"}
+          stroke={selected ? "#5e2750" : "#cbd5e1"}
           strokeWidth="2.4"
         />
       )}
@@ -166,8 +166,8 @@ function FaceChip({
         compact ? "px-1.5 py-0.5 min-w-[22px]" : "px-2 py-0.5"
       } ${
         active
-          ? "bg-[#1db7b3] text-white border-[#1db7b3]"
-          : "bg-white text-slate-600 border-[#d9eeee] hover:bg-[#eefafa]"
+          ? "bg-[#5e2750] text-white border-[#5e2750]"
+          : "bg-white text-slate-600 border-[#e7dee5] hover:bg-[#f2e8ef]"
       }`}
     >
       {children}
@@ -209,15 +209,15 @@ function ToothPicker({
     <div
       className={`flex flex-col items-center gap-1.5 rounded-2xl border p-1.5 transition ${
         selected
-          ? "border-[#7cd8d6] bg-[#f6ffff] shadow-sm"
-          : "border-[#e1f1f1] bg-white hover:bg-[#fbffff]"
+          ? "border-[#925577] bg-[#f7f5f7] shadow-sm"
+          : "border-[#e7dee5] bg-white hover:bg-[#fcfafb]"
       }`}
     >
       <button
         type="button"
         onClick={() => onSelectTooth(tooth)}
         className={`text-[13px] font-bold leading-none ${
-          selected ? "text-[#1b8f8d]" : "text-slate-800"
+          selected ? "text-[#2c001e]" : "text-slate-800"
         }`}
       >
         {tooth}
@@ -226,7 +226,7 @@ function ToothPicker({
       <button
         type="button"
         onClick={() => onSelectTooth(tooth)}
-        className="rounded-xl p-1 hover:bg-[#eefafa]"
+        className="rounded-xl p-1 hover:bg-[#f2e8ef]"
         title={`Selecionar dente ${tooth}`}
       >
         <ToothIcon upper={upper} selected={selected} />
@@ -314,8 +314,8 @@ function OdontogramaProfissional({
   };
 
   return (
-    <div className="bg-white border border-[#d9eeee] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(15,118,110,0.04)]">
-      <div className="border-b border-[#e8f5f5] px-4 py-2.5 flex items-center justify-between">
+    <div className="bg-white border border-[#e7dee5] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(15,118,110,0.04)]">
+      <div className="border-b border-[#eee9ed] px-4 py-2.5 flex items-center justify-between">
         <div className="text-[13px] font-semibold text-slate-700">
           Selecionar Dente/Região
         </div>
@@ -328,14 +328,14 @@ function OdontogramaProfissional({
         </button>
       </div>
 
-      <div className="px-4 pt-2 border-b border-[#eef6f6]">
+      <div className="px-4 pt-2 border-b border-[#eee9ed]">
         <div className="flex gap-5 text-xs">
           <button
             type="button"
             onClick={() => setTab("permanentes")}
             className={`pb-2.5 border-b-2 font-semibold ${
               tab === "permanentes"
-                ? "border-[#1db7b3] text-[#1b8f8d]"
+                ? "border-[#5e2750] text-[#2c001e]"
                 : "border-transparent text-slate-500"
             }`}
           >
@@ -347,7 +347,7 @@ function OdontogramaProfissional({
             onClick={() => setTab("deciduos")}
             className={`pb-2.5 border-b-2 font-semibold ${
               tab === "deciduos"
-                ? "border-[#1db7b3] text-[#1b8f8d]"
+                ? "border-[#5e2750] text-[#2c001e]"
                 : "border-transparent text-slate-500"
             }`}
           >
@@ -359,7 +359,7 @@ function OdontogramaProfissional({
             onClick={() => setTab("hof")}
             className={`pb-2.5 border-b-2 font-semibold ${
               tab === "hof"
-                ? "border-[#1db7b3] text-[#1b8f8d]"
+                ? "border-[#5e2750] text-[#2c001e]"
                 : "border-transparent text-slate-500"
             }`}
           >
@@ -406,7 +406,7 @@ function OdontogramaProfissional({
                 </div>
               </div>
 
-              <div className="border-t border-dashed border-[#d9eeee]" />
+              <div className="border-t border-dashed border-[#e7dee5]" />
 
               <div className="grid grid-cols-2 gap-5 items-start">
                 <div className="grid grid-cols-8 gap-1.5">
@@ -445,7 +445,7 @@ function OdontogramaProfissional({
               (label) => (
                 <span
                   key={label}
-                  className="px-3 py-1.5 rounded-full border border-[#d9eeee] bg-[#fbffff] text-xs text-slate-600"
+                  className="px-3 py-1.5 rounded-full border border-[#e7dee5] bg-[#fcfafb] text-xs text-slate-600"
                 >
                   {label}
                 </span>
@@ -453,7 +453,7 @@ function OdontogramaProfissional({
             )}
           </div>
 
-          <div className="rounded-xl bg-[#f7ffff] border border-[#d9eeee] px-3 py-2.5 text-xs text-slate-600">
+          <div className="rounded-xl bg-[#f7f5f7] border border-[#e7dee5] px-3 py-2.5 text-xs text-slate-600">
             Dente selecionado:{" "}
             <span className="font-bold text-slate-900">{draftItem.tooth || "-"}</span>
             {" "}• Face(s):{" "}
@@ -1230,9 +1230,9 @@ export default function OrcamentoPage({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-6 overflow-y-auto">
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-6 overflow-y-auto">
       <div className="max-w-7xl mx-auto space-y-4 pb-24">
-        <div className="bg-white border border-[#d9eeee] rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-[#e7dee5] rounded-2xl p-4 shadow-sm">
           <div className="flex items-center justify-between gap-4 mb-4">
             <h1 className="text-xl font-bold text-slate-800">
               Orçamentos do paciente
@@ -1242,7 +1242,7 @@ export default function OrcamentoPage({
               <button
                 type="button"
                 onClick={closePage}
-                className="px-3.5 py-2 border border-[#d9eeee] rounded-xl text-[13px] bg-white"
+                className="px-3.5 py-2 border border-[#e7dee5] rounded-xl text-[13px] bg-white"
               >
                 Fechar
               </button>
@@ -1253,7 +1253,7 @@ export default function OrcamentoPage({
                   resetForm();
                   router.push(`/pacientes/${params.id}/orcamento`);
                 }}
-                className="px-3.5 py-2 border border-[#d9eeee] rounded-xl text-[13px] bg-white"
+                className="px-3.5 py-2 border border-[#e7dee5] rounded-xl text-[13px] bg-white"
               >
                 Novo orçamento
               </button>
@@ -1280,17 +1280,17 @@ export default function OrcamentoPage({
                   }));
                 }}
                 placeholder="Digite o procedimento..."
-                className="border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] w-full bg-[#fbffff]"
+                className="border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] w-full bg-[#fcfafb]"
               />
 
               {showDropdown && filteredProcedures.length > 0 && (
-                <div className="absolute z-20 mt-1 w-full bg-white border border-[#d9eeee] rounded-xl shadow max-h-56 overflow-y-auto">
+                <div className="absolute z-20 mt-1 w-full bg-white border border-[#e7dee5] rounded-xl shadow max-h-56 overflow-y-auto">
                   {filteredProcedures.map((procedure) => (
                     <button
                       key={procedure.id}
                       type="button"
                       onClick={() => selectProcedure(procedure)}
-                      className="w-full text-left px-3 py-2 hover:bg-[#f6ffff] text-sm"
+                      className="w-full text-left px-3 py-2 hover:bg-[#f7f5f7] text-sm"
                     >
                       <div className="font-medium text-slate-800">
                         {procedure.name}
@@ -1318,7 +1318,7 @@ export default function OrcamentoPage({
                     unit_price: e.target.value,
                   }))
                 }
-                className="border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff] w-full"
+                className="border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb] w-full"
               />
             </div>
 
@@ -1333,7 +1333,7 @@ export default function OrcamentoPage({
                     face: "",
                   }))
                 }
-                className="w-full h-[42px] border border-[#d9eeee] rounded-xl px-3 text-[13px] bg-[#fbffff] text-slate-700"
+                className="w-full h-[42px] border border-[#e7dee5] rounded-xl px-3 text-[13px] bg-[#fcfafb] text-slate-700"
               >
                 <option value="">Selecionar dente</option>
                 {[...superioresEsquerda, ...superioresDireita, ...inferioresEsquerda, ...inferioresDireita].map((tooth) => (
@@ -1347,14 +1347,14 @@ export default function OrcamentoPage({
               <button
                 type="button"
                 onClick={addItem}
-                className="w-full bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] text-white px-4 py-2.5 rounded-xl text-[13px] font-semibold shadow-sm"
+                className="w-full bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-white px-4 py-2.5 rounded-xl text-[13px] font-semibold shadow-sm"
               >
                 +
               </button>
             </div>
           </div>
 
-          <div className="mt-3 rounded-2xl border border-[#e4f3f3] bg-white/80 p-2 shadow-[0_8px_24px_rgba(15,118,110,0.035)]">
+          <div className="mt-3 rounded-2xl border border-[#e7dee5] bg-white/80 p-2 shadow-[0_8px_24px_rgba(15,118,110,0.035)]">
             <OdontogramaNovo
               key={odontogramResetKey}
               draftItem={draftItem}
@@ -1376,7 +1376,7 @@ export default function OrcamentoPage({
               return (
                 <div
                   key={`${item.procedure_name}-${index}`}
-                  className="border border-[#e3f2f2] rounded-xl p-3 bg-[#fbffff] flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+                  className="border border-[#e7dee5] rounded-xl p-3 bg-[#fcfafb] flex flex-col md:flex-row md:items-center md:justify-between gap-3"
                 >
                   <div className="text-sm text-slate-700">
                     <div className="font-semibold text-slate-800">
@@ -1397,7 +1397,7 @@ export default function OrcamentoPage({
                     <button
                       type="button"
                       onClick={() => removeItem(index)}
-                      className="px-3 py-1.5 rounded-xl border border-[#d9eeee] text-sm bg-white"
+                      className="px-3 py-1.5 rounded-xl border border-[#e7dee5] text-sm bg-white"
                     >
                       Remover
                     </button>
@@ -1417,7 +1417,7 @@ export default function OrcamentoPage({
                 min="1"
                 value={installments}
                 onChange={(e) => setInstallments(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               />
             </div>
 
@@ -1429,7 +1429,7 @@ export default function OrcamentoPage({
                 type="date"
                 value={firstInstallmentDate}
                 onChange={(e) => setFirstInstallmentDate(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               />
             </div>
 
@@ -1443,7 +1443,7 @@ export default function OrcamentoPage({
                 min="0"
                 value={entryValue}
                 onChange={(e) => setEntryValue(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               />
             </div>
 
@@ -1454,7 +1454,7 @@ export default function OrcamentoPage({
               <select
                 value={entryStatus}
                 onChange={(e) => setEntryStatus(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               >
                 <option value="pago">Paga</option>
                 <option value="pendente">Pendente</option>
@@ -1468,7 +1468,7 @@ export default function OrcamentoPage({
               <select
                 value={discountType}
                 onChange={(e) => setDiscountType(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               >
                 <option value="valor">Desconto R$</option>
                 <option value="percentual">Desconto %</option>
@@ -1485,7 +1485,7 @@ export default function OrcamentoPage({
                 min="0"
                 value={discountValue}
                 onChange={(e) => setDiscountValue(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               />
             </div>
 
@@ -1496,7 +1496,7 @@ export default function OrcamentoPage({
               <select
                 value={receiptType}
                 onChange={(e) => setReceiptType(e.target.value)}
-                className="w-full border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+                className="w-full border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               >
                 <option value="nenhum">Sem recibo</option>
                 <option value="simples">Recibo simples</option>
@@ -1504,7 +1504,7 @@ export default function OrcamentoPage({
               </select>
             </div>
 
-            <div className="bg-[#f7ffff] border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px]">
+            <div className="bg-[#f7f5f7] border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px]">
               <div>Subtotal: {formatCurrency(subtotal)}</div>
               <div>Desconto: {formatCurrency(computedDiscount)}</div>
               <div>Entrada: {formatCurrency(Math.max(0, Math.min(parseMoney(entryValue), total)))}</div>
@@ -1522,7 +1522,7 @@ export default function OrcamentoPage({
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full min-h-[100px] border border-[#d9eeee] rounded-xl px-3 py-2.5 text-[13px] bg-[#fbffff]"
+              className="w-full min-h-[100px] border border-[#e7dee5] rounded-xl px-3 py-2.5 text-[13px] bg-[#fcfafb]"
               placeholder="Observações do orçamento"
             />
           </div>
@@ -1531,7 +1531,7 @@ export default function OrcamentoPage({
             <button
               type="button"
               onClick={resetForm}
-              className="px-3.5 py-2 border border-[#d9eeee] rounded-xl text-[13px] bg-white"
+              className="px-3.5 py-2 border border-[#e7dee5] rounded-xl text-[13px] bg-white"
             >
               Limpar
             </button>
@@ -1540,14 +1540,14 @@ export default function OrcamentoPage({
               type="button"
               onClick={saveBudget}
               disabled={savingBudget}
-              className="bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] text-white px-3.5 py-2 rounded-xl text-[13px] font-semibold disabled:opacity-60 shadow-sm"
+              className="bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-white px-3.5 py-2 rounded-xl text-[13px] font-semibold disabled:opacity-60 shadow-sm"
             >
               {savingBudget ? "Salvando..." : "Salvar orçamento"}
             </button>
           </div>
         </div>
 
-        <div className="bg-white border border-[#d9eeee] rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-[#e7dee5] rounded-2xl p-4 shadow-sm">
           <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-[17px] font-bold text-slate-800">
@@ -1569,7 +1569,7 @@ export default function OrcamentoPage({
           </div>
 
           {budgets.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-6 text-center text-[13px] text-slate-500">
+            <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-6 text-center text-[13px] text-slate-500">
               Nenhum orçamento encontrado para este paciente.
             </div>
           )}
@@ -1584,10 +1584,10 @@ export default function OrcamentoPage({
                   key={budget.id}
                   className={`rounded-2xl border px-3 py-2.5 transition ${
                     isSelected
-                      ? "border-[#1db7b3] bg-white shadow-sm"
+                      ? "border-[#5e2750] bg-white shadow-sm"
                       : isApproved
-                        ? "border-[#e8f2f2] bg-white/70 opacity-85"
-                        : "border-[#d9eeee] bg-[#fbffff] hover:bg-white"
+                        ? "border-[#e7dee5] bg-white/70 opacity-85"
+                        : "border-[#e7dee5] bg-[#fcfafb] hover:bg-white"
                   }`}
                 >
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -1622,7 +1622,7 @@ export default function OrcamentoPage({
                     <div className="flex flex-wrap items-center gap-2 md:justify-end">
                       <Link
                         href={`/pacientes/${params.id}/orcamento?budgetId=${budget.id}`}
-                        className="rounded-xl border border-[#d9eeee] bg-white px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#f7ffff]"
+                        className="rounded-xl border border-[#e7dee5] bg-white px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-[#f7f5f7]"
                       >
                         Abrir
                       </Link>
@@ -1630,10 +1630,11 @@ export default function OrcamentoPage({
                       <Link
                         href={`/print/orcamento/${budget.id}`}
                         target="_blank"
-                        className="rounded-xl border border-[#bde8e7] bg-[#eefafa] px-3 py-2 text-[13px] font-semibold text-[#239d9a] hover:bg-[#dff5f4]"
+                        className="rounded-xl border border-[#d6c9d3] bg-[#f2e8ef] px-3 py-2 text-[13px] font-semibold text-[#5e2750] hover:bg-[#f2e8ef]"
                       >
                         PDF
                       </Link>
+                <Link href={`/print/aceite/${budget.id}`} target="_blank" className="rounded-xl border border-[#d6c9d3] bg-white px-3 py-2 text-sm font-semibold text-[#5e2750] hover:bg-[#f2e8ef]">Termo de aceite</Link>
 
                       {!isApproved && (
                         <>
@@ -1665,7 +1666,7 @@ export default function OrcamentoPage({
         </div>
 
         {selectedBudget && (
-          <div className="bg-white border border-[#d9eeee] rounded-2xl p-4 shadow-sm">
+          <div className="bg-white border border-[#e7dee5] rounded-2xl p-4 shadow-sm">
             <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1689,14 +1690,15 @@ export default function OrcamentoPage({
                 <Link
                   href={`/print/orcamento/${selectedBudget.id}`}
                   target="_blank"
-                  className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-4 py-2 text-sm font-black text-white shadow-sm hover:opacity-95"
+                  className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-4 py-2 text-sm font-black text-white shadow-sm hover:opacity-95"
                 >
                   Imprimir orçamento premium
                 </Link>
+                <Link href={`/print/aceite/${selectedBudget.id}`} target="_blank" className="rounded-xl border border-[#d6c9d3] bg-white px-3 py-2 text-sm font-semibold text-[#5e2750] hover:bg-[#f2e8ef]">Termo de aceite e autorização</Link>
 
                 <Link
                   href={`/pacientes/${params.id}/orcamento`}
-                  className="inline-flex items-center justify-center rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 hover:bg-[#f7ffff]"
+                  className="inline-flex items-center justify-center rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 hover:bg-[#f7f5f7]"
                 >
                   Fechar detalhes
                 </Link>
@@ -1704,7 +1706,7 @@ export default function OrcamentoPage({
             </div>
 
             {budgetItems.length === 0 && (
-              <p className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-4 text-[13px] text-slate-500">
+              <p className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-4 text-[13px] text-slate-500">
                 Nenhum item encontrado neste orçamento.
               </p>
             )}
@@ -1713,21 +1715,21 @@ export default function OrcamentoPage({
               {budgetItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#e3f2f2] bg-[#fbffff] px-3 py-2.5 text-[13px] text-slate-700"
+                  className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2.5 text-[13px] text-slate-700"
                 >
                   <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                     <div className="min-w-0">
                       <div className="font-black text-slate-800">
                         {item.procedure_name || item.treatment_name || "Procedimento"}
                       </div>
-                      <div className="mt-1 flex flex-wrap gap-2 text-xs font-bold text-[#168f8d]">
+                      <div className="mt-1 flex flex-wrap gap-2 text-xs font-bold text-[#2c001e]">
                         {item.tooth && (
-                          <span className="rounded-full bg-[#e9fbfb] px-2 py-0.5">
+                          <span className="rounded-full bg-[#f2e8ef] px-2 py-0.5">
                             Dente {item.tooth}
                           </span>
                         )}
                         {item.face && (
-                          <span className="rounded-full bg-[#e9fbfb] px-2 py-0.5">
+                          <span className="rounded-full bg-[#f2e8ef] px-2 py-0.5">
                             Face(s) {item.face}
                           </span>
                         )}
@@ -1756,7 +1758,7 @@ export default function OrcamentoPage({
           <button
             type="button"
             onClick={closePage}
-            className="px-3.5 py-2 border border-[#d9eeee] rounded-xl text-[13px] bg-white"
+            className="px-3.5 py-2 border border-[#e7dee5] rounded-xl text-[13px] bg-white"
           >
             Fechar
           </button>

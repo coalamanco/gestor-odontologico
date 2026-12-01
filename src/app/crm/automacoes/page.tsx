@@ -215,7 +215,7 @@ const CRM_FUNNEL_OPTIONS: {
     value: "tratamento_iniciado",
     label: "Tratamento iniciado",
     shortLabel: "Iniciado",
-    className: "border-cyan-100 bg-cyan-50 text-cyan-700",
+    className: "border-[#f2e8ef] bg-[#fcfafb] text-[#5e2750]",
   },
 ];
 
@@ -539,7 +539,7 @@ export default function CrmAutomacoesPage() {
 
   const campaigns = [
     { id: "revisao" as CampaignType, title: "Revisão semestral", description: "Pacientes sem retorno há 180+ dias", icon: CalendarClock, tone: "border-emerald-100 bg-emerald-50 text-emerald-700" },
-    { id: "limpeza" as CampaignType, title: "Limpeza periódica", description: "Profilaxia e avaliação preventiva", icon: Sparkles, tone: "border-cyan-100 bg-cyan-50 text-cyan-700" },
+    { id: "limpeza" as CampaignType, title: "Limpeza periódica", description: "Profilaxia e avaliação preventiva", icon: Sparkles, tone: "border-[#f2e8ef] bg-[#fcfafb] text-[#5e2750]" },
     { id: "aniversario" as CampaignType, title: "Aniversariantes", description: "Relacionamento do mês", icon: Cake, tone: "border-pink-100 bg-pink-50 text-pink-700" },
     { id: "orcamento" as CampaignType, title: "Orçamento parado", description: "Recuperação comercial", icon: FileText, tone: "border-amber-100 bg-amber-50 text-amber-700" },
     { id: "tratamento" as CampaignType, title: "Tratamento parado", description: "Reativação clínica", icon: Stethoscope, tone: "border-purple-100 bg-purple-50 text-purple-700" },
@@ -666,13 +666,13 @@ export default function CrmAutomacoesPage() {
   };
 
   return (
-    <div className="min-h-full overflow-y-auto bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-2 pb-28 md:p-6 md:pb-10">
+    <div className="min-h-full overflow-y-auto bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-2 pb-28 md:p-6 md:pb-10">
       <div className="mx-auto max-w-7xl space-y-4">
-        <section className="overflow-hidden rounded-[1.35rem] border border-[#bde4e3] bg-white shadow-sm md:rounded-[2rem]">
-          <div className="bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-5 text-white md:p-7">
+        <section className="overflow-hidden rounded-[1.35rem] border border-[#d6c9d3] bg-white shadow-sm md:rounded-[2rem]">
+          <div className="clinic-legacy-header bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-5 text-white md:p-7">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-50 ring-1 ring-white/20">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#fcfafb] ring-1 ring-white/20">
                   <Bot size={13} />
                   Automação assistida
                 </div>
@@ -681,7 +681,7 @@ export default function CrmAutomacoesPage() {
                   Automações do CRM
                 </h1>
 
-                <p className="mt-2 max-w-3xl text-sm font-medium leading-6 text-cyan-50">
+                <p className="mt-2 max-w-3xl text-sm font-medium leading-6 text-[#fcfafb]">
                   O sistema prepara listas inteligentes e mensagens prontas. Você confirma manualmente cada envio pelo WhatsApp.
                 </p>
               </div>
@@ -689,7 +689,7 @@ export default function CrmAutomacoesPage() {
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Link
                   href="/crm"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-black text-[#239d9a] shadow-sm hover:bg-cyan-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-black text-[#5e2750] shadow-sm hover:bg-[#fcfafb]"
                 >
                   <ArrowLeft size={17} />
                   Voltar ao CRM
@@ -719,7 +719,7 @@ export default function CrmAutomacoesPage() {
                 type="button"
                 onClick={() => setActiveCampaign(campaign.id)}
                 className={`rounded-[1.25rem] border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-                  active ? "border-[#84d5d3] ring-2 ring-[#dff5f4]" : "border-[#d9eeee]"
+                  active ? "border-[#b48ca8] ring-2 ring-[#f2e8ef]" : "border-[#e7dee5]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -746,7 +746,7 @@ export default function CrmAutomacoesPage() {
           })}
         </section>
 
-        <section className="rounded-[1.25rem] border border-[#d9eeee] bg-white p-4 shadow-sm">
+        <section className="rounded-[1.25rem] border border-[#e7dee5] bg-white p-4 shadow-sm">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-lg font-black text-slate-800">
@@ -761,14 +761,14 @@ export default function CrmAutomacoesPage() {
             <button
               type="button"
               onClick={copyCampaignList}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-4 py-2 text-xs font-black text-slate-700 hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-4 py-2 text-xs font-black text-slate-700 hover:bg-white"
             >
               <CheckCircle2 size={15} />
               Copiar lista
             </button>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2">
+          <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2">
             <Search size={17} className="text-slate-400" />
 
             <input
@@ -780,8 +780,8 @@ export default function CrmAutomacoesPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.25rem] border border-[#d9eeee] bg-white shadow-sm">
-          <div className="border-b border-[#e8f5f5] px-4 py-4">
+        <section className="rounded-[1.25rem] border border-[#e7dee5] bg-white shadow-sm">
+          <div className="border-b border-[#eee9ed] px-4 py-4">
             <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
               <div>
                 <h2 className="text-lg font-black text-slate-800">
@@ -793,14 +793,14 @@ export default function CrmAutomacoesPage() {
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#f7ffff] px-3 py-1.5 text-xs font-bold text-[#239d9a] ring-1 ring-[#d9eeee]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#f7f5f7] px-3 py-1.5 text-xs font-bold text-[#5e2750] ring-1 ring-[#e7dee5]">
                 <MessageCircle size={14} />
                 WhatsApp manual
               </div>
             </div>
           </div>
 
-          <div className="divide-y divide-[#edf7f7]">
+          <div className="divide-y divide-[#f0eaf0]">
             {loading && (
               <div className="p-6 text-center text-sm font-semibold text-slate-500">
                 Carregando automações...
@@ -809,7 +809,7 @@ export default function CrmAutomacoesPage() {
 
             {!loading && selectedRows.length === 0 && (
               <div className="p-8 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eefafa] text-[#239d9a]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f2e8ef] text-[#5e2750]">
                   <CheckCircle2 size={22} />
                 </div>
 
@@ -831,12 +831,12 @@ export default function CrmAutomacoesPage() {
                 return (
                   <div
                     key={`${activeCampaign}-${row.patient.id}`}
-                    className="grid grid-cols-1 gap-4 p-4 transition hover:bg-[#fbffff] xl:grid-cols-[1fr_1.1fr_auto]"
+                    className="grid grid-cols-1 gap-4 p-4 transition hover:bg-[#fcfafb] xl:grid-cols-[1fr_1.1fr_auto]"
                   >
                     <div className="min-w-0">
                       <Link
                         href={`/pacientes/${row.patient.id}`}
-                        className="truncate text-base font-black text-slate-800 hover:text-[#239d9a]"
+                        className="truncate text-base font-black text-slate-800 hover:text-[#5e2750]"
                       >
                         {row.patient.name || "Paciente"}
                       </Link>
@@ -847,7 +847,7 @@ export default function CrmAutomacoesPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-3">
+                    <div className="rounded-2xl border border-[#eee9ed] bg-[#fcfafb] p-3">
                       <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                         Motivo da automação
                       </div>
@@ -884,7 +884,7 @@ export default function CrmAutomacoesPage() {
                             className={`rounded-full border px-2.5 py-1 text-[10px] font-black transition hover:scale-[1.02] disabled:opacity-60 ${
                               row.crmFunnelStatus === option.value
                                 ? option.className
-                                : "border-[#d9eeee] bg-white text-slate-500 hover:bg-[#fbffff]"
+                                : "border-[#e7dee5] bg-white text-slate-500 hover:bg-[#fcfafb]"
                             }`}
                           >
                             {option.shortLabel}
@@ -902,7 +902,7 @@ export default function CrmAutomacoesPage() {
                     <div className="flex flex-col gap-2 sm:flex-row xl:flex-col xl:items-stretch">
                       <Link
                         href={`/pacientes/${row.patient.id}`}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-[#fbffff]"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-[#fcfafb]"
                       >
                         <Users size={15} />
                         Prontuário

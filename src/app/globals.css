@@ -22,7 +22,7 @@
       variáveis em vez de cores fixas espalhadas em cada tela.
     */
 
-    --background: 190 45% 98%;
+    --background: 312 12% 96%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -31,43 +31,43 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 178 64% 38%;
+    --primary: 315 41% 26%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 184 48% 94%;
-    --secondary-foreground: 185 60% 18%;
+    --secondary: 315 19% 94%;
+    --secondary-foreground: 315 41% 22%;
 
-    --muted: 190 35% 95%;
+    --muted: 315 12% 95%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 184 60% 92%;
-    --accent-foreground: 185 60% 22%;
+    --accent: 315 23% 92%;
+    --accent-foreground: 315 41% 26%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 184 35% 88%;
-    --input: 184 35% 88%;
-    --ring: 178 64% 38%;
+    --border: 315 15% 88%;
+    --input: 315 15% 88%;
+    --ring: 315 41% 26%;
 
     --radius: 1.1rem;
 
     /* Cores principais do gestor */
-    --clinic-primary: #239d9a;
-    --clinic-primary-dark: #1f8f8c;
-    --clinic-primary-light: #46c1bf;
-    --clinic-primary-extra-light: #9be4e1;
-    --clinic-primary-soft: #eefafa;
-    --clinic-primary-softer: #f7ffff;
+    --clinic-primary: #5e2750;
+    --clinic-primary-dark: #2c001e;
+    --clinic-primary-light: #772953;
+    --clinic-primary-extra-light: #9f6986;
+    --clinic-primary-soft: #f2e8ef;
+    --clinic-primary-softer: #f7f5f7;
 
     /* Superfícies */
-    --clinic-bg: #f7ffff;
-    --clinic-bg-middle: #f4fbfb;
-    --clinic-bg-end: #eef8f8;
+    --clinic-bg: #f7f5f7;
+    --clinic-bg-middle: #f5f1f4;
+    --clinic-bg-end: #eee9ed;
     --clinic-surface: #ffffff;
-    --clinic-surface-soft: #fbffff;
-    --clinic-border: #d9eeee;
-    --clinic-border-strong: #bfe9e8;
+    --clinic-surface-soft: #fcfafb;
+    --clinic-border: #e7dee5;
+    --clinic-border-strong: #d6c9d3;
 
     /* Textos */
     --clinic-text: #0f172a;
@@ -81,9 +81,9 @@
     --premium-radius-lg: 30px;
 
     /* Sombras */
-    --premium-shadow-soft: 0 6px 18px rgba(35, 157, 154, 0.05);
-    --premium-shadow-card: 0 8px 24px rgba(35, 157, 154, 0.06);
-    --premium-shadow-header: 0 14px 34px rgba(35, 157, 154, 0.14);
+    --premium-shadow-soft: 0 6px 18px rgba(94, 39, 80, 0.05);
+    --premium-shadow-card: 0 8px 24px rgba(94, 39, 80, 0.06);
+    --premium-shadow-header: 0 14px 34px rgba(94, 39, 80, 0.14);
 
     /* Gradientes */
     --clinic-page-gradient: linear-gradient(
@@ -97,14 +97,14 @@
       90deg,
       var(--clinic-primary) 0%,
       var(--clinic-primary-light) 52%,
-      var(--clinic-primary-extra-light) 100%
+      #772953 100%
     );
 
     --clinic-gradient-diagonal: linear-gradient(
       135deg,
       var(--clinic-primary) 0%,
       var(--clinic-primary-light) 52%,
-      var(--clinic-primary-extra-light) 100%
+      #772953 100%
     );
   }
 
@@ -118,7 +118,7 @@
     --popover: 222 47% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 178 64% 45%;
+    --primary: 315 36% 65%;
     --primary-foreground: 222 47% 8%;
 
     --secondary: 217 33% 18%;
@@ -127,30 +127,30 @@
     --muted: 217 33% 18%;
     --muted-foreground: 215 20% 70%;
 
-    --accent: 180 35% 18%;
-    --accent-foreground: 180 55% 86%;
+    --accent: 315 35% 18%;
+    --accent-foreground: 315 35% 86%;
 
     --destructive: 0 63% 40%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 217 33% 20%;
     --input: 217 33% 20%;
-    --ring: 178 64% 45%;
+    --ring: 315 36% 65%;
 
-    --clinic-primary: #2dd4cf;
-    --clinic-primary-dark: #0f766e;
-    --clinic-primary-light: #5eead4;
-    --clinic-primary-extra-light: #99f6e4;
-    --clinic-primary-soft: #0f2f31;
-    --clinic-primary-softer: #071819;
+    --clinic-primary: #bb94a9;
+    --clinic-primary-dark: #772953;
+    --clinic-primary-light: #d6becb;
+    --clinic-primary-extra-light: #eadde9;
+    --clinic-primary-soft: #412039;
+    --clinic-primary-softer: #20121c;
 
-    --clinic-bg: #071819;
-    --clinic-bg-middle: #092325;
-    --clinic-bg-end: #0f2f31;
+    --clinic-bg: #20121c;
+    --clinic-bg-middle: #2c1927;
+    --clinic-bg-end: #412039;
     --clinic-surface: #0f172a;
     --clinic-surface-soft: #111827;
-    --clinic-border: #1f3f42;
-    --clinic-border-strong: #286468;
+    --clinic-border: #50364b;
+    --clinic-border-strong: #77536e;
 
     --clinic-text: #f8fafc;
     --clinic-text-soft: #e2e8f0;
@@ -170,16 +170,16 @@
 
     --clinic-gradient: linear-gradient(
       90deg,
-      var(--clinic-primary-dark) 0%,
-      var(--clinic-primary) 52%,
-      var(--clinic-primary-light) 100%
+      #2c001e 0%,
+      #5e2750 52%,
+      #772953 100%
     );
 
     --clinic-gradient-diagonal: linear-gradient(
       135deg,
-      var(--clinic-primary-dark) 0%,
-      var(--clinic-primary) 52%,
-      var(--clinic-primary-light) 100%
+      #2c001e 0%,
+      #5e2750 52%,
+      #772953 100%
     );
   }
 
@@ -313,6 +313,18 @@
     transition: 0.2s ease;
   }
 
+  .dark .premium-button,
+  .dark .btn-primary {
+    background: #772953;
+  }
+
+  .dark .premium-button:hover,
+  .dark .btn-primary:hover {
+    background: #5e2750;
+  }
+
+  .dark .premium-badge-primary { color: var(--clinic-primary-light); }
+
   .premium-button:hover {
     background: var(--clinic-primary-dark);
   }
@@ -356,7 +368,7 @@
     font-size: 0.78rem;
     font-weight: 800;
     color: #ffffff;
-    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 8px 22px rgba(94, 39, 80, 0.12);
     backdrop-filter: blur(10px);
     transition: 0.2s ease;
   }
@@ -378,12 +390,12 @@
     font-size: 0.78rem;
     font-weight: 800;
     color: var(--clinic-primary);
-    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 8px 22px rgba(94, 39, 80, 0.12);
     transition: 0.2s ease;
   }
 
   .premium-button-header-light:hover {
-    background: #f8ffff;
+    background: #faf6f9;
   }
 
   .premium-input {
@@ -715,4 +727,27 @@
     color: var(--clinic-primary);
   }
 
+}
+
+/* Unified operational page headers and legacy compatibility. */
+@media screen {
+  .clinic-workspace > :is(div,section) { min-width: 0; }
+  .clinic-workspace > :is(div,section) > .max-w-7xl { max-width: 1800px; width: 100%; }
+  .clinic-workspace .clinic-legacy-header { background: var(--clinic-gradient); color: white; padding: 12px 20px; min-height: 76px; box-shadow: var(--premium-shadow-soft); }
+  .clinic-workspace .clinic-legacy-header h1 { font-size: 23px; line-height: 1.2; font-weight: 800; color: white; margin-top: 4px; }
+  .clinic-workspace .clinic-legacy-header h1 + p { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.9); margin-top: 4px; }
+  .clinic-workspace .premium-header { width: 100%; }
+}
+
+/* Mobile theme: neutral surfaces, compact cards, legacy decorative accents. */
+@media screen and (max-width: 767px) {
+  .clinic-workspace { background: var(--clinic-bg); }
+  .clinic-workspace :is(.premium-page-padding,.page-shell) { padding: 10px; }
+  .clinic-workspace :is(.premium-card,.premium-card-lg,.premium-card-soft,.premium-dashboard-panel,.premium-dashboard-card,.page-card,.premium-kpi) { border-radius: 18px; }
+  .clinic-workspace :is(.premium-header,.page-header,.page-header-premium,.clinic-legacy-header) { border-radius: 18px; }
+  .clinic-workspace :is(.page-header,.page-header-premium) { flex-wrap: wrap; padding: 12px; }
+  .clinic-workspace :is([class~="bg-teal-50"],[class~="bg-teal-100"],[class~="bg-cyan-50"],[class~="bg-cyan-100"],[class~="bg-sky-50"],[class~="bg-sky-100"],[class~="bg-blue-50"],[class~="bg-blue-100"],[class~="bg-indigo-50"],[class~="bg-indigo-100"],[class~="bg-violet-50"],[class~="bg-violet-100"],[class~="bg-purple-50"],[class~="bg-purple-100"],[class~="bg-fuchsia-50"],[class~="bg-fuchsia-100"]) { background-color: var(--clinic-primary-soft); }
+  .clinic-workspace :is([class~="text-teal-500"],[class~="text-teal-600"],[class~="text-teal-700"],[class~="text-teal-800"],[class~="text-teal-900"],[class~="text-cyan-500"],[class~="text-cyan-600"],[class~="text-cyan-700"],[class~="text-cyan-800"],[class~="text-cyan-900"],[class~="text-sky-500"],[class~="text-sky-600"],[class~="text-sky-700"],[class~="text-sky-800"],[class~="text-sky-900"],[class~="text-blue-500"],[class~="text-blue-600"],[class~="text-blue-700"],[class~="text-blue-800"],[class~="text-blue-900"],[class~="text-indigo-500"],[class~="text-indigo-600"],[class~="text-indigo-700"],[class~="text-indigo-800"],[class~="text-indigo-900"],[class~="text-violet-500"],[class~="text-violet-600"],[class~="text-violet-700"],[class~="text-violet-800"],[class~="text-violet-900"],[class~="text-purple-500"],[class~="text-purple-600"],[class~="text-purple-700"],[class~="text-purple-800"],[class~="text-purple-900"],[class~="text-fuchsia-500"],[class~="text-fuchsia-600"],[class~="text-fuchsia-700"],[class~="text-fuchsia-800"],[class~="text-fuchsia-900"]) { color: var(--clinic-primary); }
+  .clinic-workspace :is([class~="border-teal-100"],[class~="border-teal-200"],[class~="border-teal-300"],[class~="border-cyan-100"],[class~="border-cyan-200"],[class~="border-cyan-300"],[class~="border-sky-100"],[class~="border-sky-200"],[class~="border-sky-300"],[class~="border-blue-100"],[class~="border-blue-200"],[class~="border-blue-300"],[class~="border-indigo-100"],[class~="border-indigo-200"],[class~="border-indigo-300"],[class~="border-violet-100"],[class~="border-violet-200"],[class~="border-violet-300"],[class~="border-purple-100"],[class~="border-purple-200"],[class~="border-purple-300"],[class~="border-fuchsia-100"],[class~="border-fuchsia-200"],[class~="border-fuchsia-300"]) { border-color: var(--clinic-border); }
+  .clinic-workspace :is([class~="bg-teal-500"],[class~="bg-teal-600"],[class~="bg-teal-700"],[class~="bg-cyan-500"],[class~="bg-cyan-600"],[class~="bg-cyan-700"],[class~="bg-sky-500"],[class~="bg-sky-600"],[class~="bg-sky-700"],[class~="bg-blue-500"],[class~="bg-blue-600"],[class~="bg-blue-700"],[class~="bg-indigo-500"],[class~="bg-indigo-600"],[class~="bg-indigo-700"],[class~="bg-violet-500"],[class~="bg-violet-600"],[class~="bg-violet-700"],[class~="bg-purple-500"],[class~="bg-purple-600"],[class~="bg-purple-700"],[class~="bg-fuchsia-500"],[class~="bg-fuchsia-600"],[class~="bg-fuchsia-700"]) { background-color: var(--clinic-primary); }
 }

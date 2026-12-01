@@ -33,15 +33,15 @@ function AlertMiniCard({
   const activeClass =
     emphasis === "danger"
       ? "border-red-100 bg-white"
-      : "border-[#d9eeee] bg-white";
+      : "border-[#e7dee5] bg-white";
 
   const valueClass =
-    emphasis === "danger" ? "text-red-600" : "text-[#239d9a]";
+    emphasis === "danger" ? "text-red-600" : "text-[#5e2750]";
 
   const buttonClass =
     emphasis === "danger"
       ? "border-red-100 text-red-600 hover:bg-red-50"
-      : "border-[#bfe8e7] text-[#239d9a] hover:bg-[#eefafa]";
+      : "border-[#d6c9d3] text-[#5e2750] hover:bg-[#f2e8ef]";
 
   return (
     <div className={`rounded-2xl border p-4 ${activeClass}`}>
@@ -86,10 +86,10 @@ export default function FinancialAlerts({
     overduePatientsCount + highDebtPatientsCount + receiptWithPaymentCount;
 
   return (
-    <section className="rounded-3xl border border-[#d9eeee] bg-white/95 p-4 shadow-[0_8px_24px_rgba(35,157,154,0.06)] ring-1 ring-white/60">
+    <section className="rounded-3xl border border-[#e7dee5] bg-white/95 p-4 shadow-[0_8px_24px_rgba(94,39,80,0.06)] ring-1 ring-white/60">
       <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex items-start gap-4">
-          <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+          <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
             <AlertTriangle size={24} />
           </div>
 
@@ -104,7 +104,7 @@ export default function FinancialAlerts({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#eefafa] px-4 py-3 text-[13px] font-semibold text-[#239d9a]">
+        <div className="rounded-2xl bg-[#f2e8ef] px-4 py-3 text-[13px] font-semibold text-[#5e2750]">
           {totalAlerts} alerta(s)
         </div>
       </div>

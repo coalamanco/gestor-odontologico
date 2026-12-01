@@ -362,12 +362,12 @@ export default function PrecificacaoProcedimentosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#eef8f8] p-3 pb-24 md:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-24 md:p-6">
       <div className="mx-auto max-w-7xl space-y-5">
-        <section className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm md:p-6">
+        <section className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm md:p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#239d9a]">
+              <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#5e2750]">
                 Gestão financeira clínica
               </p>
               <h1 className="mt-1 text-2xl font-black text-slate-900 md:text-3xl">
@@ -380,7 +380,7 @@ export default function PrecificacaoProcedimentosPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#d9eeee] bg-[#f8ffff] p-4 text-sm shadow-sm">
+            <div className="rounded-2xl border border-[#e7dee5] bg-[#f7f5f7] p-4 text-sm shadow-sm">
               <p className="font-black text-slate-800">Resumo rápido</p>
               <p className="mt-1 text-slate-500">
                 Custo direto:{" "}
@@ -390,7 +390,7 @@ export default function PrecificacaoProcedimentosPage() {
               </p>
               <p className="text-slate-500">
                 Lucro estimado:{" "}
-                <span className="font-black text-[#239d9a]">
+                <span className="font-black text-[#5e2750]">
                   {formatCurrency(estimatedProfit)}
                 </span>
               </p>
@@ -400,7 +400,7 @@ export default function PrecificacaoProcedimentosPage() {
 
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-5">
-            <div className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <h2 className="text-lg font-black text-slate-900">
                 Procedimento
               </h2>
@@ -419,7 +419,7 @@ export default function PrecificacaoProcedimentosPage() {
                       setSelectedProcedureId(event.target.value);
                       if (event.target.value) setManualProcedureName("");
                     }}
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#b48ca8] focus:bg-white"
                   >
                     <option value="">Selecionar procedimento</option>
                     {procedures.map((procedure) => (
@@ -441,13 +441,13 @@ export default function PrecificacaoProcedimentosPage() {
                       if (event.target.value) setSelectedProcedureId("");
                     }}
                     placeholder="Ex.: Implante unitário"
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
               </div>
 
               {currentRegisteredPrice > 0 && (
-                <div className="mt-4 rounded-2xl border border-[#d9eeee] bg-[#f8ffff] p-4">
+                <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#f7f5f7] p-4">
                   <p className="text-sm font-bold text-slate-600">
                     Preço cadastrado atualmente
                   </p>
@@ -474,7 +474,7 @@ export default function PrecificacaoProcedimentosPage() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div>
                   <h2 className="text-lg font-black text-slate-900">
@@ -489,7 +489,7 @@ export default function PrecificacaoProcedimentosPage() {
                 <button
                   type="button"
                   onClick={addMaterial}
-                  className="rounded-2xl bg-[#239d9a] px-4 py-3 text-sm font-black text-white shadow-sm hover:opacity-90"
+                  className="rounded-2xl bg-[#5e2750] px-4 py-3 text-sm font-black text-white shadow-sm hover:opacity-90"
                 >
                   + Adicionar material
                 </button>
@@ -503,7 +503,7 @@ export default function PrecificacaoProcedimentosPage() {
                   return (
                     <div
                       key={item.id}
-                      className="grid grid-cols-1 gap-3 rounded-2xl border border-[#e0eeee] bg-[#fbffff] p-3 md:grid-cols-[1.4fr_0.5fr_0.7fr_0.7fr_auto]"
+                      className="grid grid-cols-1 gap-3 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 md:grid-cols-[1.4fr_0.5fr_0.7fr_0.7fr_auto]"
                     >
                       <div>
                         <label className="mb-1 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">
@@ -515,7 +515,7 @@ export default function PrecificacaoProcedimentosPage() {
                             updateMaterial(item.id, "name", event.target.value)
                           }
                           placeholder="Ex.: implante, sutura, anestésico"
-                          className="w-full rounded-xl border border-[#d9eeee] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#84d5d3]"
+                          className="w-full rounded-xl border border-[#e7dee5] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#b48ca8]"
                         />
                       </div>
 
@@ -532,7 +532,7 @@ export default function PrecificacaoProcedimentosPage() {
                               event.target.value,
                             )
                           }
-                          className="w-full rounded-xl border border-[#d9eeee] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#84d5d3]"
+                          className="w-full rounded-xl border border-[#e7dee5] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#b48ca8]"
                         />
                       </div>
 
@@ -550,7 +550,7 @@ export default function PrecificacaoProcedimentosPage() {
                             )
                           }
                           placeholder="0,00"
-                          className="w-full rounded-xl border border-[#d9eeee] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#84d5d3]"
+                          className="w-full rounded-xl border border-[#e7dee5] bg-white p-2.5 text-sm font-semibold outline-none focus:border-[#b48ca8]"
                         />
                       </div>
 
@@ -558,7 +558,7 @@ export default function PrecificacaoProcedimentosPage() {
                         <label className="mb-1 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">
                           Total
                         </label>
-                        <div className="rounded-xl border border-[#d9eeee] bg-white p-2.5 text-sm font-black text-slate-800">
+                        <div className="rounded-xl border border-[#e7dee5] bg-white p-2.5 text-sm font-black text-slate-800">
                           {formatCurrency(lineTotal)}
                         </div>
                       </div>
@@ -578,7 +578,7 @@ export default function PrecificacaoProcedimentosPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <h2 className="text-lg font-black text-slate-900">
                 Custos, taxas e margem
               </h2>
@@ -637,7 +637,7 @@ export default function PrecificacaoProcedimentosPage() {
                     value={notes}
                     onChange={(event) => setNotes(event.target.value)}
                     placeholder="Ex.: cálculo para implante nacional, sem enxerto"
-                    className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 text-sm font-semibold outline-none focus:border-[#84d5d3] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm font-semibold outline-none focus:border-[#b48ca8] focus:bg-white"
                   />
                 </div>
               </div>
@@ -645,7 +645,7 @@ export default function PrecificacaoProcedimentosPage() {
           </div>
 
           <div className="space-y-5">
-            <div className="sticky top-4 rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+            <div className="sticky top-4 rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
               <h2 className="text-lg font-black text-slate-900">
                 Resultado da precificação
               </h2>
@@ -679,14 +679,14 @@ export default function PrecificacaoProcedimentosPage() {
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#bfe8e7] bg-[#edffff] p-4">
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-[#239d9a]">
+                <div className="rounded-3xl border border-[#d6c9d3] bg-[#f7f5f7] p-4">
+                  <p className="text-xs font-black uppercase tracking-[0.18em] text-[#5e2750]">
                     Preço sugerido
                   </p>
-                  <p className="mt-1 text-3xl font-black text-[#0f807d]">
+                  <p className="mt-1 text-3xl font-black text-[#2c001e]">
                     {formatCurrency(suggestedPrice)}
                   </p>
-                  <p className="mt-1 text-xs font-bold text-[#239d9a]">
+                  <p className="mt-1 text-xs font-bold text-[#5e2750]">
                     Busca atingir a margem desejada.
                   </p>
                 </div>
@@ -718,7 +718,7 @@ export default function PrecificacaoProcedimentosPage() {
                   type="button"
                   onClick={savePricing}
                   disabled={saving}
-                  className="rounded-2xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-5 py-3 text-sm font-black text-white shadow-sm disabled:opacity-60"
+                  className="rounded-2xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-3 text-sm font-black text-white shadow-sm disabled:opacity-60"
                 >
                   {saving ? "Salvando..." : "Salvar precificação"}
                 </button>
@@ -727,7 +727,7 @@ export default function PrecificacaoProcedimentosPage() {
                   type="button"
                   onClick={updateProcedurePrice}
                   disabled={!selectedProcedureId || applyingPrice}
-                  className="rounded-2xl border border-[#bfe8e7] bg-[#edffff] px-5 py-3 text-sm font-black text-[#0f807d] shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-[#d6c9d3] bg-[#f7f5f7] px-5 py-3 text-sm font-black text-[#2c001e] shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {applyingPrice
                     ? "Aplicando..."
@@ -737,7 +737,7 @@ export default function PrecificacaoProcedimentosPage() {
                 <button
                   type="button"
                   onClick={clearForm}
-                  className="rounded-2xl border border-[#d9eeee] bg-white px-5 py-3 text-sm font-black text-slate-600 hover:bg-[#f8ffff]"
+                  className="rounded-2xl border border-[#e7dee5] bg-white px-5 py-3 text-sm font-black text-slate-600 hover:bg-[#f7f5f7]"
                 >
                   Limpar simulação
                 </button>
@@ -746,7 +746,7 @@ export default function PrecificacaoProcedimentosPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-[#d9eeee] bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
           <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-lg font-black text-slate-900">
@@ -765,7 +765,7 @@ export default function PrecificacaoProcedimentosPage() {
           </div>
 
           {savedPricings.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-sm font-semibold text-slate-500">
+            <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-sm font-semibold text-slate-500">
               Nenhuma precificação salva ainda.
             </div>
           ) : (
@@ -775,7 +775,7 @@ export default function PrecificacaoProcedimentosPage() {
                   key={pricing.id}
                   type="button"
                   onClick={() => applySavedPricing(pricing)}
-                  className="rounded-3xl border border-[#e0eeee] bg-[#fbffff] p-4 text-left transition hover:-translate-y-0.5 hover:bg-white hover:shadow-sm"
+                  className="rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-4 text-left transition hover:-translate-y-0.5 hover:bg-white hover:shadow-sm"
                 >
                   <p className="text-sm font-black text-slate-900">
                     {pricing.procedure_name}
@@ -794,7 +794,7 @@ export default function PrecificacaoProcedimentosPage() {
                       Margem:{" "}
                       {formatPercent(Number(pricing.desired_margin_percent || 0))}
                     </span>
-                    <span className="col-span-2 rounded-xl bg-[#edfafa] px-3 py-2 font-black text-[#239d9a]">
+                    <span className="col-span-2 rounded-xl bg-[#f2e8ef] px-3 py-2 font-black text-[#5e2750]">
                       Sugerido:{" "}
                       {formatCurrency(Number(pricing.suggested_price || 0))}
                     </span>
@@ -824,7 +824,7 @@ function Field(props: {
         value={props.value}
         onChange={(event) => props.onChange(event.target.value)}
         placeholder={props.placeholder}
-        className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3 text-sm font-semibold outline-none focus:border-[#84d5d3] focus:bg-white"
+        className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 text-sm font-semibold outline-none focus:border-[#b48ca8] focus:bg-white"
       />
     </div>
   );
@@ -832,7 +832,7 @@ function Field(props: {
 
 function ResultCard(props: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-[#e0eeee] bg-[#fbffff] p-4">
+    <div className="rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-4">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
         {props.label}
       </p>

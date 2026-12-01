@@ -258,22 +258,22 @@ function isFinancialRecordOverdue(record: FinancialRecord) {
 
 
 function getTrendClass(trend: string) {
-  if (trend === "Alta") return "bg-[#e8f7f6] text-[var(--clinic-primary-dark)]";
-  if (trend === "Atenção") return "bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  if (trend === "Alta") return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
+  if (trend === "Atenção") return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
   return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
 }
 
 function getGoalChanceClass(chance: string) {
-  if (chance === "Alta") return "bg-[#e8f7f6] text-[var(--clinic-primary-dark)]";
-  if (chance === "Média") return "bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  if (chance === "Alta") return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
+  if (chance === "Média") return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
   return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
 }
 
 function getAlertClass(severity: string) {
-  if (severity === "critico") return "border-[var(--clinic-border-strong)] bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  if (severity === "critico") return "border-[var(--clinic-border-strong)] bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
   if (severity === "atencao") return "border-[var(--clinic-border)] bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
   if (severity === "oportunidade") return "border-[var(--clinic-border-strong)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary-dark)]";
-  return "border-[var(--clinic-border-strong)] bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  return "border-[var(--clinic-border-strong)] bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
 }
 
 function getAlertLabel(severity: string) {
@@ -284,9 +284,9 @@ function getAlertLabel(severity: string) {
 }
 
 function getScoreClass(score: number) {
-  if (score >= 80) return "bg-[#e8f7f6] text-[var(--clinic-primary-dark)]";
+  if (score >= 80) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
   if (score >= 50) return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
-  return "bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
 }
 
 function normalizeText(value: unknown) {
@@ -321,10 +321,10 @@ function normalizeProcedureName(value: unknown) {
 
 function getProfitabilityClass(margin: number | null) {
   if (margin === null) return "bg-slate-100 text-[var(--clinic-text-soft)]";
-  if (margin >= 50) return "bg-[#e8f7f6] text-[var(--clinic-primary-dark)]";
-  if (margin >= 35) return "bg-[#e8f7f6] text-[var(--clinic-primary-dark)]";
+  if (margin >= 50) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
+  if (margin >= 35) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
   if (margin >= 20) return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
-  return "bg-[#f2fcfc] text-[var(--clinic-primary-dark)]";
+  return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
 }
 
 function getProfitabilityLabel(margin: number | null) {
@@ -1046,28 +1046,28 @@ export default function DashboardExecutivoPage() {
       value: formatCurrency(forecast.confirmedRevenue),
       subtitle: "Receita já registrada",
       icon: DollarSign,
-      color: "from-[#239d9a] to-[#68d4d0]",
+      color: "from-[#5e2750] to-[#925577]",
     },
     {
       title: "Provável",
       value: formatCurrency(forecast.probableRevenue),
       subtitle: "Previsão com CRM",
       icon: TrendingUp,
-      color: "from-[#239d9a] to-[#68d4d0]",
+      color: "from-[#5e2750] to-[#925577]",
     },
     {
       title: "Potencial",
       value: formatCurrency(forecast.potentialRevenue),
       subtitle: "Pipeline máximo",
       icon: Target,
-      color: "from-[#239d9a] to-[#68d4d0]",
+      color: "from-[#5e2750] to-[#925577]",
     },
     {
       title: "Meta atingida",
       value: `${goals.monthlyProgress}%`,
       subtitle: `Meta: ${formatCurrency(goals.monthlyGoal)}`,
       icon: Trophy,
-      color: "from-[#239d9a] to-[#68d4d0]",
+      color: "from-[#5e2750] to-[#925577]",
     },
   ];
 
@@ -1156,7 +1156,7 @@ export default function DashboardExecutivoPage() {
       </div>
 
       {loading && (
-        <div className="mb-4 rounded-[18px] border border-cyan-100 bg-[var(--clinic-primary-soft)] px-4 py-3 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
+        <div className="mb-4 rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
           Atualizando informações executivas...
         </div>
       )}
@@ -1481,7 +1481,7 @@ export default function DashboardExecutivoPage() {
                         {item.score}/100
                       </span>
 
-                      <span className="rounded-full bg-[#e8f7f6] px-3 py-1 text-[11px] font-semibold text-[var(--clinic-primary-dark)]">
+                      <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[var(--clinic-primary-dark)]">
                         {item.closingChance}%
                       </span>
                     </div>
@@ -1518,7 +1518,7 @@ export default function DashboardExecutivoPage() {
 
                 <Link
                   href="/configuracoes/precificacao"
-                  className="inline-flex items-center justify-center rounded-[18px] border border-cyan-100 bg-[var(--clinic-primary-soft)] px-4 py-3 text-[11px] font-semibold text-[var(--clinic-primary)] hover:bg-[var(--clinic-primary-soft)]"
+                  className="inline-flex items-center justify-center rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[11px] font-semibold text-[var(--clinic-primary)] hover:bg-[var(--clinic-primary-soft)]"
                 >
                   Abrir precificação
                 </Link>

@@ -419,7 +419,7 @@ export default function PrintTermoConsentimentoPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7ffff] p-6 text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f5f7] p-6 text-slate-600">
         Carregando termo de consentimento...
       </div>
     );
@@ -427,14 +427,14 @@ export default function PrintTermoConsentimentoPage() {
 
   if (!patient) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7ffff] p-6">
-        <div className="rounded-3xl border border-[#d9eeee] bg-white p-8 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f5f7] p-6">
+        <div className="rounded-3xl border border-[#e7dee5] bg-white p-8 text-center shadow-sm">
           <h1 className="text-xl font-black text-slate-800">Paciente não encontrado</h1>
 
           <button
             type="button"
             onClick={() => router.push("/pacientes")}
-            className="mt-4 rounded-xl bg-[#239d9a] px-5 py-2 text-sm font-black text-white"
+            className="mt-4 rounded-xl bg-[#5e2750] px-5 py-2 text-sm font-black text-white"
           >
             Voltar
           </button>
@@ -444,7 +444,7 @@ export default function PrintTermoConsentimentoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#edf8f8] p-3 print:bg-white print:p-0 md:p-6">
+    <div className="min-h-screen bg-[#f5eef3] p-3 print:bg-white print:p-0 md:p-6">
       <style jsx global>{`
         @media print {
           .no-print {
@@ -475,7 +475,7 @@ export default function PrintTermoConsentimentoPage() {
         <button
           type="button"
           onClick={() => router.push(`/pacientes/${patientId}`)}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fbffff]"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fcfafb]"
         >
           <ArrowLeft size={17} />
           Voltar ao paciente
@@ -485,7 +485,7 @@ export default function PrintTermoConsentimentoPage() {
           <button
             type="button"
             onClick={printTerm}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm"
           >
             <Printer size={17} />
             Imprimir
@@ -503,7 +503,7 @@ export default function PrintTermoConsentimentoPage() {
         </div>
       </div>
 
-      <div className="no-print mx-auto mb-4 max-w-5xl rounded-3xl border border-[#d9eeee] bg-white p-4 shadow-sm md:p-5">
+      <div className="no-print mx-auto mb-4 max-w-5xl rounded-3xl border border-[#e7dee5] bg-white p-4 shadow-sm md:p-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label className="mb-1 block text-xs font-black uppercase tracking-widest text-slate-400">
@@ -512,7 +512,7 @@ export default function PrintTermoConsentimentoPage() {
             <select
               value={consentType}
               onChange={(event) => setConsentType(event.target.value as ConsentType)}
-              className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#84d5d3]"
+              className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#b58ba7]"
             >
               {CONSENT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -529,7 +529,7 @@ export default function PrintTermoConsentimentoPage() {
             <select
               value={selectedTreatmentId}
               onChange={(event) => setSelectedTreatmentId(event.target.value)}
-              className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#84d5d3]"
+              className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#b58ba7]"
             >
               <option value="">Sem tratamento específico</option>
               {treatments.map((treatment) => (
@@ -549,7 +549,7 @@ export default function PrintTermoConsentimentoPage() {
               value={customProcedure}
               onChange={(event) => setCustomProcedure(event.target.value)}
               placeholder="Opcional"
-              className="w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#84d5d3]"
+              className="w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-[#b58ba7]"
             />
           </div>
         </div>
@@ -562,16 +562,16 @@ export default function PrintTermoConsentimentoPage() {
             value={extraNotes}
             onChange={(event) => setExtraNotes(event.target.value)}
             placeholder="Ex.: medicações, cuidados especiais, particularidades clínicas..."
-            className="min-h-[90px] w-full rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-3 text-sm text-slate-700 outline-none focus:border-[#84d5d3]"
+            className="min-h-[90px] w-full rounded-2xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-3 text-sm text-slate-700 outline-none focus:border-[#b58ba7]"
           />
         </div>
       </div>
 
       <main
         ref={printRef}
-        className="print-document mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#d9eeee] bg-white shadow-xl"
+        className="print-document mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#e7dee5] bg-white shadow-xl"
       >
-        <section className="relative overflow-hidden bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-8 text-white md:p-10">
+        <section className="relative overflow-hidden bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#b58ba7] p-8 text-white md:p-10">
           <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/15" />
           <div className="absolute -bottom-24 left-10 h-52 w-52 rounded-full bg-white/10" />
 
@@ -616,8 +616,8 @@ export default function PrintTermoConsentimentoPage() {
 
         <section className="space-y-6 p-6 md:p-10">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-5 md:col-span-2">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-5 md:col-span-2">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Paciente
               </div>
 
@@ -633,8 +633,8 @@ export default function PrintTermoConsentimentoPage() {
               </div>
             </div>
 
-            <div className="print-avoid-break rounded-3xl border border-[#bde8e7] bg-[#f2fcfc] p-5">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+            <div className="print-avoid-break rounded-3xl border border-[#d6c9d3] bg-[#fcfafb] p-5">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                 Procedimento
               </div>
 
@@ -655,7 +655,7 @@ export default function PrintTermoConsentimentoPage() {
             </div>
           </div>
 
-          <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+          <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-white p-6 shadow-sm">
             <h2 className="text-lg font-black text-slate-800">
               Declaração de consentimento
             </h2>
@@ -667,12 +667,12 @@ export default function PrintTermoConsentimentoPage() {
             </div>
           </section>
 
-          <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-6">
+          <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-6">
             <h2 className="text-lg font-black text-slate-800">
               Procedimento autorizado
             </h2>
 
-            <div className="mt-4 rounded-2xl border border-[#d9eeee] bg-white p-5">
+            <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-white p-5">
               <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
                 Descrição
               </div>
@@ -690,7 +690,7 @@ export default function PrintTermoConsentimentoPage() {
             </div>
 
             {extraNotes.trim() && (
-              <div className="mt-4 rounded-2xl border border-[#d9eeee] bg-white p-5">
+              <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-white p-5">
                 <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
                   Observações adicionais
                 </div>
@@ -702,7 +702,7 @@ export default function PrintTermoConsentimentoPage() {
             )}
           </section>
 
-          <section className="no-print print-avoid-break rounded-3xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+          <section className="no-print print-avoid-break rounded-3xl border border-[#e7dee5] bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 <h2 className="text-lg font-black text-slate-800">
@@ -717,13 +717,13 @@ export default function PrintTermoConsentimentoPage() {
               <button
                 type="button"
                 onClick={clearSignature}
-                className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
               >
                 Limpar assinatura
               </button>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-[#d9eeee] bg-white">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#e7dee5] bg-white">
               <canvas
                 ref={signatureCanvasRef}
                 width={900}

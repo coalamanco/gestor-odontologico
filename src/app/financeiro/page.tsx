@@ -342,7 +342,7 @@ export default function FinanceiroPage() {
     }
 
     if (analysis.futureBalance > 0) {
-      return "border-l-4 border-l-cyan-200 bg-cyan-50/20 hover:bg-cyan-50/40";
+      return "border-l-4 border-l-cyan-200 bg-[#fcfafb]/20 hover:bg-[#fcfafb]/40";
     }
 
     if (analysis.visualStatus === "pago") {
@@ -353,7 +353,7 @@ export default function FinanceiroPage() {
       return "border-l-4 border-l-purple-200 bg-purple-50/25 hover:bg-purple-50/50";
     }
 
-    return "border-l-4 border-l-transparent hover:bg-[#fbffff]";
+    return "border-l-4 border-l-transparent hover:bg-[#fcfafb]";
   };
 
   const getDaysSince = (dateString?: string | null) => {
@@ -449,7 +449,7 @@ export default function FinanceiroPage() {
     }
 
     if (v === "simples") {
-      return "bg-cyan-50 text-cyan-700 border border-cyan-200";
+      return "bg-[#fcfafb] text-[#5e2750] border border-[#d6c9d3]";
     }
 
     return "bg-slate-50 text-slate-500 border border-slate-200";
@@ -1449,20 +1449,20 @@ export default function FinanceiroPage() {
             <title>Relatório financeiro</title>
             <style>
               * { box-sizing: border-box; }
-              body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #172033; background: #f7ffff; }
+              body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #172033; background: #f7f5f7; }
               .page { max-width: 1100px; margin: 0 auto; padding: 28px; }
-              .hero { background: linear-gradient(135deg, #1db7b3, #85d4d2); color: white; border-radius: 26px; padding: 26px; margin-bottom: 18px; }
+              .hero { background: linear-gradient(135deg, #5e2750, #925577); color: white; border-radius: 26px; padding: 26px; margin-bottom: 18px; }
               .hero h1 { margin: 0; font-size: 30px; }
               .hero p { margin: 8px 0 0; opacity: .92; }
               .meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 12px; opacity: .9; }
               .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
-              .card { background: white; border: 1px solid #d9eeee; border-radius: 18px; padding: 16px; }
+              .card { background: white; border: 1px solid #e7dee5; border-radius: 18px; padding: 16px; }
               .label { color: #64748b; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
-              .value { margin-top: 8px; color: #239d9a; font-size: 22px; font-weight: 900; }
+              .value { margin-top: 8px; color: #5e2750; font-size: 22px; font-weight: 900; }
               h2 { margin: 24px 0 10px; font-size: 18px; }
-              table { width: 100%; border-collapse: collapse; background: white; border-radius: 18px; overflow: hidden; border: 1px solid #d9eeee; }
-              th { background: #eefafa; text-align: left; font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: .08em; padding: 10px; }
-              td { border-top: 1px solid #edf7f7; padding: 10px; font-size: 12px; vertical-align: top; }
+              table { width: 100%; border-collapse: collapse; background: white; border-radius: 18px; overflow: hidden; border: 1px solid #e7dee5; }
+              th { background: #f2e8ef; text-align: left; font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: .08em; padding: 10px; }
+              td { border-top: 1px solid #f0eaf0; padding: 10px; font-size: 12px; vertical-align: top; }
               .right { text-align: right; white-space: nowrap; }
               .footer { margin-top: 26px; color: #64748b; font-size: 11px; text-align: center; }
               @media print { body { background: white; } .page { padding: 0; max-width: none; } .hero, .card, table { break-inside: avoid; } }
@@ -1543,7 +1543,7 @@ export default function FinanceiroPage() {
   }
 
   return (
-    <div className="h-screen overflow-y-auto space-y-3 bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#eef8f8] p-3 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="h-screen overflow-y-auto space-y-3 bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <PremiumPageHeader
         title="Financeiro"
         eyebrow="Gestão financeira"
@@ -1571,7 +1571,7 @@ export default function FinanceiroPage() {
             <button
               type="button"
               onClick={exportFinanceiroExcel}
-              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#239d9a] shadow-sm transition hover:bg-[#fbffff]"
+              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#5e2750] shadow-sm transition hover:bg-[#fcfafb]"
             >
               <Download size={14} />
               Excel
@@ -1581,7 +1581,7 @@ export default function FinanceiroPage() {
       />
 
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white/95 p-3 shadow-[0_8px_24px_rgba(35,157,154,0.05)] overflow-visible">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white/95 p-3 shadow-[0_8px_24px_rgba(94,39,80,0.05)] overflow-visible">
         <div className="flex flex-col gap-3">
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -1593,19 +1593,19 @@ export default function FinanceiroPage() {
                 <button
                   type="button"
                   onClick={() => setPeriodoMenuOpen((prev) => !prev)}
-                  className="min-w-[230px] h-9 rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 text-left text-[13px] font-medium text-slate-700 flex items-center justify-between hover:bg-white transition"
+                  className="min-w-[230px] h-9 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-left text-[13px] font-medium text-slate-700 flex items-center justify-between hover:bg-white transition"
                 >
                   <span>{labelPeriodoSelecionado()}</span>
                   <ChevronDown
                     size={16}
-                    className={`text-[#239d9a] transition ${
+                    className={`text-[#5e2750] transition ${
                       periodoMenuOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {periodoMenuOpen && (
-                  <div className="absolute left-0 top-11 z-50 w-[260px] max-h-[290px] overflow-y-auto rounded-xl border border-[#d9eeee] bg-white shadow-xl">
+                  <div className="absolute left-0 top-11 z-50 w-[260px] max-h-[290px] overflow-y-auto rounded-xl border border-[#e7dee5] bg-white shadow-xl">
                     {periodoOptions.map((option) => (
                       <button
                         key={option.value}
@@ -1614,9 +1614,9 @@ export default function FinanceiroPage() {
                           applyPeriodo(option.value);
                           setPeriodoMenuOpen(false);
                         }}
-                        className={`w-full px-3 py-2 text-left text-[12px] transition hover:bg-[#f2fcfc] ${
+                        className={`w-full px-3 py-2 text-left text-[12px] transition hover:bg-[#f7f5f7] ${
                           periodoFiltro === option.value
-                            ? "bg-[#eefafa] text-[#239d9a] font-semibold"
+                            ? "bg-[#f2e8ef] text-[#5e2750] font-semibold"
                             : "text-slate-700"
                         }`}
                       >
@@ -1640,7 +1640,7 @@ export default function FinanceiroPage() {
                   if (smartFilter !== "todos") setSmartFilter("todos");
                 }}
                 placeholder="Busque por paciente, procedimento, status ou valor..."
-                className="h-9 rounded-xl border-[#d9eeee] bg-[#fbffff] text-[13px]"
+                className="h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
               />
 
               {(searchTerm || smartFilter !== "todos") && (
@@ -1651,7 +1651,7 @@ export default function FinanceiroPage() {
                     setSearchTerm("");
                     setSmartFilter("todos");
                   }}
-                  className="h-9 rounded-xl border-[#d9eeee] text-[12px]"
+                  className="h-9 rounded-xl border-[#e7dee5] text-[12px]"
                 >
                   Limpar
                 </Button>
@@ -1660,7 +1660,7 @@ export default function FinanceiroPage() {
           </div>
 
           {smartFilter !== "todos" && (
-            <div className="rounded-xl border border-[#bfe8e7] bg-[#f2fcfc] px-3 py-2 text-[12px] font-bold text-[#239d9a]">
+            <div className="rounded-xl border border-[#d6c9d3] bg-[#f7f5f7] px-3 py-2 text-[12px] font-bold text-[#5e2750]">
               Filtro inteligente ativo: {smartFilter === "atrasados" ? "débitos atrasados" : smartFilter === "cobranca" ? "cobranças prioritárias" : "recibos para emitir"}
             </div>
           )}
@@ -1675,7 +1675,7 @@ export default function FinanceiroPage() {
                   type="date"
                   value={dataInicio}
                   onChange={(e) => setDataInicio(e.target.value)}
-                  className="mt-1 h-9 rounded-xl border-[#d9eeee] bg-[#fbffff] text-[13px]"
+                  className="mt-1 h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
                 />
               </div>
 
@@ -1687,7 +1687,7 @@ export default function FinanceiroPage() {
                   type="date"
                   value={dataFim}
                   onChange={(e) => setDataFim(e.target.value)}
-                  className="mt-1 h-9 rounded-xl border-[#d9eeee] bg-[#fbffff] text-[13px]"
+                  className="mt-1 h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
                 />
               </div>
             </div>
@@ -1743,7 +1743,7 @@ export default function FinanceiroPage() {
         }}
       />
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white/95 p-3 shadow-[0_8px_24px_rgba(35,157,154,0.05)]">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white/95 p-3 shadow-[0_8px_24px_rgba(94,39,80,0.05)]">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
           <div className="flex items-start gap-3">
             <div className="rounded-xl bg-amber-50 p-2.5 text-amber-600">
@@ -1826,9 +1826,9 @@ export default function FinanceiroPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
-        <div className="rounded-2xl border border-[#d5eeee] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#eefafa] p-2.5 text-[#28aaa8]">
+            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <Wallet size={20} />
             </div>
             <div>
@@ -1890,16 +1890,16 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-sky-50 p-2.5 text-sky-700">
+            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <PlusCircle size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Saldo real
               </p>
-              <p className="text-[15px] font-semibold text-sky-700">
+              <p className="text-[15px] font-semibold text-[#5e2750]">
                 {formatCurrency(summary.saldo)}
               </p>
             </div>
@@ -1907,10 +1907,10 @@ export default function FinanceiroPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
         <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-emerald-50 p-2.5 text-emerald-600">
+            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
               <TrendingUp size={24} />
             </div>
 
@@ -1938,19 +1938,19 @@ export default function FinanceiroPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-3">
-          <div className="rounded-2xl border border-[#d9eeee] bg-white p-3">
-            <div className="mb-3 flex items-center gap-2 text-emerald-600">
+          <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#772953]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 30 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-emerald-600">
+            <p className="text-xl font-semibold text-[#772953]">
               {formatCurrency(financialPrediction.net30)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-emerald-600">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#772953]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable30)}</span>
@@ -1962,19 +1962,19 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-cyan-100 bg-cyan-50 p-3">
-            <div className="mb-3 flex items-center gap-2 text-cyan-700">
+          <div className="rounded-3xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#5e2750]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 60 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-cyan-700">
+            <p className="text-xl font-semibold text-[#5e2750]">
               {formatCurrency(financialPrediction.net60)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-cyan-700">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#5e2750]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable60)}</span>
@@ -1986,19 +1986,19 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-blue-100 bg-blue-50 p-3">
-            <div className="mb-3 flex items-center gap-2 text-blue-700">
+          <div className="rounded-3xl border border-[#d6c9d3] bg-[#eadde9] p-3">
+            <div className="mb-3 flex items-center gap-2 text-[#2c001e]">
               <CalendarDays size={18} />
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Próximos 90 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-blue-700">
+            <p className="text-xl font-semibold text-[#2c001e]">
               {formatCurrency(financialPrediction.net90)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-blue-700">
+            <div className="mt-3 space-y-2 text-xs font-bold text-[#2c001e]">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable90)}</span>
@@ -2063,9 +2063,9 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-[#d9eeee] bg-[#fbffff] p-3">
+        <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
           <div className="flex items-start gap-3">
-            <Info size={18} className="mt-0.5 text-[#239d9a]" />
+            <Info size={18} className="mt-0.5 text-[#5e2750]" />
             <p className="text-sm leading-6 text-slate-600">
               A previsão considera parcelas a receber, saldo em aberto, despesas pendentes e pagamentos já recebidos.
               Ela não altera nenhum lançamento financeiro; serve apenas como leitura gerencial para tomada de decisão.
@@ -2074,7 +2074,7 @@ export default function FinanceiroPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
             <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
@@ -2091,7 +2091,7 @@ export default function FinanceiroPage() {
         </div>
 
         {despesasFiltradas.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-3 text-[13px] text-slate-500">
+          <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-3 text-[13px] text-slate-500">
             Nenhuma despesa encontrada neste período.
           </div>
         ) : (
@@ -2099,7 +2099,7 @@ export default function FinanceiroPage() {
             {despesasFiltradas.slice(0, 6).map((expense) => (
               <div
                 key={expense.id}
-                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 rounded-2xl border border-[#eefafa] bg-[#fbffff] p-3"
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3"
               >
                 <div>
                   <div className="font-bold text-slate-800">
@@ -2130,7 +2130,7 @@ export default function FinanceiroPage() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
             <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
@@ -2141,13 +2141,13 @@ export default function FinanceiroPage() {
             </p>
           </div>
 
-          <div className="text-xs font-semibold text-[#239d9a] bg-[#eefafa] px-3 py-2 rounded-xl">
+          <div className="text-xs font-semibold text-[#5e2750] bg-[#f2e8ef] px-3 py-2 rounded-xl">
             Atualizado em tempo real
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
-          <div className="rounded-2xl border border-[#d9eeee] bg-white/50 p-3">
+          <div className="rounded-2xl border border-[#e7dee5] bg-white/50 p-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-600">
               Hoje
             </p>
@@ -2192,11 +2192,11 @@ export default function FinanceiroPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-cyan-100 bg-cyan-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-700">
+          <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
               Recibos
             </p>
-            <p className="mt-2 text-[15px] font-semibold text-cyan-700">
+            <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
               {intelligentSummary.recibosPendentes}
             </p>
           </div>
@@ -2204,7 +2204,7 @@ export default function FinanceiroPage() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm xl:col-span-1">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
           <div className="mb-4">
             <h2 className="text-base font-semibold text-slate-800">
               Formas de pagamento
@@ -2227,14 +2227,14 @@ export default function FinanceiroPage() {
                   <span className="font-semibold text-slate-700">
                     {item.label}
                   </span>
-                  <span className="font-semibold text-[#239d9a]">
+                  <span className="font-semibold text-[#5e2750]">
                     {formatCurrency(item.total)}
                   </span>
                 </div>
 
-                <div className="h-2 rounded-full bg-[#eefafa] overflow-hidden">
+                <div className="h-2 rounded-full bg-[#f2e8ef] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#239d9a]"
+                    className="h-full rounded-full bg-[#5e2750]"
                     style={{ width: `${item.percent}%` }}
                   />
                 </div>
@@ -2243,7 +2243,7 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm xl:col-span-1">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
           <div className="mb-4">
             <h2 className="text-base font-semibold text-slate-800">
               Maiores saldos vencidos
@@ -2263,7 +2263,7 @@ export default function FinanceiroPage() {
             {topOpenBalances.map((item) => (
               <div
                 key={item.patient_id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#edf7f7] bg-[#fbffff] px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-[#f0eaf0] bg-[#fcfafb] px-3 py-2"
               >
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold text-slate-800">
@@ -2282,7 +2282,7 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm xl:col-span-1">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
           <div className="mb-4">
             <h2 className="text-base font-semibold text-slate-800">
               Controle de recibos
@@ -2293,11 +2293,11 @@ export default function FinanceiroPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-cyan-100 bg-cyan-50/50 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-700">
+            <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
                 Simples
               </p>
-              <p className="mt-2 text-[15px] font-semibold text-cyan-700">
+              <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
                 {receiptSummary.simples}
               </p>
             </div>
@@ -2312,13 +2312,13 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-[#edf7f7] bg-[#fbffff] p-3 text-[13px] text-slate-600">
+          <div className="mt-4 rounded-2xl border border-[#f0eaf0] bg-[#fcfafb] p-3 text-[13px] text-slate-600">
             Dica: os lançamentos com recibo ficam destacados no histórico financeiro.
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#d9eeee] bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
             <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
@@ -2349,7 +2349,7 @@ export default function FinanceiroPage() {
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
           {patientsToCharge.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-6 text-center text-sm text-slate-400 xl:col-span-2">
+            <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-6 text-center text-sm text-slate-400 xl:col-span-2">
               Nenhum paciente com parcela vencida em aberto.
             </div>
           )}
@@ -2360,7 +2360,7 @@ export default function FinanceiroPage() {
               className={`rounded-2xl border p-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 ${
                 item.visualStatus === "em_atraso"
                   ? "border-red-100 bg-white/60"
-                  : "border-[#d9eeee] bg-[#fbffff]"
+                  : "border-[#e7dee5] bg-[#fcfafb]"
               }`}
             >
               <div className="min-w-0">
@@ -2388,14 +2388,14 @@ export default function FinanceiroPage() {
               </div>
 
               <div className="flex flex-col md:items-end gap-2">
-                <div className="text-base font-semibold text-[#239d9a]">
+                <div className="text-base font-semibold text-[#5e2750]">
                   {formatCurrency(item.overdueBalance)}
                 </div>
 
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-8 rounded-lg border-[#bfe8e7] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#239d9a] hover:bg-[#f2fcfc]"
+                  className="h-8 rounded-lg border-[#d6c9d3] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f7f5f7]"
                   onClick={() => openReceberModal(item.record)}
                 >
                   Receber
@@ -2406,10 +2406,10 @@ export default function FinanceiroPage() {
         </div>
       </div>
 
-      <Card className="overflow-hidden border border-[#d9eeee] shadow-sm">
-        <CardHeader className="border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-3 px-5">
+      <Card className="overflow-hidden border border-[#e7dee5] shadow-sm">
+        <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
           <div>
-            <CardTitle className="text-base font-semibold tracking-tight text-[#239d9a]">
+            <CardTitle className="text-base font-semibold tracking-tight text-[#5e2750]">
               Saldo devedor por paciente
             </CardTitle>
             <CardDescription className="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -2420,7 +2420,7 @@ export default function FinanceiroPage() {
 
         <CardContent className="p-0 max-h-[280px] overflow-y-auto">
           <Table>
-            <TableHeader className="bg-gradient-to-r from-[#f7ffff] to-[#eefafa]">
+            <TableHeader className="bg-gradient-to-r from-[#f7f5f7] to-[#f2e8ef]">
               <TableRow className="h-8 border-none hover:bg-transparent">
                 <TableHead className="px-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Paciente</TableHead>
                 <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Total</TableHead>
@@ -2439,7 +2439,7 @@ export default function FinanceiroPage() {
                 </TableRow>
               ) : (
                 saldosPorPaciente.map((r) => (
-                  <TableRow key={r.patient_id} className="h-10 border-[#edf7f7] hover:bg-[#fbffff]">
+                  <TableRow key={r.patient_id} className="h-10 border-[#f0eaf0] hover:bg-[#fcfafb]">
                     <TableCell className="px-4 py-1.5 text-sm font-semibold text-slate-800">
                       {r.name || r.patient_id}
                     </TableCell>
@@ -2452,10 +2452,10 @@ export default function FinanceiroPage() {
                     <TableCell className="text-sm font-semibold text-red-600">
                       {formatCurrency(r.overdueBalance)}
                     </TableCell>
-                    <TableCell className="text-sm font-semibold text-cyan-700">
+                    <TableCell className="text-sm font-semibold text-[#5e2750]">
                       {formatCurrency(r.futureBalance + r.dueTodayBalance)}
                     </TableCell>
-                    <TableCell className="px-4 text-right text-sm font-semibold text-[#1da3a0]">
+                    <TableCell className="px-4 text-right text-sm font-semibold text-[#5e2750]">
                       {formatCurrency(r.balance)}
                     </TableCell>
                   </TableRow>
@@ -2467,10 +2467,10 @@ export default function FinanceiroPage() {
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <Card className="overflow-hidden border border-[#d9eeee] shadow-sm">
-          <CardHeader className="border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-3 px-5">
-            <CardTitle className="flex items-center gap-3 text-[#239d9a]">
-              <div className="rounded-2xl bg-gradient-to-br from-[#dff4f4] to-[#c9eded] p-2.5">
+        <Card className="overflow-hidden border border-[#e7dee5] shadow-sm">
+          <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
+            <CardTitle className="flex items-center gap-3 text-[#5e2750]">
+              <div className="rounded-2xl bg-gradient-to-br from-[#f2e8ef] to-[#d6c9d3] p-2.5">
                 <PlusCircle className="h-5 w-5" />
               </div>
               <span className="text-[15px] font-semibold tracking-tight">Lançamento</span>
@@ -2487,7 +2487,7 @@ export default function FinanceiroPage() {
                   Paciente
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none transition-all focus:border-[#84d5d3] focus:bg-white"
+                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none transition-all focus:border-[#b48ca8] focus:bg-white"
                   value={formData.patient_id}
                   onChange={(e) => setFormData({ ...formData, patient_id: e.target.value })}
                   required
@@ -2507,7 +2507,7 @@ export default function FinanceiroPage() {
                 </label>
                 <Input
                   required
-                  className="h-10 rounded-xl border-[#d9eeee] bg-[#fbffff] text-sm transition-all focus:bg-white"
+                  className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-sm transition-all focus:bg-white"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Ex: Orçamento aprovado"
@@ -2521,7 +2521,7 @@ export default function FinanceiroPage() {
                   </label>
                   <Input
                     required
-                    className="h-10 rounded-xl border-[#d9eeee] bg-[#fbffff] font-semibold text-[#239d9a] transition-all focus:bg-white"
+                    className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] font-semibold text-[#5e2750] transition-all focus:bg-white"
                     value={formData.amount}
                     onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                     placeholder="0,00"
@@ -2535,7 +2535,7 @@ export default function FinanceiroPage() {
                   <Input
                     type="number"
                     min="1"
-                    className="h-10 rounded-xl border-[#d9eeee] bg-[#fbffff] transition-all focus:bg-white"
+                    className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] transition-all focus:bg-white"
                     value={formData.installments}
                     onChange={(e) => setFormData({ ...formData, installments: e.target.value })}
                   />
@@ -2544,7 +2544,7 @@ export default function FinanceiroPage() {
 
               <Button
                 type="submit"
-                className="mt-2 h-10 w-full rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#77d0cf] text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-sm hover:from-[#18a6a2] hover:to-[#67c8c7]"
+                className="mt-2 h-10 w-full rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-sm hover:from-[#5e2750] hover:to-[#925577]"
                 disabled={loading}
               >
                 {loading ? "Salvando..." : "Confirmar lançamento"}
@@ -2553,10 +2553,10 @@ export default function FinanceiroPage() {
           </CardContent>
         </Card>
 
-        <Card ref={resultadosRef} className="lg:col-span-2 overflow-hidden border border-[#d9eeee] shadow-sm ring-1 ring-white/60 scroll-mt-6">
-          <CardHeader className="border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-3 px-5">
+        <Card ref={resultadosRef} className="lg:col-span-2 overflow-hidden border border-[#e7dee5] shadow-sm ring-1 ring-white/60 scroll-mt-6">
+          <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
             <div>
-              <CardTitle className="text-[15px] font-semibold tracking-tight text-[#239d9a]">
+              <CardTitle className="text-[15px] font-semibold tracking-tight text-[#5e2750]">
                 Histórico financeiro
               </CardTitle>
               <CardDescription className="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -2567,7 +2567,7 @@ export default function FinanceiroPage() {
 
           <CardContent className="p-0">
             <Table>
-              <TableHeader className="bg-gradient-to-r from-[#f7ffff] to-[#eefafa]">
+              <TableHeader className="bg-gradient-to-r from-[#f7f5f7] to-[#f2e8ef]">
                 <TableRow className="h-8 border-none hover:bg-transparent">
                   <TableHead className="px-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Data</TableHead>
                   <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Paciente</TableHead>
@@ -2584,7 +2584,7 @@ export default function FinanceiroPage() {
                   <TableRow>
                     <TableCell colSpan={7} className="py-10 text-center">
                       <div className="flex flex-col items-center gap-3 text-slate-300">
-                        <div className="rounded-full bg-[#f3fbfb] p-3">
+                        <div className="rounded-full bg-[#f7f5f7] p-3">
                           <DollarSign className="h-10 w-10 opacity-20" />
                         </div>
                         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
@@ -2602,7 +2602,7 @@ export default function FinanceiroPage() {
                     return (
                       <TableRow
                         key={t.id}
-                        className={`group h-12 border-[#edf7f7] transition-all ${rowStatusAccentClass(t)}`}
+                        className={`group h-12 border-[#f0eaf0] transition-all ${rowStatusAccentClass(t)}`}
                       >
                         <TableCell className="px-4 py-1.5 text-sm font-medium text-slate-700">
                           <div className="font-bold text-slate-700">
@@ -2614,7 +2614,7 @@ export default function FinanceiroPage() {
                             </div>
                           )}
                           {getFinancialRecordAnalysis(t).futureBalance > 0 && getFinancialRecordAnalysis(t).overdueBalance <= 0 && (
-                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-600">
+                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750]">
                               A vencer
                             </div>
                           )}
@@ -2692,7 +2692,7 @@ export default function FinanceiroPage() {
                               <Button
                                 type="button"
                                 variant="outline"
-                                className="h-7 rounded-lg border-[#bfe8e7] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#239d9a] hover:bg-[#f2fcfc]"
+                                className="h-7 rounded-lg border-[#d6c9d3] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f7f5f7]"
                                 onClick={() => openReceberModal(t)}
                               >
                                 Receber
@@ -2702,7 +2702,7 @@ export default function FinanceiroPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-7 w-7 rounded-xl text-[#239d9a] hover:bg-[#f0fbfb]"
+                              className="h-7 w-7 rounded-xl text-[#5e2750] hover:bg-[#f7f5f7]"
                               onClick={() => handleDeleteTransacao(String(t.id))}
                               aria-label="Excluir lançamento"
                             >
@@ -2722,10 +2722,10 @@ export default function FinanceiroPage() {
 
       {detailRecord && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm">
-          <Card className="w-full max-w-xl overflow-hidden border border-[#d9eeee] shadow-xl">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc]">
+          <Card className="w-full max-w-xl overflow-hidden border border-[#e7dee5] shadow-xl">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
               <div>
-                <CardTitle className="text-[#239d9a]">Detalhes do débito</CardTitle>
+                <CardTitle className="text-[#5e2750]">Detalhes do débito</CardTitle>
                 <CardDescription>Informações completas do lançamento.</CardDescription>
               </div>
 
@@ -2734,14 +2734,14 @@ export default function FinanceiroPage() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setDetailRecord(null)}
-                className="rounded-full hover:bg-[#eefafa]"
+                className="rounded-full hover:bg-[#f2e8ef]"
               >
                 <X size={20} />
               </Button>
             </CardHeader>
 
             <CardContent className="space-y-4 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#e7f6f6] bg-[#fbffff] p-3 text-sm">
+              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3 text-sm">
                 <div>
                   <span className="font-semibold text-slate-700">Descrição:</span>{" "}
                   <span className="text-slate-600">{detailRecord.description || "-"}</span>
@@ -2787,12 +2787,12 @@ export default function FinanceiroPage() {
 
               {(transactionsByRecord[detailRecord.id] || []).length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-[#239d9a]">Histórico de pagamentos</h3>
+                  <h3 className="text-sm font-bold text-[#5e2750]">Histórico de pagamentos</h3>
                   <div className="space-y-2">
                     {(transactionsByRecord[detailRecord.id] || []).map((tx) => (
                       <div
                         key={tx.id}
-                        className="rounded-xl border border-[#e7f6f6] bg-[#fbffff] px-3 py-2 text-sm"
+                        className="rounded-xl border border-[#f2e8ef] bg-[#fcfafb] px-3 py-2 text-sm"
                       >
                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                           <div className="text-slate-700">
@@ -2810,7 +2810,7 @@ export default function FinanceiroPage() {
                             <button
                               type="button"
                               onClick={() => openEditPaymentModal(tx)}
-                              className="rounded-lg border border-[#d9eeee] bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#239d9a] hover:bg-[#eefafa]"
+                              className="rounded-lg border border-[#e7dee5] bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f2e8ef]"
                             >
                               Editar
                             </button>
@@ -2829,10 +2829,10 @@ export default function FinanceiroPage() {
 
       {isReceberOpen && receberTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-sm animate-in fade-in duration-300">
-          <Card className="w-full max-w-lg overflow-hidden border border-[#d9eeee] shadow-xl animate-in zoom-in-95 duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc]">
+          <Card className="w-full max-w-lg overflow-hidden border border-[#e7dee5] shadow-xl animate-in zoom-in-95 duration-300">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
               <div>
-                <CardTitle className="text-[#239d9a]">Registrar pagamento</CardTitle>
+                <CardTitle className="text-[#5e2750]">Registrar pagamento</CardTitle>
                 <CardDescription>Defina valor, forma de pagamento e recibo.</CardDescription>
               </div>
 
@@ -2841,14 +2841,14 @@ export default function FinanceiroPage() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsReceberOpen(false)}
-                className="rounded-full hover:bg-[#eefafa]"
+                className="rounded-full hover:bg-[#f2e8ef]"
               >
                 <X size={20} />
               </Button>
             </CardHeader>
 
             <CardContent className="space-y-5 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#e7f6f6] bg-[#fbffff] p-3">
+              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   Lançamento
                 </p>
@@ -2878,7 +2878,7 @@ export default function FinanceiroPage() {
                 <Input
                   value={receberValor}
                   onChange={(e) => setReceberValor(e.target.value)}
-                  className="rounded-xl border-[#d9eeee] bg-[#fbffff]"
+                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
                   placeholder="0,00"
                 />
               </div>
@@ -2888,7 +2888,7 @@ export default function FinanceiroPage() {
                   Forma de pagamento
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#b6e3e2]"
+                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
                   value={receberFormaPagamento}
                   onChange={(e) => setReceberFormaPagamento(e.target.value)}
                 >
@@ -2907,7 +2907,7 @@ export default function FinanceiroPage() {
                   Tipo de recibo
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#b6e3e2]"
+                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
                   value={receberRecibo}
                   onChange={(e) => setReceberRecibo(e.target.value)}
                 >
@@ -2924,7 +2924,7 @@ export default function FinanceiroPage() {
                 <Input
                   value={receberObservacao}
                   onChange={(e) => setReceberObservacao(e.target.value)}
-                  className="rounded-xl border-[#d9eeee] bg-[#fbffff]"
+                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
                   placeholder="Observação do pagamento"
                 />
               </div>
@@ -2933,7 +2933,7 @@ export default function FinanceiroPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-10 rounded-xl border-[#d9eeee] font-semibold text-slate-700"
+                  className="h-10 rounded-xl border-[#e7dee5] font-semibold text-slate-700"
                   onClick={() => setIsReceberOpen(false)}
                   disabled={receberSaving}
                 >
@@ -2942,7 +2942,7 @@ export default function FinanceiroPage() {
 
                 <Button
                   type="button"
-                  className="h-10 rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#77d0cf] font-semibold text-white hover:from-[#18a6a2] hover:to-[#67c8c7]"
+                  className="h-10 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] font-semibold text-white hover:from-[#5e2750] hover:to-[#925577]"
                   onClick={handleReceberConfirmar}
                   disabled={receberSaving}
                 >
@@ -2956,10 +2956,10 @@ export default function FinanceiroPage() {
 
       {isEditPaymentOpen && editingPayment && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-sm animate-in fade-in duration-300">
-          <Card className="w-full max-w-lg overflow-hidden border border-[#d9eeee] shadow-xl animate-in zoom-in-95 duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#e7f6f6] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc]">
+          <Card className="w-full max-w-lg overflow-hidden border border-[#e7dee5] shadow-xl animate-in zoom-in-95 duration-300">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
               <div>
-                <CardTitle className="text-[#239d9a]">Editar pagamento recebido</CardTitle>
+                <CardTitle className="text-[#5e2750]">Editar pagamento recebido</CardTitle>
                 <CardDescription>Altere valor, data, forma de pagamento e recibo.</CardDescription>
               </div>
 
@@ -2968,7 +2968,7 @@ export default function FinanceiroPage() {
                 variant="ghost"
                 size="icon"
                 onClick={closeEditPaymentModal}
-                className="rounded-full hover:bg-[#eefafa]"
+                className="rounded-full hover:bg-[#f2e8ef]"
                 disabled={editPaymentSaving}
               >
                 <X size={20} />
@@ -2976,11 +2976,11 @@ export default function FinanceiroPage() {
             </CardHeader>
 
             <CardContent className="space-y-5 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#e7f6f6] bg-[#fbffff] p-3">
+              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   Pagamento selecionado
                 </p>
-                <p className="text-xl font-semibold text-[#239d9a]">
+                <p className="text-xl font-semibold text-[#5e2750]">
                   {formatCurrency(editingPayment.amount)}
                 </p>
                 <p className="text-sm font-medium text-slate-500">
@@ -3000,7 +3000,7 @@ export default function FinanceiroPage() {
                   <Input
                     value={editPaymentAmount}
                     onChange={(e) => setEditPaymentAmount(e.target.value)}
-                    className="rounded-xl border-[#d9eeee] bg-[#fbffff]"
+                    className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
                     placeholder="0,00"
                   />
                 </div>
@@ -3013,7 +3013,7 @@ export default function FinanceiroPage() {
                     type="date"
                     value={editReceivedAt}
                     onChange={(e) => setEditReceivedAt(e.target.value)}
-                    className="rounded-xl border-[#d9eeee] bg-[#fbffff]"
+                    className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
                   />
                 </div>
               </div>
@@ -3023,7 +3023,7 @@ export default function FinanceiroPage() {
                   Forma de pagamento
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#b6e3e2]"
+                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
                   value={editPaymentMethod}
                   onChange={(e) => setEditPaymentMethod(e.target.value)}
                 >
@@ -3042,7 +3042,7 @@ export default function FinanceiroPage() {
                   Tipo de recibo
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#b6e3e2]"
+                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
                   value={editReceiptType}
                   onChange={(e) => setEditReceiptType(e.target.value)}
                 >
@@ -3059,7 +3059,7 @@ export default function FinanceiroPage() {
                 <Input
                   value={editPaymentNote}
                   onChange={(e) => setEditPaymentNote(e.target.value)}
-                  className="rounded-xl border-[#d9eeee] bg-[#fbffff]"
+                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
                   placeholder="Observação do pagamento"
                 />
               </div>
@@ -3068,7 +3068,7 @@ export default function FinanceiroPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-10 rounded-xl border-[#d9eeee] font-semibold text-slate-700"
+                  className="h-10 rounded-xl border-[#e7dee5] font-semibold text-slate-700"
                   onClick={closeEditPaymentModal}
                   disabled={editPaymentSaving}
                 >
@@ -3077,7 +3077,7 @@ export default function FinanceiroPage() {
 
                 <Button
                   type="button"
-                  className="h-10 rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#77d0cf] font-semibold text-white hover:from-[#18a6a2] hover:to-[#67c8c7]"
+                  className="h-10 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] font-semibold text-white hover:from-[#5e2750] hover:to-[#925577]"
                   onClick={handleEditPaymentConfirmar}
                   disabled={editPaymentSaving}
                 >

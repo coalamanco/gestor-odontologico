@@ -149,7 +149,7 @@ function parsePositiveNumber(value: any, fallback: number) {
 }
 
 const PROFESSIONAL_COLORS = [
-  "#239d9a",
+  "#5e2750",
   "#2563eb",
   "#7c3aed",
   "#ea580c",
@@ -174,7 +174,7 @@ function getStableColorIndex(value?: string | null) {
 }
 
 function getProfessionalColor(professionalId?: string | null) {
-  if (!professionalId) return "#239d9a";
+  if (!professionalId) return "#5e2750";
   return PROFESSIONAL_COLORS[getStableColorIndex(professionalId)];
 }
 
@@ -245,7 +245,7 @@ function getFallbackAppointmentColor(status?: string | null, type?: string | nul
   if (motivo === "retorno") return "#10b981";
   if (motivo === "tratamento") return "#14b8a6";
 
-  return "#0ea5a4";
+  return "#772953";
 }
 
 export default function AgendaPage() {
@@ -738,6 +738,12 @@ export default function AgendaPage() {
     });
   }, [miniCalendarDate]);
 
+  const navigateAgenda = (direction: -1 | 1) => {
+    const step = isMobileAgenda && mobileView === "day" ? 1 : 7;
+    setWeekBaseDate((prev) => addDays(prev, direction * step));
+    setShowMiniCalendar(false);
+  };
+
   const selectMiniCalendarDay = (selectedDate: Date) => {
     setWeekBaseDate(selectedDate);
     setMiniCalendarDate(selectedDate);
@@ -924,7 +930,7 @@ export default function AgendaPage() {
 
     if (motivo === "retorno") return "bg-emerald-500";
     if (motivo === "tratamento") return "bg-teal-500";
-    return "bg-cyan-500";
+    return "bg-[#772953]";
   };
 
   const statusLabel = (status?: string | null) => {
@@ -960,28 +966,28 @@ export default function AgendaPage() {
     const minute = Number(String(timeValue || "").split(":")[1] || 0);
 
     if (minute === 0) {
-      return "border-b border-[#c4dddd] bg-white shadow-[inset_0_1px_0_rgba(15,23,42,0.04)]";
+      return "border-b border-[#d6c9d3] bg-white shadow-[inset_0_1px_0_rgba(15,23,42,0.04)]";
     }
 
     if (minute === 30) {
-      return "border-b border-[#d7eaea] bg-white";
+      return "border-b border-[#e7dee5] bg-white";
     }
 
-    return "border-b border-[#edf5f5] bg-white";
+    return "border-b border-[#f0eaf0] bg-white";
   };
 
   const timeColumnClass = (timeValue: string) => {
     const minute = Number(String(timeValue || "").split(":")[1] || 0);
 
     if (minute === 0) {
-      return "bg-[#f5ffff] text-slate-600 font-semibold";
+      return "bg-[#f7f5f7] text-slate-600 font-semibold";
     }
 
     if (minute === 30) {
-      return "bg-[#fbffff] text-slate-500 font-extrabold";
+      return "bg-[#fcfafb] text-slate-500 font-extrabold";
     }
 
-    return "bg-[#fbffff] text-slate-400 font-bold";
+    return "bg-[#fcfafb] text-slate-400 font-bold";
   };
 
   const updateAppointmentStatus = async (
@@ -1938,7 +1944,7 @@ export default function AgendaPage() {
   const selectedProfessionalColor = useMemo(() => {
     return selectedAgendaProfessionalId
       ? getProfessionalColor(selectedAgendaProfessionalId)
-      : "#239d9a";
+      : "#5e2750";
   }, [selectedAgendaProfessionalId]);
 
   const getAppointmentStyle = (appointment: any) => {
@@ -2043,8 +2049,8 @@ export default function AgendaPage() {
   }, [filteredAppointmentsByProfessional, financialRecords]);
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#eef8f8]">
-      <div className="relative z-[200] hidden overflow-visible border-b border-[#d9eeee] bg-white/90 px-3 py-2 shadow-[0_8px_22px_rgba(35,157,154,0.06)] backdrop-blur-md md:block">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed]">
+      <div className="relative z-[200] hidden overflow-visible border-b border-[#e7dee5] bg-white/90 px-3 py-2 shadow-[0_8px_22px_rgba(94,39,80,0.06)] backdrop-blur-md md:block">
         <div className="grid min-h-[42px] grid-cols-[1fr_auto_1fr] items-center gap-3">
           <div className="flex min-w-0 items-center gap-2">
 
@@ -2055,12 +2061,12 @@ export default function AgendaPage() {
                 setWeekBaseDate(new Date());
                 setMiniCalendarDate(new Date());
               }}
-              className="h-8 rounded-xl bg-[#239d9a] px-3 text-[12px] font-medium text-white shadow-sm hover:bg-[#1f8f8c]"
+              className="h-8 rounded-xl bg-[#5e2750] px-3 text-[12px] font-medium text-white shadow-sm hover:bg-[#2c001e]"
             >
               Hoje
             </button>
 
-            <div className="hidden w-[250px] items-center gap-2 rounded-[1.35rem] border border-[#d9eeee] bg-white px-2 py-1.5 shadow-[0_6px_18px_rgba(35,157,154,0.06)] md:flex">
+            <div className="hidden min-w-0 w-[250px] shrink items-center gap-2 rounded-[1.35rem] border border-[#e7dee5] bg-white px-2 py-1.5 shadow-[0_6px_18px_rgba(94,39,80,0.06)] md:flex">
               <div
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white shadow-sm"
                 style={{ backgroundColor: selectedProfessionalColor }}
@@ -2083,21 +2089,26 @@ export default function AgendaPage() {
               </select>
             </div>
 
-            <div className="relative z-[300] hidden md:block">
+            <div className="relative z-[300] hidden shrink-0 md:block">
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => navigateAgenda(-1)} aria-label={"Semana anterior"} title={"Semana anterior"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
               <button
                 type="button"
                 onClick={() => {
                   setMiniCalendarDate(weekBaseDate);
                   setShowMiniCalendar((prev) => !prev);
                 }}
-                className="h-8 rounded-xl bg-white px-3 text-[12px] font-medium text-[#239d9a] ring-1 ring-[#d9eeee] hover:bg-[#f2fcfc]"
+                className="h-8 rounded-xl bg-white px-3 text-[12px] font-medium text-[#5e2750] ring-1 ring-[#e7dee5] hover:bg-[#f7f5f7]"
                 title="Abrir mini calendário"
               >
                 📅
               </button>
 
+                <button type="button" onClick={() => navigateAgenda(1)} aria-label={"Semana seguinte"} title={"Semana seguinte"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+              </div>
+
               {showMiniCalendar && (
-                <div className="absolute left-0 top-10 z-[9999] w-[292px] rounded-3xl border border-[#d9eeee] bg-white p-3 shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
+                <div className="absolute left-0 top-10 z-[9999] w-[292px] rounded-3xl border border-[#e7dee5] bg-white p-3 shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <button
                       type="button"
@@ -2108,7 +2119,7 @@ export default function AgendaPage() {
                           return next;
                         })
                       }
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eefafa] text-[12px] font-medium text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f2e8ef] text-[12px] font-medium text-[#5e2750] hover:bg-[#eadde9]"
                       title="Mês anterior"
                     >
                       ◀
@@ -2135,7 +2146,7 @@ export default function AgendaPage() {
                           return next;
                         })
                       }
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eefafa] text-[12px] font-medium text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f2e8ef] text-[12px] font-medium text-[#5e2750] hover:bg-[#eadde9]"
                       title="Próximo mês"
                     >
                       ▶
@@ -2163,11 +2174,11 @@ export default function AgendaPage() {
                           title={holiday?.name || formatDateBr(item.dateKey)}
                           className={`relative flex h-8 items-center justify-center rounded-lg text-[12px] font-medium transition ${
                             selected
-                              ? "bg-[#239d9a] text-white"
+                              ? "bg-[#5e2750] text-white"
                               : item.today
-                                ? "bg-[#e8f7f6] text-[#239d9a] ring-1 ring-[#239d9a]/20"
+                                ? "bg-[#f2e8ef] text-[#5e2750] ring-1 ring-[#5e2750]/20"
                                 : item.currentMonth
-                                  ? "text-slate-700 hover:bg-[#f2fcfc]"
+                                  ? "text-slate-700 hover:bg-[#f7f5f7]"
                                   : "text-slate-300 hover:bg-slate-50"
                           }`}
                         >
@@ -2182,11 +2193,11 @@ export default function AgendaPage() {
                     })}
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-[#e0eeee] pt-3">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#e7dee5] pt-3">
                     <button
                       type="button"
                       onClick={() => selectMiniCalendarDay(new Date())}
-                      className="rounded-xl bg-[#eefafa] px-3 py-2 text-[11px] font-semibold text-[#239d9a] hover:bg-[#dff3f2]"
+                      className="rounded-xl bg-[#f2e8ef] px-3 py-2 text-[11px] font-semibold text-[#5e2750] hover:bg-[#eadde9]"
                     >
                       Hoje
                     </button>
@@ -2194,7 +2205,7 @@ export default function AgendaPage() {
                     <button
                       type="button"
                       onClick={() => setShowMiniCalendar(false)}
-                      className="rounded-xl border border-[#d9eeee] bg-white px-3 py-2 text-[11px] font-medium text-slate-500 hover:bg-[#f4fbfb]"
+                      className="rounded-xl border border-[#e7dee5] bg-white px-3 py-2 text-[11px] font-medium text-slate-500 hover:bg-[#f5f1f4]"
                     >
                       Fechar
                     </button>
@@ -2209,7 +2220,7 @@ export default function AgendaPage() {
             <h1 className="truncate text-[18px] font-bold leading-none text-slate-800 lg:text-[21px] tracking-[-0.02em]">
               Agenda Clínica
             </h1>
-            <p className="mt-1 truncate text-[9px] font-semibold uppercase tracking-[0.20em] text-[#239d9a] lg:text-[10px]">
+            <p className="mt-1 truncate text-[9px] font-semibold uppercase tracking-[0.20em] text-[#5e2750] lg:text-[10px]">
               {new Date(weekBaseDate).toLocaleDateString("pt-BR", {
                 month: "long",
                 year: "numeric",
@@ -2221,7 +2232,7 @@ export default function AgendaPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-8 w-[126px] rounded-xl border border-[#d9eeee] bg-white px-2 text-[12px] font-medium text-slate-700 outline-none"
+              className="h-8 w-[126px] rounded-xl border border-[#e7dee5] bg-white px-2 text-[12px] font-medium text-slate-700 outline-none"
               title="Filtrar agenda por status"
             >
               <option value="todos">Todos</option>
@@ -2249,7 +2260,7 @@ export default function AgendaPage() {
             <button
               type="button"
               onClick={syncExistingGoogleAppointments}
-              className="hidden h-7 rounded-lg border border-[#c2dddd] bg-white px-3 text-[10px] font-semibold text-[#239d9a] shadow-sm hover:bg-[#f4ffff] xl:inline-flex xl:items-center"
+              className="hidden h-7 rounded-lg border border-[#d6c9d3] bg-white px-3 text-[10px] font-semibold text-[#5e2750] shadow-sm hover:bg-[#f7f5f7] xl:inline-flex xl:items-center"
               title="Sincronizar consultas existentes com Google Agenda"
             >
               Sincronizar
@@ -2258,7 +2269,7 @@ export default function AgendaPage() {
             <button
               type="button"
               onClick={connectGoogleCalendar}
-              className="h-7 rounded-lg border border-[#c2dddd] bg-white px-3 text-[11px] font-semibold text-[#239d9a] shadow-sm hover:bg-[#f4ffff]"
+              className="h-7 rounded-lg border border-[#d6c9d3] bg-white px-3 text-[11px] font-semibold text-[#5e2750] shadow-sm hover:bg-[#f7f5f7]"
               title="Conectar sua conta ao Google Agenda"
             >
               Google Agenda
@@ -2269,37 +2280,39 @@ export default function AgendaPage() {
         </div>
       </div>
 
-      <div className="border-b border-[#d7e7e7] bg-white/95 px-2 py-1.5 shadow-sm md:hidden">
+      <div className="border-b border-[#e7dee5] bg-white/95 px-2 py-1.5 shadow-sm md:hidden">
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-          <button type="button" onClick={() => { setShowMiniCalendar(false); setWeekBaseDate(new Date()); setMiniCalendarDate(new Date()); }} className="h-9 rounded-[1.35rem] bg-[#239d9a] px-4 text-[13px] font-semibold text-white shadow-sm active:scale-[0.98]">Hoje</button>
-          <div className="flex min-w-0 items-center gap-2 rounded-[1.35rem] border border-[#c2dddd] bg-white px-2 shadow-sm">
+          <button type="button" onClick={() => { setShowMiniCalendar(false); setWeekBaseDate(new Date()); setMiniCalendarDate(new Date()); }} className="h-9 rounded-[1.35rem] bg-[#5e2750] px-4 text-[13px] font-semibold text-white shadow-sm active:scale-[0.98]">Hoje</button>
+          <div className="flex min-w-0 items-center gap-2 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-2 shadow-sm">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white shadow-sm" style={{ backgroundColor: selectedProfessionalColor }}>{selectedAgendaProfessionalId ? selectedProfessionalInitials : "TP"}</div>
             <select value={selectedAgendaProfessionalId} onChange={(e) => setSelectedAgendaProfessionalId(e.target.value)} className="h-9 min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-slate-700 outline-none" title="Selecionar agenda do profissional">
               <option value="">Todos</option>
               {activeProfessionals.map((professional) => (<option key={professional.id} value={professional.id}>{professional.name}</option>))}
             </select>
           </div>
-          <button type="button" onClick={() => { setShowMiniCalendar(false); setMiniCalendarDate(weekBaseDate); setShowMobileAgendaSheet(true); }} className="h-9 rounded-[1.35rem] border border-[#c2dddd] bg-white px-3 text-[12px] font-medium text-[#239d9a] shadow-sm active:scale-[0.98]">⚙ Agenda</button>
+          <button type="button" onClick={() => { setShowMiniCalendar(false); setMiniCalendarDate(weekBaseDate); setShowMobileAgendaSheet(true); }} className="h-9 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 text-[12px] font-medium text-[#5e2750] shadow-sm active:scale-[0.98]">⚙ Agenda</button>
         </div>
         <div className="mt-1 flex items-center justify-center gap-2 text-center">
+          <button type="button" onClick={() => navigateAgenda(-1)} aria-label={mobileView === "day" ? "Dia anterior" : "Semana anterior"} title={mobileView === "day" ? "Dia anterior" : "Semana anterior"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
           <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">{mobileView === "day" ? "Modo dia" : "Modo semana"}</span>
           <span className="h-1 w-1 rounded-full bg-slate-300" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#239d9a]">{new Date(weekBaseDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">{new Date(weekBaseDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}</span>
+          <button type="button" onClick={() => navigateAgenda(1)} aria-label={mobileView === "day" ? "Dia seguinte" : "Semana seguinte"} title={mobileView === "day" ? "Dia seguinte" : "Semana seguinte"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#e7dee5] bg-white text-[#5e2750] hover:bg-[#f2e8ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5e2750]"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
         </div>
       </div>
 
       {showMobileAgendaSheet && (
         <div className="fixed inset-0 z-[90] bg-slate-900/35 md:hidden" onClick={() => setShowMobileAgendaSheet(false)}>
-          <div className="absolute inset-x-0 bottom-0 max-h-[86vh] overflow-y-auto rounded-t-[28px] border border-[#d7e7e7] bg-white p-4 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+          <div className="absolute inset-x-0 bottom-0 max-h-[86vh] overflow-y-auto rounded-t-[28px] border border-[#e7dee5] bg-white p-4 shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200" />
             <div className="mb-4 flex items-start justify-between gap-3">
               <div><h2 className="text-lg font-semibold text-slate-800">Controles da agenda</h2><p className="text-[12px] font-medium text-slate-500">Ajuste a visualização sem ocupar espaço da agenda.</p></div>
               <button type="button" onClick={() => setShowMobileAgendaSheet(false)} className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-[13px] font-semibold text-slate-600">✕</button>
             </div>
             <div className="space-y-3">
-              <div className="rounded-[1.35rem] border border-[#c2dddd] bg-[#fbffff] p-3">
+              <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-[#fcfafb] p-3">
                 <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Profissional</label>
-                <div className="flex items-center gap-2 rounded-[1.35rem] border border-[#c2dddd] bg-white px-3 py-2 shadow-sm">
+                <div className="flex items-center gap-2 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 py-2 shadow-sm">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white shadow-sm" style={{ backgroundColor: selectedProfessionalColor }}>{selectedAgendaProfessionalId ? selectedProfessionalInitials : "TP"}</div>
                   <select value={selectedAgendaProfessionalId} onChange={(e) => setSelectedAgendaProfessionalId(e.target.value)} className="h-10 min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-slate-700 outline-none" title="Selecionar agenda do profissional">
                     <option value="">Todos os profissionais</option>
@@ -2307,31 +2320,31 @@ export default function AgendaPage() {
                   </select>
                 </div>
               </div>
-              <div className="rounded-[1.35rem] border border-[#c2dddd] bg-white p-3 shadow-sm">
+              <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-white p-3 shadow-sm">
                 <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Visualização</label>
-                <div className="grid grid-cols-2 overflow-hidden rounded-[1.35rem] border border-[#c2dddd] bg-[#f7ffff]">
-                  <button type="button" onClick={() => setMobileView("day")} className={`h-10 text-[13px] font-semibold transition ${mobileView === "day" ? "bg-[#239d9a] text-white" : "text-slate-600"}`}>Dia</button>
-                  <button type="button" onClick={() => setMobileView("week")} className={`h-10 text-[13px] font-semibold transition ${mobileView === "week" ? "bg-[#239d9a] text-white" : "text-slate-600"}`}>Semana</button>
+                <div className="grid grid-cols-2 overflow-hidden rounded-[1.35rem] border border-[#d6c9d3] bg-[#f7f5f7]">
+                  <button type="button" onClick={() => setMobileView("day")} className={`h-10 text-[13px] font-semibold transition ${mobileView === "day" ? "bg-[#5e2750] text-white" : "text-slate-600"}`}>Dia</button>
+                  <button type="button" onClick={() => setMobileView("week")} className={`h-10 text-[13px] font-semibold transition ${mobileView === "week" ? "bg-[#5e2750] text-white" : "text-slate-600"}`}>Semana</button>
                 </div>
               </div>
               {mobileView === "day" && (
-                <div className="rounded-[1.35rem] border border-[#c2dddd] bg-white p-3 shadow-sm">
+                <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-white p-3 shadow-sm">
                   <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Navegação</label>
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                    <button type="button" onClick={() => { goToPreviousDay(); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] border border-[#c2dddd] bg-white px-2 text-[12px] font-medium text-[#239d9a]">◀ Anterior</button>
-                    <button type="button" onClick={() => { setWeekBaseDate(new Date()); setMiniCalendarDate(new Date()); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] bg-[#239d9a] px-4 text-[12px] font-medium text-white">Hoje</button>
-                    <button type="button" onClick={() => { goToNextDay(); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] border border-[#c2dddd] bg-white px-2 text-[12px] font-medium text-[#239d9a]">Próximo ▶</button>
+                    <button type="button" onClick={() => { goToPreviousDay(); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-2 text-[12px] font-medium text-[#5e2750]">◀ Anterior</button>
+                    <button type="button" onClick={() => { setWeekBaseDate(new Date()); setMiniCalendarDate(new Date()); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] bg-[#5e2750] px-4 text-[12px] font-medium text-white">Hoje</button>
+                    <button type="button" onClick={() => { goToNextDay(); setShowMobileAgendaSheet(false); }} className="h-10 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-2 text-[12px] font-medium text-[#5e2750]">Próximo ▶</button>
                   </div>
-                  <button type="button" onClick={() => { setMiniCalendarDate(weekBaseDate); setShowMiniCalendar((prev) => !prev); }} className="mt-2 h-10 w-full rounded-[1.35rem] bg-[#eefafa] text-[13px] font-semibold text-[#239d9a]">📅 Escolher outro dia</button>
-                  <div className="mt-2 rounded-[1.35rem] border border-[#d9eeee] bg-[#fbffff] px-3 py-2 text-center text-[11px] font-bold text-slate-500">Dica: também pode deslizar a agenda para os lados.</div>
+                  <button type="button" onClick={() => { setMiniCalendarDate(weekBaseDate); setShowMiniCalendar((prev) => !prev); }} className="mt-2 h-10 w-full rounded-[1.35rem] bg-[#f2e8ef] text-[13px] font-semibold text-[#5e2750]">📅 Escolher outro dia</button>
+                  <div className="mt-2 rounded-[1.35rem] border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-center text-[11px] font-bold text-slate-500">Dica: também pode deslizar a agenda para os lados.</div>
                 </div>
               )}
               {showMiniCalendar && (
-                <div className="rounded-[1.35rem] border border-[#d4e8e8] bg-white p-3 shadow-sm">
+                <div className="rounded-[1.35rem] border border-[#e7dee5] bg-white p-3 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <button type="button" onClick={() => setMiniCalendarDate((prev) => { const next = new Date(prev); next.setMonth(next.getMonth() - 1); return next; })} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eefafa] text-[12px] font-medium text-[#239d9a]">◀</button>
+                    <button type="button" onClick={() => setMiniCalendarDate((prev) => { const next = new Date(prev); next.setMonth(next.getMonth() - 1); return next; })} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f2e8ef] text-[12px] font-medium text-[#5e2750]">◀</button>
                     <div className="text-center"><div className="text-[13px] font-semibold capitalize text-slate-800">{miniCalendarDate.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}</div><div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">escolher dia</div></div>
-                    <button type="button" onClick={() => setMiniCalendarDate((prev) => { const next = new Date(prev); next.setMonth(next.getMonth() + 1); return next; })} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eefafa] text-[12px] font-medium text-[#239d9a]">▶</button>
+                    <button type="button" onClick={() => setMiniCalendarDate((prev) => { const next = new Date(prev); next.setMonth(next.getMonth() + 1); return next; })} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f2e8ef] text-[12px] font-medium text-[#5e2750]">▶</button>
                   </div>
                   <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-slate-400">{["S", "T", "Q", "Q", "S", "S", "D"].map((item, index) => (<div key={`${item}-${index}`} className="py-1">{item}</div>))}</div>
                   <div className="grid grid-cols-7 gap-1">
@@ -2339,7 +2352,7 @@ export default function AgendaPage() {
                       const selected = item.dateKey === formatDate(weekBaseDate);
                       const holiday = getHolidayInfo(item.dateKey);
                       return (
-                        <button key={item.dateKey} type="button" onClick={() => { selectMiniCalendarDay(item.date); setShowMobileAgendaSheet(false); }} title={holiday?.name || formatDateBr(item.dateKey)} className={`relative flex h-9 items-center justify-center rounded-xl text-[12px] font-medium transition ${selected ? "bg-[#239d9a] text-white" : item.today ? "bg-[#e8f7f6] text-[#239d9a] ring-1 ring-[#239d9a]/20" : item.currentMonth ? "text-slate-700 hover:bg-[#f2fcfc]" : "text-slate-300 hover:bg-slate-50"}`}>
+                        <button key={item.dateKey} type="button" onClick={() => { selectMiniCalendarDay(item.date); setShowMobileAgendaSheet(false); }} title={holiday?.name || formatDateBr(item.dateKey)} className={`relative flex h-9 items-center justify-center rounded-xl text-[12px] font-medium transition ${selected ? "bg-[#5e2750] text-white" : item.today ? "bg-[#f2e8ef] text-[#5e2750] ring-1 ring-[#5e2750]/20" : item.currentMonth ? "text-slate-700 hover:bg-[#f7f5f7]" : "text-slate-300 hover:bg-slate-50"}`}>
                           {item.day}{holiday && (<span className={`absolute bottom-1 h-1 w-1 rounded-full ${selected ? "bg-white" : "bg-amber-400"}`} />)}
                         </button>
                       );
@@ -2349,11 +2362,11 @@ export default function AgendaPage() {
               )}
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => { openNewBlock(days[0]?.date, `${pad(clinicSettings.start_hour)}:00`); setShowMobileAgendaSheet(false); }} className="h-11 rounded-[1.35rem] bg-slate-700 px-3 text-[12px] font-medium text-white shadow-sm">Bloquear horário</button>
-                <button type="button" onClick={connectGoogleCalendar} className="h-11 rounded-[1.35rem] border border-[#c2dddd] bg-white px-3 text-[12px] font-medium text-[#239d9a] shadow-sm">Google Agenda</button>
+                <button type="button" onClick={connectGoogleCalendar} className="h-11 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 text-[12px] font-medium text-[#5e2750] shadow-sm">Google Agenda</button>
               </div>
-              <div className="rounded-[1.35rem] border border-[#c2dddd] bg-white p-3 shadow-sm">
+              <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-white p-3 shadow-sm">
                 <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Filtro de status</label>
-                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-11 w-full rounded-[1.35rem] border border-[#c2dddd] bg-white px-3 text-[13px] font-semibold text-slate-700 outline-none" title="Filtrar agenda por status">
+                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-11 w-full rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 text-[13px] font-semibold text-slate-700 outline-none" title="Filtrar agenda por status">
                   <option value="todos">Todos</option><option value="agendado">Agendado</option><option value="confirmado">Confirmado</option><option value="em_atendimento">Em atendimento</option><option value="finalizado">Finalizado</option><option value="faltou">Faltou</option><option value="cancelado">Cancelado</option>
                 </select>
               </div>
@@ -2364,7 +2377,7 @@ export default function AgendaPage() {
 
       <div className="relative z-0 flex-1 flex flex-col min-h-0 p-1.5 md:p-2.5">
         <div
-          className="bg-white rounded-[16px] border border-[#d1e5e5] shadow-sm overflow-hidden flex flex-col min-h-0"
+          className="bg-white rounded-[16px] border border-[#e7dee5] shadow-sm overflow-hidden flex flex-col min-h-0"
           onTouchStart={handleAgendaTouchStart}
           onTouchEnd={handleAgendaTouchEnd}
         >
@@ -2391,7 +2404,7 @@ export default function AgendaPage() {
 
           <div ref={agendaScrollRef} className="flex-1 overflow-y-auto min-h-0">
             <div
-              className="grid border-b border-[#d7e7e7] bg-white/95 backdrop-blur-md text-xs font-bold sticky top-0 z-30 shadow-sm"
+              className="grid border-b border-[#e7dee5] bg-white/95 backdrop-blur-md text-xs font-bold sticky top-0 z-30 shadow-sm"
               style={{
                 gridTemplateColumns: `70px repeat(${days.length}, minmax(0, 1fr))`,
               }}
@@ -2404,11 +2417,11 @@ export default function AgendaPage() {
                 return (
                   <div
                     key={d.date}
-                    className={`text-center px-2 py-2 border-l border-[#d7e7e7] leading-tight ${
+                    className={`text-center px-2 py-2 border-l border-[#e7dee5] leading-tight ${
                       holiday
                         ? "bg-amber-50/90"
                         : isTodayDate(d.date)
-                          ? "bg-[#e9fbfa]"
+                          ? "bg-[#f2e8ef]"
                           : "bg-white/70"
                     }`}
                     title={holiday ? holiday.name : undefined}
@@ -2427,8 +2440,8 @@ export default function AgendaPage() {
                       holiday
                         ? "bg-white text-amber-800 ring-1 ring-amber-200"
                         : isTodayDate(d.date)
-                          ? "bg-[#239d9a] text-white"
-                          : "bg-[#e8f7f6] text-[#239d9a]"
+                          ? "bg-[#5e2750] text-white"
+                          : "bg-[#f2e8ef] text-[#5e2750]"
                     }`}>
                       {getDayOccupation(d.date).used}/{getDayOccupation(d.date).total} pacientes
                     </div>
@@ -2462,10 +2475,10 @@ export default function AgendaPage() {
                 return (
                   <div
                     key={d.date + h}
-                    className={`border-l border-[#dbe9e9] cursor-pointer relative transition-colors min-w-0 overflow-visible group touch-manipulation ${isMobileAgenda && mobileView === "day" ? "min-h-[28px]" : "min-h-[28px]"} ${
+                    className={`border-l border-[#e7dee5] cursor-pointer relative transition-colors min-w-0 overflow-visible group touch-manipulation ${isMobileAgenda && mobileView === "day" ? "min-h-[28px]" : "min-h-[28px]"} ${
                       getHolidayInfo(d.date)
                         ? "bg-amber-50/30 hover:bg-amber-50/60"
-                        : "hover:bg-[#fbffff]"
+                        : "hover:bg-[#fcfafb]"
                     }`}
                     onClick={(e) => {
                       if (isResizingRef.current || suppressNextClickRef.current || draggingId) {
@@ -2677,10 +2690,10 @@ export default function AgendaPage() {
 
               {currentTimePosition !== null && (
                 <div
-                  className="pointer-events-none absolute left-[70px] right-0 z-[9999] border-t-2 border-[#239d9a]"
+                  className="pointer-events-none absolute left-[70px] right-0 z-[9999] border-t-2 border-[#5e2750]"
                   style={{ top: `${currentTimePosition}px` }}
                 >
-                  <span className="absolute -top-3 left-2 rounded-full bg-[#239d9a] px-2 py-0.5 text-[9px] font-semibold text-white">
+                  <span className="absolute -top-3 left-2 rounded-full bg-[#5e2750] px-2 py-0.5 text-[9px] font-semibold text-white">
                     agora {pad(now.getHours())}:{pad(now.getMinutes())}
                   </span>
                 </div>
@@ -2692,7 +2705,7 @@ export default function AgendaPage() {
 
       {selectedBlockDetails && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-40">
-          <div className="w-full max-w-[520px] rounded-[18px] overflow-hidden bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-[#c2dddd]">
+          <div className="w-full max-w-[520px] rounded-[18px] overflow-hidden bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-[#d6c9d3]">
             <div
               className="p-5 text-white"
               style={{ backgroundColor: selectedBlockDetails.color || getBlockColor(selectedBlockDetails.block_type) }}
@@ -2722,7 +2735,7 @@ export default function AgendaPage() {
 
             <div className="p-5 space-y-4">
               {selectedBlockDetails.description && (
-                <div className="rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3 text-sm text-slate-700 whitespace-pre-wrap">
+                <div className="rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3 text-sm text-slate-700 whitespace-pre-wrap">
                   {selectedBlockDetails.description}
                 </div>
               )}
@@ -2731,7 +2744,7 @@ export default function AgendaPage() {
                 <button
                   type="button"
                   onClick={() => editScheduleBlock(selectedBlockDetails)}
-                  className="rounded-xl border border-[#c2dddd] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                  className="rounded-xl border border-[#d6c9d3] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                 >
                   Editar bloqueio
                 </button>
@@ -2751,7 +2764,7 @@ export default function AgendaPage() {
 
       {selectedAppointmentDetails && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-40">
-          <div className="w-full max-w-[560px] rounded-[18px] overflow-hidden bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-[#c2dddd]">
+          <div className="w-full max-w-[560px] rounded-[18px] overflow-hidden bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-[#d6c9d3]">
             <div
               className={`${!selectedAppointmentDetails.professional_id ? getColor(selectedAppointmentDetails) : ""} text-white p-5 shadow-inner`}
               style={getAppointmentStyle(selectedAppointmentDetails)}
@@ -2822,7 +2835,7 @@ export default function AgendaPage() {
                         e.target.value as AppointmentStatus
                       )
                     }
-                    className="w-full rounded-xl border border-[#d4e8e8] bg-white p-3 text-[13px] font-semibold text-slate-700 outline-none transition focus:border-[#239d9a] focus:ring-2 focus:ring-[#239d9a]/10"
+                    className="w-full rounded-xl border border-[#e7dee5] bg-white p-3 text-[13px] font-semibold text-slate-700 outline-none transition focus:border-[#5e2750] focus:ring-2 focus:ring-[#5e2750]/10"
                   >
                     <option value="agendado">Agendada</option>
                     <option value="confirmado">Confirmada</option>
@@ -2835,7 +2848,7 @@ export default function AgendaPage() {
               )}
 
               {selectedAppointmentDetails.description && (
-                <div className="rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3">
+                <div className="rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3">
                   <div className="text-[12px] font-medium uppercase tracking-widest text-slate-400 mb-1">
                     Descrição
                   </div>
@@ -2846,7 +2859,7 @@ export default function AgendaPage() {
               )}
 
               {selectedAppointmentDetails.type !== "compromisso" && (
-                <div className="rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3">
+                <div className="rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <div className="text-sm font-bold text-slate-700">
@@ -2883,7 +2896,7 @@ export default function AgendaPage() {
                         `/pacientes/${selectedAppointmentDetails.patient_id}`
                       )
                     }
-                    className="rounded-xl border border-[#c2dddd] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                    className="rounded-xl border border-[#d6c9d3] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                   >
                     Abrir prontuário
                   </button>
@@ -2906,7 +2919,7 @@ export default function AgendaPage() {
                     setSelectedAppointmentDetails(null);
                     openEdit(appointmentToEdit);
                   }}
-                  className="rounded-xl border border-[#c2dddd] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fbffff]"
+                  className="rounded-xl border border-[#d6c9d3] px-4 py-3 text-sm font-bold text-slate-700 hover:bg-[#fcfafb]"
                 >
                   Editar
                 </button>
@@ -2942,15 +2955,15 @@ export default function AgendaPage() {
 
       {showBlockModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/45 p-4 pt-6 backdrop-blur-sm">
-          <div className="flex max-h-[92vh] w-full max-w-[600px] flex-col overflow-hidden rounded-[24px] border border-[#d4e8e8] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
-            <div className="flex items-center justify-between border-b border-[#e0eeee] bg-gradient-to-r from-white to-[#f3fbfb] px-5 py-4">
+          <div className="flex max-h-[92vh] w-full max-w-[600px] flex-col overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
+            <div className="flex items-center justify-between border-b border-[#e7dee5] bg-gradient-to-r from-white to-[#f3fbfb] px-5 py-4">
               <h2 className="text-lg font-semibold tracking-tight text-slate-800">
                 {blockForm.id ? "Editar bloqueio" : "Bloquear horário"}
               </h2>
 
               <button
                 onClick={() => setShowBlockModal(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d4e8e8] bg-white text-slate-500 transition hover:bg-[#f4fbfb]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e7dee5] bg-white text-slate-500 transition hover:bg-[#f5f1f4]"
               >
                 ✕
               </button>
@@ -2973,7 +2986,7 @@ export default function AgendaPage() {
                         : getDefaultBlockTitle(nextType),
                     }));
                   }}
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl bg-white"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl bg-white"
                 >
                   <option value="bloqueio">Bloqueio</option>
                   <option value="almoco">Almoço</option>
@@ -2993,7 +3006,7 @@ export default function AgendaPage() {
                   value={blockForm.title}
                   onChange={(e) => setBlockForm((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="Ex.: Almoço, Férias, Reunião"
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                 />
               </div>
 
@@ -3004,7 +3017,7 @@ export default function AgendaPage() {
                 <select
                   value={blockForm.professional_id}
                   onChange={(e) => setBlockForm((prev) => ({ ...prev, professional_id: e.target.value }))}
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl bg-white"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl bg-white"
                 >
                   <option value="">Todos os profissionais</option>
                   {activeProfessionals.map((professional) => (
@@ -3024,7 +3037,7 @@ export default function AgendaPage() {
                   type="date"
                   value={blockForm.date}
                   onChange={(e) => setBlockForm((prev) => ({ ...prev, date: e.target.value }))}
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                 />
               </div>
 
@@ -3053,7 +3066,7 @@ export default function AgendaPage() {
                           ? addMinutesToTime(e.target.value, 60)
                           : prev.end_time,
                       }))}
-                      className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                      className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                     />
                   </div>
 
@@ -3065,7 +3078,7 @@ export default function AgendaPage() {
                       type="time"
                       value={blockForm.end_time}
                       onChange={(e) => setBlockForm((prev) => ({ ...prev, end_time: e.target.value }))}
-                      className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                      className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                     />
                   </div>
                 </div>
@@ -3079,16 +3092,16 @@ export default function AgendaPage() {
                   value={blockForm.description}
                   onChange={(e) => setBlockForm((prev) => ({ ...prev, description: e.target.value }))}
                   placeholder="Observação interna opcional"
-                  className="min-h-[100px] w-full border border-[#c2dddd] p-3 rounded-xl"
+                  className="min-h-[100px] w-full border border-[#d6c9d3] p-3 rounded-xl"
                 />
               </div>
 
-              <div className="rounded-[1.35rem] border border-[#d9eeee] bg-[#f7ffff] p-3 text-xs text-slate-600">
+              <div className="rounded-[1.35rem] border border-[#e7dee5] bg-[#f7f5f7] p-3 text-xs text-slate-600">
                 Este bloqueio impede novos agendamentos no período selecionado.
               </div>
             </div>
 
-            <div className="sticky bottom-0 bg-white border-t border-[#c2dddd] p-4 flex justify-between gap-2 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
+            <div className="sticky bottom-0 bg-white border-t border-[#d6c9d3] p-4 flex justify-between gap-2 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
               <div>
                 {blockForm.id && (
                   <button
@@ -3104,7 +3117,7 @@ export default function AgendaPage() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowBlockModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[#c2dddd] bg-white hover:bg-slate-50"
+                  className="px-4 py-2 rounded-xl border border-[#d6c9d3] bg-white hover:bg-slate-50"
                 >
                   Cancelar
                 </button>
@@ -3123,15 +3136,15 @@ export default function AgendaPage() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/45 p-4 pt-6 backdrop-blur-sm">
-          <div className="flex max-h-[92vh] w-full max-w-[720px] flex-col overflow-hidden rounded-[24px] border border-[#d4e8e8] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
-            <div className="flex items-center justify-between border-b border-[#e0eeee] bg-gradient-to-r from-white to-[#f3fbfb] px-5 py-4">
+          <div className="flex max-h-[92vh] w-full max-w-[720px] flex-col overflow-hidden rounded-[24px] border border-[#e7dee5] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.16)]">
+            <div className="flex items-center justify-between border-b border-[#e7dee5] bg-gradient-to-r from-white to-[#f3fbfb] px-5 py-4">
               <h2 className="text-lg font-semibold tracking-tight text-slate-800">
                 {editingId ? "Editar agendamento" : "Novo agendamento"}
               </h2>
 
               <button
                 onClick={() => setShowModal(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d4e8e8] bg-white text-slate-500 transition hover:bg-[#f4fbfb]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e7dee5] bg-white text-slate-500 transition hover:bg-[#f5f1f4]"
               >
                 ✕
               </button>
@@ -3143,7 +3156,7 @@ export default function AgendaPage() {
                 onClick={() => setMainType("consulta")}
                 className={`px-4 py-2 rounded-xl text-[13px] font-semibold ${
                   mainType === "consulta"
-                    ? "bg-[#239d9a] text-white"
+                    ? "bg-[#5e2750] text-white"
                     : "bg-slate-100 text-slate-600"
                 }`}
               >
@@ -3154,7 +3167,7 @@ export default function AgendaPage() {
                 onClick={() => setMainType("compromisso")}
                 className={`px-4 py-2 rounded-xl text-[13px] font-semibold ${
                   mainType === "compromisso"
-                    ? "bg-[#239d9a] text-white"
+                    ? "bg-[#5e2750] text-white"
                     : "bg-slate-100 text-slate-600"
                 }`}
               >
@@ -3173,7 +3186,7 @@ export default function AgendaPage() {
                     <button
                       type="button"
                       onClick={openQuickPatientForm}
-                      className="rounded-xl border border-[#b9dddd] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#239d9a] shadow-sm transition hover:bg-[#f2fcfc]"
+                      className="rounded-xl border border-[#b9dddd] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#5e2750] shadow-sm transition hover:bg-[#f7f5f7]"
                     >
                       + Novo paciente
                     </button>
@@ -3190,7 +3203,7 @@ export default function AgendaPage() {
                       }));
                     }}
                     placeholder="Buscar paciente"
-                    className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                    className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                   />
 
                   {selectedPatient && (
@@ -3201,7 +3214,7 @@ export default function AgendaPage() {
                 </div>
 
                 {showQuickPatientForm && (
-                  <div className="rounded-[1.35rem] border border-[#c2dddd] bg-white p-4 shadow-sm">
+                  <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-white p-4 shadow-sm">
                     <div className="mb-3 flex items-start justify-between gap-3">
                       <div>
                         <h3 className="text-[13px] font-semibold text-slate-800">
@@ -3215,7 +3228,7 @@ export default function AgendaPage() {
                       <button
                         type="button"
                         onClick={closeQuickPatientForm}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4e8e8] bg-white text-slate-500 hover:bg-[#f4fbfb]"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e7dee5] bg-white text-slate-500 hover:bg-[#f5f1f4]"
                       >
                         ×
                       </button>
@@ -3230,7 +3243,7 @@ export default function AgendaPage() {
                           value={quickPatientForm.name}
                           onChange={(e) => updateQuickPatientField("name", e.target.value)}
                           placeholder="Nome do paciente"
-                          className="w-full rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3 outline-none focus:border-[#239d9a] focus:bg-white"
+                          className="w-full rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3 outline-none focus:border-[#5e2750] focus:bg-white"
                         />
                       </div>
 
@@ -3242,7 +3255,7 @@ export default function AgendaPage() {
                           value={quickPatientForm.phone}
                           onChange={(e) => updateQuickPatientField("phone", e.target.value)}
                           placeholder="Telefone / WhatsApp"
-                          className="w-full rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3 outline-none focus:border-[#239d9a] focus:bg-white"
+                          className="w-full rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3 outline-none focus:border-[#5e2750] focus:bg-white"
                         />
                       </div>
 
@@ -3254,7 +3267,7 @@ export default function AgendaPage() {
                           value={quickPatientForm.cpf}
                           onChange={(e) => updateQuickPatientField("cpf", e.target.value)}
                           placeholder="CPF"
-                          className="w-full rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3 outline-none focus:border-[#239d9a] focus:bg-white"
+                          className="w-full rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3 outline-none focus:border-[#5e2750] focus:bg-white"
                         />
                       </div>
 
@@ -3267,7 +3280,7 @@ export default function AgendaPage() {
                           value={quickPatientForm.email}
                           onChange={(e) => updateQuickPatientField("email", e.target.value)}
                           placeholder="E-mail"
-                          className="w-full rounded-xl border border-[#c2dddd] bg-[#fbffff] p-3 outline-none focus:border-[#239d9a] focus:bg-white"
+                          className="w-full rounded-xl border border-[#d6c9d3] bg-[#fcfafb] p-3 outline-none focus:border-[#5e2750] focus:bg-white"
                         />
                       </div>
                     </div>
@@ -3277,7 +3290,7 @@ export default function AgendaPage() {
                         type="button"
                         onClick={closeQuickPatientForm}
                         disabled={savingQuickPatient}
-                        className="rounded-xl border border-[#d4e8e8] bg-white px-4 py-2 text-sm font-bold text-slate-600 hover:bg-[#f4fbfb] disabled:opacity-60"
+                        className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-600 hover:bg-[#f5f1f4] disabled:opacity-60"
                       >
                         Cancelar
                       </button>
@@ -3286,7 +3299,7 @@ export default function AgendaPage() {
                         type="button"
                         onClick={saveQuickPatient}
                         disabled={savingQuickPatient}
-                        className="rounded-xl bg-[#239d9a] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
+                        className="rounded-xl bg-[#5e2750] px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
                       >
                         {savingQuickPatient ? "Salvando..." : "Salvar e selecionar"}
                       </button>
@@ -3295,7 +3308,7 @@ export default function AgendaPage() {
                 )}
 
                 {filteredPatients.length > 0 && !selectedPatient && (
-                  <div className="max-h-32 overflow-auto rounded-xl border border-[#c2dddd] bg-white">
+                  <div className="max-h-32 overflow-auto rounded-xl border border-[#d6c9d3] bg-white">
                     {filteredPatients.map((p) => (
                       <div
                         key={p.id}
@@ -3303,7 +3316,7 @@ export default function AgendaPage() {
                           setSelectedPatient(p);
                           setSearch(p.name);
                         }}
-                        className="cursor-pointer p-3 hover:bg-[#fbffff]"
+                        className="cursor-pointer p-3 hover:bg-[#fcfafb]"
                       >
                         {p.name}
                       </div>
@@ -3320,7 +3333,7 @@ export default function AgendaPage() {
                     onChange={(e) =>
                       setConsultaMotivo(e.target.value as ConsultaMotivo)
                     }
-                    className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                    className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                   >
                     <option value="consulta">Consulta</option>
                     <option value="retorno">Retorno</option>
@@ -3337,7 +3350,7 @@ export default function AgendaPage() {
               <select
                 value={selectedProfessionalId}
                 onChange={(e) => setSelectedProfessionalId(e.target.value)}
-                className="w-full border border-[#c2dddd] p-3 rounded-xl bg-white"
+                className="w-full border border-[#d6c9d3] p-3 rounded-xl bg-white"
               >
                 <option value="">Sem profissional definido</option>
                 {activeProfessionals.map((professional) => (
@@ -3358,7 +3371,7 @@ export default function AgendaPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Título do compromisso"
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl"
                 />
               </div>
             )}
@@ -3371,7 +3384,7 @@ export default function AgendaPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Descrição"
-                className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                className="w-full border border-[#d6c9d3] p-3 rounded-xl"
               />
             </div>
 
@@ -3384,7 +3397,7 @@ export default function AgendaPage() {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="border border-[#c2dddd] p-3 rounded-xl w-full"
+                  className="border border-[#d6c9d3] p-3 rounded-xl w-full"
                 />
               </div>
 
@@ -3396,7 +3409,7 @@ export default function AgendaPage() {
                   type="time"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="border border-[#c2dddd] p-3 rounded-xl w-full"
+                  className="border border-[#d6c9d3] p-3 rounded-xl w-full"
                 />
               </div>
             </div>
@@ -3408,7 +3421,7 @@ export default function AgendaPage() {
               <select
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="w-full border border-[#c2dddd] p-3 rounded-xl"
+                className="w-full border border-[#d6c9d3] p-3 rounded-xl"
               >
                 <option value="15">15 min</option>
                 <option value="30">30 min</option>
@@ -3429,7 +3442,7 @@ export default function AgendaPage() {
                   onChange={(e) =>
                     setAppointmentStatus(e.target.value as AppointmentStatus)
                   }
-                  className="w-full border border-[#c2dddd] p-3 rounded-xl bg-white"
+                  className="w-full border border-[#d6c9d3] p-3 rounded-xl bg-white"
                 >
                   <option value="agendado">Agendado</option>
                   <option value="confirmado">Confirmado</option>
@@ -3442,7 +3455,7 @@ export default function AgendaPage() {
             )}
 
             {mainType === "consulta" && (
-              <div className="rounded-[1.35rem] border border-[#c2dddd] bg-[#fbffff] p-3 space-y-3">
+              <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-[#fcfafb] p-3 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="text-sm font-bold text-slate-700">
@@ -3460,7 +3473,7 @@ export default function AgendaPage() {
                       onChange={(e) => setReminderEnabled(e.target.checked)}
                       className="peer sr-only"
                     />
-                    <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-[#239d9a] peer-checked:after:translate-x-5" />
+                    <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-[#5e2750] peer-checked:after:translate-x-5" />
                   </label>
                 </div>
 
@@ -3472,7 +3485,7 @@ export default function AgendaPage() {
                     <select
                       value={reminderBeforeHours}
                       onChange={(e) => setReminderBeforeHours(e.target.value)}
-                      className="w-full border border-[#c2dddd] p-3 rounded-xl bg-white"
+                      className="w-full border border-[#d6c9d3] p-3 rounded-xl bg-white"
                     >
                       <option value="1">1 hora antes</option>
                       <option value="3">3 horas antes</option>
@@ -3488,12 +3501,12 @@ export default function AgendaPage() {
 
             </div>
 
-            <div className="sticky bottom-0 bg-white border-t border-[#c2dddd] p-4 flex justify-end gap-2 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
+            <div className="sticky bottom-0 bg-white border-t border-[#d6c9d3] p-4 flex justify-end gap-2 shadow-[0_-8px_20px_rgba(15,23,42,0.06)]">
               <button
                 onClick={() => {
                   if (!savingAppointment) setShowModal(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-[#c2dddd] bg-white hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="px-4 py-2 rounded-xl border border-[#d6c9d3] bg-white hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={savingAppointment}
               >
                 Cancelar
@@ -3502,7 +3515,7 @@ export default function AgendaPage() {
               <button
                 onClick={handleSave}
                 disabled={savingAppointment}
-                className="rounded-xl bg-[#239d9a] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1f8c89] disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-[#5e2750] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1f8c89] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {savingAppointment ? "Salvando..." : "Salvar"}
               </button>

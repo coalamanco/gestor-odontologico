@@ -33,17 +33,17 @@ export default function PremiumPageHeader({
 
           <div className="min-w-0">
             {eyebrow && (
-              <div className="truncate text-[11px] font-black uppercase tracking-[0.18em] text-cyan-50/95">
+              <div className="truncate text-[11px] font-black uppercase tracking-[0.18em] text-white/95">
                 {eyebrow}
               </div>
             )}
 
-            <h1 className="truncate text-[20px] font-black leading-tight text-white md:text-[23px]">
+            <h1 className="text-[20px] font-black leading-tight text-white md:text-[23px]">
               {title}
             </h1>
 
             {subtitle && (
-              <p className="mt-1 max-w-4xl truncate text-[12px] font-semibold text-cyan-50/90 md:text-[13px]">
+              <p className="mt-1 max-w-4xl text-[12px] font-semibold text-white/90 md:text-[13px]">
                 {subtitle}
               </p>
             )}

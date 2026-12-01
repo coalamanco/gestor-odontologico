@@ -86,25 +86,25 @@ function formatCurrency(value: number) {
 
 function getRecommendationClass(severity: string) {
   if (severity === "critico") {
-    return "border-rose-100 bg-rose-50 text-rose-800";
+    return "border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
   }
 
   if (severity === "atencao") {
-    return "border-amber-100 bg-amber-50 text-amber-800";
+    return "border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
   }
 
   if (severity === "oportunidade") {
-    return "border-cyan-100 bg-cyan-50 text-cyan-800";
+    return "border-[#f2e8ef] bg-[#fcfafb] text-[#2c001e]";
   }
 
-  return "border-emerald-100 bg-emerald-50 text-emerald-800";
+  return "border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
 }
 
 function getRecommendationIconClass(severity: string) {
-  if (severity === "critico") return "bg-rose-100 text-rose-700";
-  if (severity === "atencao") return "bg-amber-100 text-amber-700";
-  if (severity === "oportunidade") return "bg-cyan-100 text-cyan-700";
-  return "bg-emerald-100 text-emerald-700";
+  if (severity === "critico") return "bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
+  if (severity === "atencao") return "bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
+  if (severity === "oportunidade") return "bg-[#f2e8ef] text-[#5e2750]";
+  return "bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]";
 }
 
 function buildSocialHashtags(item: SocialPost) {
@@ -225,9 +225,9 @@ export default function CrmIaPage() {
   }, [patients, appointments, budgets, financialRecords, treatments]);
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 md:p-6">
+    <div className="min-h-screen premium-page premium-page-padding">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-col gap-4 rounded-3xl bg-gradient-to-r from-[#239d9a] via-[#1f8d8a] to-[#166b68] p-6 text-white shadow-xl">
+        <div className="clinic-legacy-header mb-6 flex flex-col gap-4 rounded-3xl bg-gradient-to-r from-[#5e2750] via-[#2c001e] to-[#2c001e] p-6 text-white shadow-xl">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
               <div className="mb-2 flex items-center gap-2">
@@ -270,8 +270,8 @@ export default function CrmIaPage() {
 
         {loading ? (
           <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#239d9a]/10">
-              <RefreshCw className="h-8 w-8 animate-spin text-[#239d9a]" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#5e2750]/10">
+              <RefreshCw className="h-8 w-8 animate-spin text-[#5e2750]" />
             </div>
 
             <h2 className="text-xl font-black text-slate-800">
@@ -283,7 +283,7 @@ export default function CrmIaPage() {
             <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
               <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="rounded-2xl bg-cyan-50 p-3 text-cyan-700">
+                  <div className="rounded-2xl bg-[#fcfafb] p-3 text-[#5e2750]">
                     <Users className="h-6 w-6" />
                   </div>
 
@@ -303,7 +303,7 @@ export default function CrmIaPage() {
 
               <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="rounded-2xl bg-amber-50 p-3 text-amber-700">
+                  <div className="rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
                     <CalendarClock className="h-6 w-6" />
                   </div>
 
@@ -323,7 +323,7 @@ export default function CrmIaPage() {
 
               <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-700">
+                  <div className="rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
                     <DollarSign className="h-6 w-6" />
                   </div>
 
@@ -343,7 +343,7 @@ export default function CrmIaPage() {
 
               <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="rounded-2xl bg-rose-50 p-3 text-rose-700">
+                  <div className="rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
                     <AlertTriangle className="h-6 w-6" />
                   </div>
 
@@ -365,7 +365,7 @@ export default function CrmIaPage() {
             <div className="mb-6 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="rounded-2xl bg-[#239d9a]/10 p-3 text-[#239d9a]">
+                  <div className="rounded-2xl bg-[#5e2750]/10 p-3 text-[#5e2750]">
                     <Brain className="h-6 w-6" />
                   </div>
 
@@ -389,7 +389,7 @@ export default function CrmIaPage() {
             <div className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
               <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm xl:col-span-2">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-2xl bg-[#239d9a]/10 p-3 text-[#239d9a]">
+                  <div className="rounded-2xl bg-[#5e2750]/10 p-3 text-[#5e2750]">
                     <Sparkles className="h-6 w-6" />
                   </div>
 
@@ -446,7 +446,7 @@ export default function CrmIaPage() {
 
               <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-2xl bg-amber-50 p-3 text-amber-700">
+                  <div className="rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
                     <Crown className="h-6 w-6" />
                   </div>
 
@@ -478,7 +478,7 @@ export default function CrmIaPage() {
                           </p>
                         </div>
 
-                        <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">
+                        <div className="rounded-full bg-[var(--clinic-primary-soft)] px-3 py-1 text-xs font-black text-[var(--clinic-primary)]">
                           {item.score} pts
                         </div>
                       </div>
@@ -507,7 +507,7 @@ export default function CrmIaPage() {
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
               <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-2xl bg-cyan-50 p-3 text-cyan-700">
+                  <div className="rounded-2xl bg-[#fcfafb] p-3 text-[#5e2750]">
                     <Megaphone className="h-6 w-6" />
                   </div>
 
@@ -523,7 +523,7 @@ export default function CrmIaPage() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-cyan-100 bg-cyan-50 p-4 text-cyan-800">
+                  <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-4 text-[#2c001e]">
                     <div className="flex items-start gap-3">
                       <TrendingUp className="mt-1 h-5 w-5" />
 
@@ -538,7 +538,7 @@ export default function CrmIaPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-emerald-800">
+                  <div className="rounded-2xl border border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] p-4 text-[var(--clinic-primary)]">
                     <div className="flex items-start gap-3">
                       <Target className="mt-1 h-5 w-5" />
 
@@ -553,7 +553,7 @@ export default function CrmIaPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-amber-800">
+                  <div className="rounded-2xl border border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] p-4 text-[var(--clinic-primary)]">
                     <div className="flex items-start gap-3">
                       <HeartHandshake className="mt-1 h-5 w-5" />
 
@@ -572,7 +572,7 @@ export default function CrmIaPage() {
 
               <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-2xl bg-violet-50 p-3 text-violet-700">
+                  <div className="rounded-2xl bg-[var(--clinic-primary-soft)] p-3 text-[var(--clinic-primary)]">
                     <Activity className="h-6 w-6" />
                   </div>
 
@@ -601,7 +601,7 @@ export default function CrmIaPage() {
                         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                           <div>
                             <div className="mb-2 flex items-center gap-2">
-                              <Sparkles className="h-4 w-4 text-[#239d9a]" />
+                              <Sparkles className="h-4 w-4 text-[#5e2750]" />
 
                               <h3 className="font-black text-slate-800">
                                 {item.title}
@@ -618,8 +618,8 @@ export default function CrmIaPage() {
                             onClick={() => handleCopySocialPost(item)}
                             className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-black transition sm:w-auto ${
                               isCopied
-                                ? "bg-emerald-100 text-emerald-700"
-                                : "bg-[#239d9a] text-white hover:bg-[#1f8d8a]"
+                                ? "bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary)]"
+                                : "bg-[#5e2750] text-white hover:bg-[#2c001e]"
                             }`}
                           >
                             {isCopied ? (
@@ -641,7 +641,7 @@ export default function CrmIaPage() {
                           </p>
                         </div>
 
-                        <div className="mt-3 rounded-2xl bg-violet-50 px-4 py-3 text-xs font-bold leading-5 text-violet-700">
+                        <div className="mt-3 rounded-2xl bg-[var(--clinic-primary-soft)] px-4 py-3 text-xs font-bold leading-5 text-[var(--clinic-primary)]">
                           {hashtags}
                         </div>
                       </div>

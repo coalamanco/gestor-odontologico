@@ -256,7 +256,7 @@ export default function PrintReciboPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#edf8f8] p-6 text-slate-600">
+      <div className="min-h-screen bg-[#f5eef3] p-6 text-slate-600">
         Carregando recibo...
       </div>
     );
@@ -264,14 +264,14 @@ export default function PrintReciboPage() {
 
   if (!record) {
     return (
-      <div className="min-h-screen bg-[#edf8f8] p-6">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+      <div className="min-h-screen bg-[#f5eef3] p-6">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-[#e7dee5] bg-white p-6 shadow-sm">
           <h1 className="text-xl font-black text-slate-800">
             Recibo não encontrado
           </h1>
           <button
             onClick={goBackToPatient}
-            className="mt-4 rounded-xl bg-[#239d9a] px-4 py-2 text-sm font-bold text-white"
+            className="mt-4 rounded-xl bg-[#5e2750] px-4 py-2 text-sm font-bold text-white"
           >
             Voltar
           </button>
@@ -281,7 +281,7 @@ export default function PrintReciboPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#edf8f8] p-3 print:bg-white print:p-0 md:p-6">
+    <div className="min-h-screen bg-[#f5eef3] p-3 print:bg-white print:p-0 md:p-6">
       <style jsx global>{`
         @media print {
           .no-print {
@@ -311,7 +311,7 @@ export default function PrintReciboPage() {
       <div className="no-print mx-auto mb-4 flex max-w-4xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <button
           onClick={goBackToPatient}
-          className="rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fbffff]"
+          className="rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-[#fcfafb]"
         >
           Voltar
         </button>
@@ -319,7 +319,7 @@ export default function PrintReciboPage() {
         <div className="flex flex-col gap-2 md:flex-row">
           <button
             onClick={() => window.print()}
-            className="rounded-xl bg-gradient-to-r from-[#1db7b3] via-[#46c1bf] to-[#7ccfce] px-5 py-2 text-sm font-black text-white shadow-sm"
+            className="rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-2 text-sm font-black text-white shadow-sm"
           >
             Imprimir recibo
           </button>
@@ -336,9 +336,9 @@ export default function PrintReciboPage() {
 
       <main
         ref={printRef}
-        className="receipt-page mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-[#d9eeee] bg-white shadow-xl"
+        className="receipt-page mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-[#e7dee5] bg-white shadow-xl"
       >
-        <header className="relative overflow-hidden bg-gradient-to-r from-[#1db7b3] via-[#44c1bf] to-[#85d4d2] p-8 text-white md:p-10">
+        <header className="relative overflow-hidden bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#b58ba7] p-8 text-white md:p-10">
           <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/15" />
           <div className="absolute -bottom-24 left-10 h-52 w-52 rounded-full bg-white/10" />
 
@@ -372,10 +372,10 @@ export default function PrintReciboPage() {
         </header>
 
         <section className="space-y-8 p-6 md:p-10">
-          <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-6">
+          <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.5fr_1fr]">
               <div>
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#239d9a]">
+                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e2750]">
                   Emitente
                 </div>
 
@@ -439,14 +439,14 @@ export default function PrintReciboPage() {
 
             <p className="mt-8 text-justify text-base leading-8 text-slate-700">
               Recebi de <strong>{patientName}</strong> a importância de{" "}
-              <strong className="text-[#239d9a]">
+              <strong className="text-[#5e2750]">
                 {formatCurrency(receiptValue)}
               </strong>
               , referente a <strong>{description}</strong>.
             </p>
           </section>
 
-          <section className="print-avoid-break grid grid-cols-1 gap-4 rounded-3xl border border-[#d9eeee] bg-[#fbffff] p-5 md:grid-cols-2">
+          <section className="print-avoid-break grid grid-cols-1 gap-4 rounded-3xl border border-[#e7dee5] bg-[#fcfafb] p-5 md:grid-cols-2">
             <div>
               <div className="text-xs font-black uppercase tracking-widest text-slate-400">
                 Paciente
@@ -458,7 +458,7 @@ export default function PrintReciboPage() {
               <div className="text-xs font-black uppercase tracking-widest text-slate-400">
                 Valor recebido
               </div>
-              <div className="mt-1 text-lg font-black text-[#239d9a]">
+              <div className="mt-1 text-lg font-black text-[#5e2750]">
                 {formatCurrency(receiptValue)}
               </div>
             </div>
@@ -494,7 +494,7 @@ export default function PrintReciboPage() {
           </section>
 
           {financialSettings?.receipt_note && (
-            <section className="print-avoid-break rounded-3xl border border-[#d9eeee] bg-white p-5 text-sm leading-7 text-slate-600">
+            <section className="print-avoid-break rounded-3xl border border-[#e7dee5] bg-white p-5 text-sm leading-7 text-slate-600">
               {financialSettings.receipt_note}
             </section>
           )}
@@ -525,7 +525,7 @@ export default function PrintReciboPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#e8f5f5] bg-[#fbffff] p-4 text-center text-xs leading-6 text-slate-500">
+          <section className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-4 text-center text-xs leading-6 text-slate-500">
             <strong>{clinicName}</strong>
             <br />
             {professionalName}

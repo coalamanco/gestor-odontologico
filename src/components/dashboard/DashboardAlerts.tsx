@@ -20,19 +20,19 @@ export default function DashboardAlerts({
   return (
     <div className="space-y-5">
       {vencidoEmAberto > 0 && (
-        <section className="rounded-[24px] border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-5 shadow-sm">
+        <section className="rounded-[24px] border border-[#d6c9d3] bg-gradient-to-r from-[#fcfafb] to-[#fcfafb] p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
-              <div className="rounded-[18px] bg-amber-100 p-3 text-amber-700">
+              <div className="rounded-[18px] bg-[#eadde9] p-3 text-[#5e2750]">
                 <AlertCircle size={22} />
               </div>
 
               <div>
-                <h3 className="text-[18px] font-black text-amber-900">
+                <h3 className="text-[18px] font-black text-[#2c001e]">
                   Atenção: existem parcelas vencidas em aberto
                 </h3>
 
-                <p className="mt-1 text-sm font-semibold text-amber-700">
+                <p className="mt-1 text-sm font-semibold text-[#5e2750]">
                   {parcelasVencidas} parcela(s) vencida(s) • Total vencido:{" "}
                   {formatCurrency(vencidoEmAberto)}
                 </p>
@@ -41,7 +41,7 @@ export default function DashboardAlerts({
 
             <a
               href="/financeiro"
-              className="rounded-[18px] bg-amber-600 px-5 py-3 text-sm font-black text-white transition hover:bg-amber-700"
+              className="rounded-[18px] bg-[#5e2750] px-5 py-3 text-sm font-black text-white transition hover:bg-[#5e2750]"
             >
               Abrir financeiro
             </a>

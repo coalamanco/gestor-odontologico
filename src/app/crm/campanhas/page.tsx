@@ -579,7 +579,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes com maior score comercial e maior chance de fechamento.",
         icon: Brain,
-        gradient: "from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1]",
+        gradient: "from-[#5e2750] via-[#772953] to-[#925577]",
         audience: quentesAudience,
         estimatedConversion: 42,
         estimatedRevenue: calcEstimatedRevenue(quentesAudience, 1800, 42),
@@ -594,7 +594,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Envie avisos gerais para todos os pacientes cadastrados com WhatsApp.",
         icon: Megaphone,
-        gradient: "from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1]",
+        gradient: "from-[#5e2750] via-[#772953] to-[#925577]",
         audience: scoredPatients,
         estimatedConversion: 100,
         estimatedRevenue: 0,
@@ -609,7 +609,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes sem consulta recente ou sem retorno registrado.",
         icon: HeartHandshake,
-        gradient: "from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1]",
+        gradient: "from-[#5e2750] via-[#772953] to-[#925577]",
         audience: retornoAudience,
         estimatedConversion: 18,
         estimatedRevenue: calcEstimatedRevenue(retornoAudience, 450, 18),
@@ -624,7 +624,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes com orçamento pendente e oportunidade comercial aberta.",
         icon: FileText,
-        gradient: "from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1]",
+        gradient: "from-[#5e2750] via-[#772953] to-[#925577]",
         audience: orcamentosAudience,
         estimatedConversion: 28,
         estimatedRevenue: calcEstimatedRevenue(orcamentosAudience, 1800, 28),
@@ -639,7 +639,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes com maior histórico financeiro e relacionamento com a clínica.",
         icon: Crown,
-        gradient: "from-[#5fd6d3] via-[#8ee6e3] to-[#d8fbfa]",
+        gradient: "from-[#772953] via-[#925577] to-[#f2e8ef]",
         audience: vipAudience,
         estimatedConversion: 35,
         estimatedRevenue: calcEstimatedRevenue(vipAudience, 2200, 35),
@@ -654,7 +654,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes com alto potencial financeiro, histórico ou interesse em reabilitação.",
         icon: Target,
-        gradient: "from-[#44c1bf] via-[#85d4d2] to-[#d8fbfa]",
+        gradient: "from-[#772953] via-[#925577] to-[#f2e8ef]",
         audience: implantesAudience,
         estimatedConversion: 16,
         estimatedRevenue: calcEstimatedRevenue(implantesAudience, 4500, 16),
@@ -669,7 +669,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes sem retorno há bastante tempo, ideais para campanha preventiva.",
         icon: CalendarClock,
-        gradient: "from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1]",
+        gradient: "from-[#5e2750] via-[#772953] to-[#925577]",
         audience: limpezaAudience,
         estimatedConversion: 32,
         estimatedRevenue: calcEstimatedRevenue(limpezaAudience, 280, 32),
@@ -684,7 +684,7 @@ export default function CampanhasInteligentesPage() {
         description:
           "Pacientes com histórico ortodôntico, interesse ou oportunidade de avaliação.",
         icon: Activity,
-        gradient: "from-[#5fd6d3] via-[#8ee6e3] to-[#d8fbfa]",
+        gradient: "from-[#772953] via-[#925577] to-[#f2e8ef]",
         audience: ortodontiaAudience,
         estimatedConversion: 14,
         estimatedRevenue: calcEstimatedRevenue(ortodontiaAudience, 2500, 14),
@@ -729,11 +729,11 @@ export default function CampanhasInteligentesPage() {
       : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f7ffff] via-[#f3fcfc] to-[#eef8f8] p-4 md:p-6">
-      <div className="mb-6 overflow-hidden rounded-[1.5rem] border border-[#c7eceb] bg-white shadow-sm">
-        <div className="relative bg-gradient-to-r from-[#2cc6c3] via-[#5fd6d3] to-[#baf3f1] px-5 py-5 text-white md:px-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-4 md:p-6">
+      <div className="mb-6 overflow-hidden rounded-[1.5rem] border border-[#d6c9d3] bg-white shadow-sm">
+        <div className="clinic-legacy-header relative bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] px-5 py-5 text-white md:px-6">
           <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-cyan-100/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 left-10 h-44 w-44 rounded-full bg-[#f2e8ef]/30 blur-3xl" />
 
           <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -755,7 +755,7 @@ export default function CampanhasInteligentesPage() {
             <button
               type="button"
               onClick={loadData}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/35 bg-white px-4 py-3 text-sm font-black text-[#239d9a] shadow-sm transition hover:bg-[#f2fcfc]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/35 bg-white px-4 py-3 text-sm font-black text-[#5e2750] shadow-sm transition hover:bg-[#f7f5f7]"
             >
               <RefreshCw size={17} />
               Atualizar
@@ -765,7 +765,7 @@ export default function CampanhasInteligentesPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-slate-500">Campanhas ativas</p>
@@ -773,13 +773,13 @@ export default function CampanhasInteligentesPage() {
                 {loading ? "..." : campaignCards.length}
               </h2>
             </div>
-            <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+            <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
               <Megaphone size={22} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-slate-500">Pacientes elegíveis</p>
@@ -787,13 +787,13 @@ export default function CampanhasInteligentesPage() {
                 {loading ? "..." : totalEligible}
               </h2>
             </div>
-            <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+            <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
               <Users size={22} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-slate-500">Receita prevista</p>
@@ -807,7 +807,7 @@ export default function CampanhasInteligentesPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-slate-500">Score médio</p>
@@ -815,13 +815,13 @@ export default function CampanhasInteligentesPage() {
                 {loading ? "..." : `${averageScore}/100`}
               </h2>
             </div>
-            <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+            <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
               <Brain size={22} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-5 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-5 shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-slate-500">Melhor campanha</p>
@@ -829,7 +829,7 @@ export default function CampanhasInteligentesPage() {
                 {loading ? "..." : bestCampaign?.title || "-"}
               </h2>
             </div>
-            <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+            <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
               <TrendingUp size={22} />
             </div>
           </div>
@@ -837,9 +837,9 @@ export default function CampanhasInteligentesPage() {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-2xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-[#e7dee5] bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+            <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
               <Brain size={22} />
             </div>
 
@@ -872,13 +872,13 @@ export default function CampanhasInteligentesPage() {
                   }}
                   className={`rounded-3xl border p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md ${
                     isActive
-                      ? "border-[#9ee7e4] bg-[#f2fcfc] ring-2 ring-[#d9eeee]"
-                      : "border-[#d9eeee] bg-white"
+                      ? "border-[#b48ca8] bg-[#f7f5f7] ring-2 ring-[#e7dee5]"
+                      : "border-[#e7dee5] bg-white"
                   }`}
                 >
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div
-                      className={`rounded-2xl bg-gradient-to-br ${campaign.gradient} p-3 text-[#0f766e] ring-1 ring-white/60`}
+                      className={`rounded-2xl bg-gradient-to-br ${campaign.gradient} p-3 text-[#2c001e] ring-1 ring-white/60`}
                     >
                       <Icon size={22} />
                     </div>
@@ -899,18 +899,18 @@ export default function CampanhasInteligentesPage() {
                   </p>
 
                   <div className="mt-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl bg-[#fbffff] p-3">
+                    <div className="rounded-2xl bg-[#fcfafb] p-3">
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
                         {campaign.key === "risco" ? "Tipo" : "Conversão"}
                       </p>
-                      <p className="mt-1 font-black text-[#239d9a]">
+                      <p className="mt-1 font-black text-[#5e2750]">
                         {campaign.key === "risco"
                           ? "Manual"
                           : `${campaign.estimatedConversion}%`}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl bg-[#fbffff] p-3">
+                    <div className="rounded-2xl bg-[#fcfafb] p-3">
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
                         {campaign.key === "risco" ? "Envio" : "Previsão"}
                       </p>
@@ -928,9 +928,9 @@ export default function CampanhasInteligentesPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#e7dee5] bg-white p-6 shadow-sm">
             <div className="mb-5 flex items-center gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
                 <Target size={22} />
               </div>
 
@@ -948,16 +948,16 @@ export default function CampanhasInteligentesPage() {
               {selectedCampaignData?.title}
             </h3>
 
-            <p className="mt-3 rounded-2xl bg-[#fbffff] p-4 text-sm leading-6 text-slate-600">
+            <p className="mt-3 rounded-2xl bg-[#fcfafb] p-4 text-sm leading-6 text-slate-600">
               {selectedCampaignData?.strategy}
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#239d9a]">
+              <div className="rounded-2xl bg-[#f2e8ef] p-4">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#5e2750]">
                   Elegíveis
                 </p>
-                <p className="mt-1 text-2xl font-black text-[#239d9a]">
+                <p className="mt-1 text-2xl font-black text-[#5e2750]">
                   {selectedCampaignData?.audience.length || 0}
                 </p>
               </div>
@@ -973,9 +973,9 @@ export default function CampanhasInteligentesPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#e7dee5] bg-white p-6 shadow-sm">
             <div className="mb-5 flex items-center gap-3">
-              <div className="rounded-2xl bg-[#eefafa] p-3 text-[#239d9a]">
+              <div className="rounded-2xl bg-[#f2e8ef] p-3 text-[#5e2750]">
                 <CheckCircle2 size={22} />
               </div>
 
@@ -989,14 +989,14 @@ export default function CampanhasInteligentesPage() {
               </div>
             </div>
 
-            <pre className="whitespace-pre-wrap rounded-2xl bg-[#fbffff] p-4 text-sm leading-6 text-slate-700">
+            <pre className="whitespace-pre-wrap rounded-2xl bg-[#fcfafb] p-4 text-sm leading-6 text-slate-700">
               {selectedCampaignData?.message.replace("{nome}", "Paciente")}
             </pre>
           </div>
         </div>
       </div>
 
-      <div className="mt-8 rounded-2xl border border-[#d9eeee] bg-white p-6 shadow-sm">
+      <div className="mt-8 rounded-2xl border border-[#e7dee5] bg-white p-6 shadow-sm">
         <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-xl font-black text-slate-800">
@@ -1007,13 +1007,13 @@ export default function CampanhasInteligentesPage() {
             </p>
           </div>
 
-          <div className="rounded-full bg-[#eefafa] px-4 py-2 text-sm font-black text-[#239d9a]">
+          <div className="rounded-full bg-[#f2e8ef] px-4 py-2 text-sm font-black text-[#5e2750]">
             {selectedCampaignData?.audience.length || 0} pacientes
           </div>
         </div>
 
         {!selectedCampaignData || selectedCampaignData.audience.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#d9eeee] p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-[#e7dee5] p-8 text-center">
             <p className="text-sm font-semibold text-slate-500">
               Nenhum paciente elegível para esta campanha no momento.
             </p>
@@ -1034,12 +1034,12 @@ export default function CampanhasInteligentesPage() {
               return (
                 <div
                   key={patient.id}
-                  className="grid grid-cols-1 gap-3 rounded-2xl bg-[#fbffff] p-4 xl:grid-cols-[1fr_1.25fr_auto] xl:items-center"
+                  className="grid grid-cols-1 gap-3 rounded-2xl bg-[#fcfafb] p-4 xl:grid-cols-[1fr_1.25fr_auto] xl:items-center"
                 >
                   <div>
                     <Link
                       href={`/pacientes/${patient.id}`}
-                      className="font-black text-slate-800 hover:text-[#239d9a]"
+                      className="font-black text-slate-800 hover:text-[#5e2750]"
                     >
                       {patient.name || "Paciente"}
                     </Link>
@@ -1071,7 +1071,7 @@ export default function CampanhasInteligentesPage() {
                       <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
                         Fechamento
                       </p>
-                      <p className="font-black text-[#239d9a]">
+                      <p className="font-black text-[#5e2750]">
                         {item.closingChance}%
                       </p>
                     </div>
@@ -1114,7 +1114,7 @@ export default function CampanhasInteligentesPage() {
                         <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
                           Orçamento aberto
                         </p>
-                        <p className="font-black text-[#239d9a]">
+                        <p className="font-black text-[#5e2750]">
                           {formatCurrency(openBudgetTotal)}
                         </p>
                       </div>
@@ -1124,7 +1124,7 @@ export default function CampanhasInteligentesPage() {
                   <div className="flex flex-col gap-2 sm:flex-row xl:flex-col">
                     <Link
                       href={`/pacientes/${patient.id}`}
-                      className="inline-flex items-center justify-center rounded-xl border border-[#d9eeee] bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-[#f2fcfc]"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#e7dee5] bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-[#f7f5f7]"
                     >
                       Prontuário
                     </Link>
