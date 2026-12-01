@@ -1634,6 +1634,7 @@ export default function OrcamentoPage({
                       >
                         PDF
                       </Link>
+                <Link href={`/print/aceite/${budget.id}`} target="_blank" className="rounded-xl border border-[#d6c9d3] bg-white px-3 py-2 text-sm font-semibold text-[#5e2750] hover:bg-[#f2e8ef]">Termo de aceite</Link>
 
                       {!isApproved && (
                         <>
@@ -1693,6 +1694,7 @@ export default function OrcamentoPage({
                 >
                   Imprimir orçamento premium
                 </Link>
+                <Link href={`/print/aceite/${selectedBudget.id}`} target="_blank" className="rounded-xl border border-[#d6c9d3] bg-white px-3 py-2 text-sm font-semibold text-[#5e2750] hover:bg-[#f2e8ef]">Termo de aceite e autorização</Link>
 
                 <Link
                   href={`/pacientes/${params.id}/orcamento`}

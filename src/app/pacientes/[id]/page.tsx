@@ -1369,6 +1369,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   const [patientAnamnesisAnswers, setPatientAnamnesisAnswers] = useState<PatientAnamnesisAnswer[]>([]);
   const [anamnesisForm, setAnamnesisForm] = useState<Record<string, string>>({});
   const [savingAnamnesis, setSavingAnamnesis] = useState(false);
+  const [selectedAcceptanceBudgetId, setSelectedAcceptanceBudgetId] = useState("");
   const [patientAnamnesisSignatures, setPatientAnamnesisSignatures] = useState<PatientAnamnesisSignature[]>([]);
   const [signedBy, setSignedBy] = useState("");
   const [savingAnamnesisSignature, setSavingAnamnesisSignature] = useState(false);
@@ -5273,6 +5274,46 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
             >
               Novo orçamento
             </Link>
+<div className="rounded-2xl border border-[#d6c9d3] bg-[#f7f5f7] p-5">
+                <div className="text-sm font-black uppercase tracking-widest text-[#5e2750]">
+                  Termo de aceite
+                </div>
+                <div className="mt-2 text-base font-bold text-slate-800">
+                  Aceite e autorização do orçamento
+                </div>
+                <p className="mt-1 text-sm text-slate-500">
+                  Selecione um orçamento para gerar o termo com procedimentos, valores e assinaturas.
+                </p>
+                {budgets.length > 0 ? (
+                  <>
+                    <select
+                      aria-label="Orçamento para termo de aceite"
+                      value={selectedAcceptanceBudgetId}
+                      onChange={(event) => setSelectedAcceptanceBudgetId(event.target.value)}
+                      className="mt-3 w-full rounded-lg border border-[#d6c9d3] bg-white px-3 py-2 text-sm text-slate-700"
+                    >
+                      <option value="">Selecione um orçamento</option>
+                      {budgets.map((budget) => (
+                        <option key={budget.id} value={budget.id}>
+                          {new Date(budget.created_at).toLocaleDateString("pt-BR")} — {budget.status || "Pendente"} — {Number(budget.total || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                        </option>
+                      ))}
+                    </select>
+                    {selectedAcceptanceBudgetId ? (
+                      <Link
+                        href={`/print/aceite/${selectedAcceptanceBudgetId}`}
+                        className="mt-3 inline-flex rounded-lg bg-[#5e2750] px-4 py-2 text-sm font-bold text-white hover:bg-[#772953]"
+                      >
+                        Abrir termo de aceite
+                      </Link>
+                    ) : (
+                      <p className="mt-2 text-xs text-slate-500">Escolha o orçamento antes de abrir o termo.</p>
+                    )}
+                  </>
+                ) : (
+                  <p className="mt-3 text-xs text-slate-500">Nenhum orçamento cadastrado para este paciente.</p>
+                )}
+              </div>
           </div>
         </div>
 
