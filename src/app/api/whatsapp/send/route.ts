@@ -11,8 +11,6 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     message: "Rota /api/whatsapp/send está ativa.",
-    hasInstanceId: Boolean(process.env.ZAPI_INSTANCE_ID),
-    hasToken: Boolean(process.env.ZAPI_TOKEN),
   });
 }
 
@@ -26,13 +24,6 @@ export async function POST(request: Request) {
     const token = process.env.ZAPI_TOKEN || "";
     const clientToken = process.env.ZAPI_CLIENT_TOKEN || "";
 
-    console.log("🔎 ZAPI ENV:", {
-      hasInstanceId: Boolean(instanceId),
-      hasToken: Boolean(token),
-      hasClientToken: Boolean(clientToken),
-      instanceIdStart: instanceId.slice(0, 6),
-      tokenStart: token.slice(0, 6),
-    });
 
     if (!phone || !message) {
       return NextResponse.json(
@@ -79,18 +70,13 @@ export async function POST(request: Request) {
       result = text;
     }
 
-    console.log("📩 Z-API:", {
-      status: response.status,
-      ok: response.ok,
-      result,
-    });
+    console.log("Z-API status:", response.status);
 
     if (!response.ok) {
       return NextResponse.json(
         {
           error: "Erro ao enviar WhatsApp pela Z-API.",
           status: response.status,
-          details: result,
         },
         { status: response.status }
       );
@@ -102,10 +88,10 @@ export async function POST(request: Request) {
       result,
     });
   } catch (error: any) {
-    console.error("❌ ERRO:", error);
+    console.error("Falha no envio de WhatsApp");
 
     return NextResponse.json(
-      { error: error?.message || "Erro ao enviar WhatsApp." },
+      { error: "Erro ao enviar WhatsApp." },
       { status: 500 }
     );
   }
