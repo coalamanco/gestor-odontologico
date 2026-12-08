@@ -11,14 +11,13 @@ import {
   FileText,
   Megaphone,
   RefreshCw,
+  Sparkles,
   Target,
   TrendingUp,
   Trophy,
   Users,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import PremiumPageHeader from "@/components/layout/PremiumPageHeader";
-import { Button } from "@/components/ui/button";
 import {
   calculatePatientCrmScore,
   normalizePatientSource,
@@ -39,6 +38,9 @@ import ExecutiveMarketingCenter from "@/components/dashboard/ExecutiveMarketingC
 import {
   getFinancialRecordOverdueBalance,
   isFinancialRecordOverdue as isFinancialOverdueByEngine,
+  reconcileFinancialRecordsWithTransactions,
+  parseFinancialMoney,
+  type FinancialPaymentTransaction,
 } from "@/lib/financialEngine";
 
 type Patient = {
@@ -258,22 +260,22 @@ function isFinancialRecordOverdue(record: FinancialRecord) {
 
 
 function getTrendClass(trend: string) {
-  if (trend === "Alta") return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
-  if (trend === "Atenção") return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
-  return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
+  if (trend === "Alta") return "bg-[#f5eef3] text-[#5e2750]";
+  if (trend === "Atenção") return "bg-[#f5eef3] text-[#5e2750]";
+  return "bg-[#f7ffff] text-[#5e2750]";
 }
 
 function getGoalChanceClass(chance: string) {
-  if (chance === "Alta") return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
-  if (chance === "Média") return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
-  return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
+  if (chance === "Alta") return "bg-[#f5eef3] text-[#5e2750]";
+  if (chance === "Média") return "bg-[#f5eef3] text-[#5e2750]";
+  return "bg-[#f7ffff] text-[#5e2750]";
 }
 
 function getAlertClass(severity: string) {
-  if (severity === "critico") return "border-[var(--clinic-border-strong)] bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
-  if (severity === "atencao") return "border-[var(--clinic-border)] bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
-  if (severity === "oportunidade") return "border-[var(--clinic-border-strong)] bg-[var(--clinic-primary-soft)] text-[var(--clinic-primary-dark)]";
-  return "border-[var(--clinic-border-strong)] bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
+  if (severity === "critico") return "border-[#b58ba7] bg-[#f5eef3] text-[#5e2750]";
+  if (severity === "atencao") return "border-[#f5eef3] bg-[#f7ffff] text-[#5e2750]";
+  if (severity === "oportunidade") return "border-[#b58ba7] bg-[#f5eef3] text-[#5e2750]";
+  return "border-[#b58ba7] bg-[#f5eef3] text-[#5e2750]";
 }
 
 function getAlertLabel(severity: string) {
@@ -284,9 +286,9 @@ function getAlertLabel(severity: string) {
 }
 
 function getScoreClass(score: number) {
-  if (score >= 80) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
-  if (score >= 50) return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
-  return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
+  if (score >= 80) return "bg-[#f5eef3] text-[#5e2750]";
+  if (score >= 50) return "bg-[#f7ffff] text-[#5e2750]";
+  return "bg-[#f5eef3] text-[#5e2750]";
 }
 
 function normalizeText(value: unknown) {
@@ -320,11 +322,11 @@ function normalizeProcedureName(value: unknown) {
 }
 
 function getProfitabilityClass(margin: number | null) {
-  if (margin === null) return "bg-slate-100 text-[var(--clinic-text-soft)]";
-  if (margin >= 50) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
-  if (margin >= 35) return "bg-[#f2e8ef] text-[var(--clinic-primary-dark)]";
-  if (margin >= 20) return "bg-[var(--clinic-primary-softer)] text-[var(--clinic-primary-dark)]";
-  return "bg-[#f7f5f7] text-[var(--clinic-primary-dark)]";
+  if (margin === null) return "bg-slate-100 text-slate-600";
+  if (margin >= 50) return "bg-[#f5eef3] text-[#5e2750]";
+  if (margin >= 35) return "bg-[#f5eef3] text-[#5e2750]";
+  if (margin >= 20) return "bg-[#f7ffff] text-[#5e2750]";
+  return "bg-[#f5eef3] text-[#5e2750]";
 }
 
 function getProfitabilityLabel(margin: number | null) {
@@ -346,6 +348,9 @@ export default function DashboardExecutivoPage() {
   const [financialRecords, setFinancialRecords] = useState<FinancialRecord[]>(
     [],
   );
+  const [paymentTransactions, setPaymentTransactions] = useState<
+    FinancialPaymentTransaction[]
+  >([]);
   const [treatments, setTreatments] = useState<Treatment[]>([]);
   const [clinicalNotes, setClinicalNotes] = useState<ClinicalNote[]>([]);
   const [procedurePricings, setProcedurePricings] = useState<
@@ -371,6 +376,7 @@ export default function DashboardExecutivoPage() {
         { data: appointmentsData, error: appointmentsError },
         { data: budgetsData, error: budgetsError },
         { data: financialData, error: financialError },
+        { data: paymentTransactionsData, error: paymentTransactionsError },
         { data: treatmentsData, error: treatmentsError },
         { data: notesData, error: notesError },
       ] = await Promise.all([
@@ -391,6 +397,10 @@ export default function DashboardExecutivoPage() {
           .select("*")
           .order("created_at", { ascending: false }),
         supabase
+          .from("payment_transactions")
+          .select("id, financial_record_id, amount, received_at, created_at")
+          .order("created_at", { ascending: false }),
+        supabase
           .from("patient_treatments")
           .select("*")
           .order("created_at", { ascending: false }),
@@ -404,13 +414,23 @@ export default function DashboardExecutivoPage() {
       if (appointmentsError) throw appointmentsError;
       if (budgetsError) throw budgetsError;
       if (financialError) throw financialError;
+      if (paymentTransactionsError) throw paymentTransactionsError;
       if (treatmentsError) throw treatmentsError;
       if (notesError) throw notesError;
 
       setPatients((patientsData || []) as Patient[]);
       setAppointments((appointmentsData || []) as Appointment[]);
       setBudgets((budgetsData || []) as Budget[]);
-      setFinancialRecords((financialData || []) as FinancialRecord[]);
+      const reconciledFinancialRecords =
+        reconcileFinancialRecordsWithTransactions(
+          (financialData || []) as FinancialRecord[],
+          (paymentTransactionsData || []) as FinancialPaymentTransaction[],
+        );
+
+      setFinancialRecords(reconciledFinancialRecords);
+      setPaymentTransactions(
+        (paymentTransactionsData || []) as FinancialPaymentTransaction[],
+      );
       setTreatments((treatmentsData || []) as Treatment[]);
       setClinicalNotes((notesData || []) as ClinicalNote[]);
 
@@ -594,20 +614,65 @@ export default function DashboardExecutivoPage() {
     ];
   }, [scoredPatients]);
 
+  // Receita do mês: utilizar a data de cada pagamento, e não a data de
+  // criação do lançamento. Isso impede que pagamentos de outros meses sejam
+  // comparados com a meta mensal atual.
+  const monthlyReceived = useMemo(() => {
+    const monthKey = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/Sao_Paulo",
+      year: "numeric",
+      month: "2-digit",
+    }).format(new Date());
+
+    const isCurrentMonth = (value?: string | null) =>
+      Boolean(value && String(value).slice(0, 7) === monthKey);
+
+    const transactionRecordIds = new Set(
+      paymentTransactions
+        .map((transaction) => String(transaction.financial_record_id || ""))
+        .filter(Boolean),
+    );
+
+    const fromTransactions = paymentTransactions.reduce((sum, transaction) => {
+      if (!isCurrentMonth(transaction.received_at || transaction.created_at)) return sum;
+      return sum + Math.max(0, parseFinancialMoney(transaction.amount));
+    }, 0);
+
+    // Compatibilidade com registros antigos sem transações individualizadas.
+    // Sem paid_at confiável, não atribuímos o pagamento a um mês arbitrário.
+    const fromLegacyRecords = financialRecords.reduce((sum, record) => {
+      if (transactionRecordIds.has(String(record.id))) return sum;
+      if (!isCurrentMonth(record.paid_at)) return sum;
+      return sum + Math.max(0, parseFinancialMoney(record.paid_amount));
+    }, 0);
+
+    return Number((fromTransactions + fromLegacyRecords).toFixed(2));
+  }, [paymentTransactions, financialRecords]);
+
   const forecast = useMemo(() => {
-    return calculateRevenueForecast({
-      budgets,
-      financialRecords,
-      campaigns: campaignProjections,
-      scoredPatients: scoredPatients.map((item) => ({
-        id: item.patient.id,
-        score: item.score,
-        closingChance: item.closingChance,
-        vipLevel: item.vipLevel,
-        financialPotential: item.financialPotential,
-      })),
+    // Orçamentos recentes são oportunidades, não receita recebida.
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 90);
+    const recentBudgets = budgets.filter((budget) => {
+      if (!budget.created_at) return false;
+      const date = new Date(budget.created_at);
+      return !Number.isNaN(date.getTime()) && date >= cutoff;
     });
-  }, [budgets, financialRecords, campaignProjections, scoredPatients]);
+
+    return calculateRevenueForecast({
+      budgets: recentBudgets,
+      financialRecords: [{
+        id: "recebimentos-mes-bi",
+        amount: monthlyReceived,
+        paid_amount: monthlyReceived,
+        status: "pago",
+      }],
+      // Não transformar quantidade de pacientes cadastrados ou campanhas
+      // hipotéticas em valores financeiros previstos.
+      campaigns: [],
+      scoredPatients: [],
+    });
+  }, [budgets, monthlyReceived]);
 
   const goals = useMemo(() => {
     return calculateClinicGoals({
@@ -648,6 +713,7 @@ export default function DashboardExecutivoPage() {
       currentCommercialGoal: configuredGoals.commercialGoal,
       currentConversionGoal: configuredGoals.conversionGoal,
       financialRecords,
+      paymentTransactions,
       budgets,
       campaigns: campaignProjections,
       scoredPatients: scoredPatients.map((item) => ({
@@ -663,6 +729,7 @@ export default function DashboardExecutivoPage() {
     goals.annualGoal,
     configuredGoals,
     financialRecords,
+    paymentTransactions,
     budgets,
     campaignProjections,
     scoredPatients,
@@ -1044,73 +1111,86 @@ export default function DashboardExecutivoPage() {
     {
       title: "Confirmado",
       value: formatCurrency(forecast.confirmedRevenue),
-      subtitle: "Receita já registrada",
+      subtitle: "Pagamentos recebidos neste mês",
       icon: DollarSign,
-      color: "from-[#5e2750] to-[#925577]",
+      color: "from-[#5e2750] to-[#b58ba7]",
     },
     {
       title: "Provável",
       value: formatCurrency(forecast.probableRevenue),
-      subtitle: "Previsão com CRM",
+      subtitle: "Recebido + estimativa de orçamentos recentes",
       icon: TrendingUp,
-      color: "from-[#5e2750] to-[#925577]",
+      color: "from-[#5e2750] to-[#b58ba7]",
     },
     {
       title: "Potencial",
       value: formatCurrency(forecast.potentialRevenue),
-      subtitle: "Pipeline máximo",
+      subtitle: "Cenário estimado, não recebido",
       icon: Target,
-      color: "from-[#5e2750] to-[#925577]",
+      color: "from-[#5e2750] to-[#b58ba7]",
     },
     {
       title: "Meta atingida",
       value: `${goals.monthlyProgress}%`,
       subtitle: `Meta: ${formatCurrency(goals.monthlyGoal)}`,
       icon: Trophy,
-      color: "from-[#5e2750] to-[#925577]",
+      color: "from-[#5e2750] to-[#b58ba7]",
     },
   ];
 
   return (
-    <div className="premium-page premium-page-padding">
-      <div className="premium-container space-y-4">
-        <PremiumPageHeader
-          title="Dashboard Executivo"
-          eyebrow="Inteligência da clínica"
-          subtitle="Metas, forecast, análise comercial, marketing, conversão e oportunidades da clínica."
-          icon={Brain}
-          actions={
-            <>
-              <Button asChild variant="headerLight" size="header">
-                <Link href="/configuracoes/metas">
-                  <Target size={17} />
-                  Metas
-                </Link>
-              </Button>
+    <div className="min-h-screen bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#f5eef3] p-3 md:p-3.5">
+      <div className="mb-4 overflow-hidden rounded-[26px] border border-[#f5eef3] bg-gradient-to-r from-[#5e2750] via-[#5e2750] to-[#b58ba7] px-4 shadow-[0_8px_22px_rgba(35,157,154,0.08)] md:px-5">
+        <div className="flex h-[58px] items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[18px] bg-white/15 text-white ring-1 ring-white/25">
+              <Sparkles size={17} />
+            </div>
 
-              <Button asChild variant="header" size="header">
-                <Link href="/crm/campanhas">
-                  <Megaphone size={17} />
-                  Campanhas
-                </Link>
-              </Button>
+            <div className="min-w-0">
+              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.10em] text-white/95">
+                Dashboard Executivo
+              </p>
+            </div>
+          </div>
 
-              <Button type="button" variant="headerLight" size="header" onClick={loadData}>
-                <RefreshCw size={17} />
-                Atualizar
-              </Button>
-            </>
-          }
-        />
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <Link
+              href="/configuracoes/metas"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-[18px] border border-white/35 bg-white px-3 text-[12px] font-semibold text-[#5e2750] shadow-sm transition hover:bg-[#f5eef3]"
+            >
+              <Target size={17} />
+              <span className="hidden sm:inline">Metas</span>
+            </Link>
 
-      <div className="sticky top-3 z-20 mb-4 flex flex-wrap gap-2 rounded-[24px] border border-[var(--clinic-border)] bg-white/95 p-1.5 shadow-[var(--premium-shadow-soft)] backdrop-blur">
+            <Link
+              href="/crm/campanhas"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-[18px] border border-white/25 bg-[#5e2750] px-3 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#5e2750]"
+            >
+              <Megaphone size={17} />
+              <span className="hidden sm:inline">Campanhas</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={loadData}
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-[18px] border border-white/35 bg-white px-3 text-[12px] font-semibold text-[#5e2750] shadow-sm transition hover:bg-[#f5eef3]"
+            >
+              <RefreshCw size={17} />
+              <span className="hidden sm:inline">Atualizar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="sticky top-3 z-20 mb-4 flex flex-wrap gap-2 rounded-[24px] border border-[#f5eef3] bg-white/95 p-1.5 shadow-[0_6px_18px_rgba(35,157,154,0.05)] backdrop-blur">
         <button
           type="button"
           onClick={() => setActiveDashboardTab("geral")}
           className={`rounded-[18px] px-3.5 py-2.5 text-[12px] font-semibold transition ${
             activeDashboardTab === "geral"
-              ? "bg-[var(--clinic-primary)] text-white shadow-sm"
-              : "text-[var(--clinic-muted)] hover:bg-[var(--clinic-primary-soft)] hover:text-[var(--clinic-primary)]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f5eef3] hover:text-[#5e2750]"
           }`}
         >
           Visão Geral
@@ -1121,8 +1201,8 @@ export default function DashboardExecutivoPage() {
           onClick={() => setActiveDashboardTab("analises")}
           className={`rounded-[18px] px-3.5 py-2.5 text-[12px] font-semibold transition ${
             activeDashboardTab === "analises"
-              ? "bg-[var(--clinic-primary)] text-white shadow-sm"
-              : "text-[var(--clinic-muted)] hover:bg-[var(--clinic-primary-soft)] hover:text-[var(--clinic-primary)]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f5eef3] hover:text-[#5e2750]"
           }`}
         >
           Análises Executivas
@@ -1133,8 +1213,8 @@ export default function DashboardExecutivoPage() {
           onClick={() => setActiveDashboardTab("acessos")}
           className={`rounded-[18px] px-3.5 py-2.5 text-[12px] font-semibold transition ${
             activeDashboardTab === "acessos"
-              ? "bg-[var(--clinic-primary)] text-white shadow-sm"
-              : "text-[var(--clinic-muted)] hover:bg-[var(--clinic-primary-soft)] hover:text-[var(--clinic-primary)]"
+              ? "bg-[#5e2750] text-white shadow-sm"
+              : "text-slate-500 hover:bg-[#f5eef3] hover:text-[#5e2750]"
           }`}
         >
           Acessos Rápidos
@@ -1142,7 +1222,7 @@ export default function DashboardExecutivoPage() {
       </div>
 
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
           {activeDashboardTab === "geral"
             ? "Resumo executivo"
             : activeDashboardTab === "analises"
@@ -1150,13 +1230,13 @@ export default function DashboardExecutivoPage() {
               : "Atalhos principais"}
         </p>
 
-        <p className="hidden text-[11px] font-medium text-[var(--clinic-muted-light)] md:block">
+        <p className="hidden text-[11px] font-medium text-slate-400 md:block">
           Dados atualizados ao clicar em Atualizar
         </p>
       </div>
 
       {loading && (
-        <div className="mb-4 rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
+        <div className="mb-4 rounded-[18px] border border-[#f2e8ef] bg-[#f5eef3] px-4 py-3 text-[13px] font-semibold text-[#5e2750]">
           Atualizando informações executivas...
         </div>
       )}
@@ -1167,10 +1247,10 @@ export default function DashboardExecutivoPage() {
             <ExecutiveKPIs loading={loading} cards={executiveCards} />
           </div>
 
-          <div className="mb-4 premium-dashboard-panel p-4 ring-1 ring-white/70">
+          <div className="mb-4 rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] ring-1 ring-white/70">
             <div className="flex flex-col gap-3.5 xl:flex-row xl:items-center xl:justify-between">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
                   Leitura executiva do mês
                 </p>
 
@@ -1191,13 +1271,13 @@ export default function DashboardExecutivoPage() {
                     Meta {goals.chanceToHitGoal}
                   </span>
 
-                  <span className="rounded-full bg-[var(--clinic-surface-soft)] px-3 py-1 text-[11px] font-medium text-[var(--clinic-muted)]">
-                    Gap: <strong className="text-[var(--clinic-text)]">{formatCurrency(goals.gapToGoal)}</strong>
+                  <span className="rounded-full bg-[#fbffff] px-3 py-1 text-[11px] font-medium text-slate-500">
+                    Gap: <strong className="text-slate-800">{formatCurrency(goals.gapToGoal)}</strong>
                   </span>
                 </div>
               </div>
 
-              <p className="max-w-3xl text-[12.5px] leading-6 text-[var(--clinic-text-soft)]">
+              <p className="max-w-3xl text-[12.5px] leading-6 text-slate-600">
                 {goals.executiveSummary}
               </p>
             </div>
@@ -1240,38 +1320,38 @@ export default function DashboardExecutivoPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <div className="premium-dashboard-panel p-4 xl:col-span-2">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] xl:col-span-2">
               <div className="mb-4 flex items-center gap-3">
-                <div className="premium-dashboard-icon p-3">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                   <BarChart3 size={22} />
                 </div>
 
                 <div>
-                  <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <h2 className="text-[15px] font-semibold text-slate-800">
                     Metas e Performance
                   </h2>
-                  <p className="text-[12px] text-[var(--clinic-muted)]">
+                  <p className="text-[12px] text-slate-500">
                     Meta, projeção e execução.
                   </p>
                 </div>
               </div>
 
               <div className="mb-4">
-                <div className="mb-2 flex items-center justify-between text-[13px] font-semibold text-[var(--clinic-text-soft)]">
+                <div className="mb-2 flex items-center justify-between text-[13px] font-semibold text-slate-600">
                   <span>Meta mensal</span>
                   <span>{goals.monthlyProgress}%</span>
                 </div>
 
                 <div className="h-4 overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-[var(--clinic-primary)]"
+                    className="h-full rounded-full bg-[#5e2750]"
                     style={{
                       width: `${Math.min(100, goals.monthlyProgress)}%`,
                     }}
                   />
                 </div>
 
-                <div className="mt-2 flex flex-wrap gap-3 text-[11px] font-medium text-[var(--clinic-muted)]">
+                <div className="mt-2 flex flex-wrap gap-3 text-[11px] font-medium text-slate-500">
                   <span>
                     Confirmado: {formatCurrency(goals.confirmedRevenue)}
                   </span>
@@ -1283,81 +1363,81 @@ export default function DashboardExecutivoPage() {
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#f7ffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Progresso provável
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {goals.probableProgress}%
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#f7ffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Conversão comercial
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {goals.commercialConversion}%
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Recuperação prevista
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {goals.recoveredPatientsProjection}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="premium-dashboard-panel p-4">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
               <div className="mb-4 flex items-center gap-3">
-                <div className="premium-dashboard-icon p-3">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                   <Trophy size={22} />
                 </div>
 
                 <div>
-                  <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <h2 className="text-[15px] font-semibold text-slate-800">
                     Destaques
                   </h2>
-                  <p className="text-[12px] text-[var(--clinic-muted)]">
+                  <p className="text-[12px] text-slate-500">
                     Destaques do período.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+                <div className="rounded-[18px] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
                     Procedimento destaque
                   </p>
-                  <p className="mt-1 font-semibold text-[var(--clinic-text)]">
+                  <p className="mt-1 font-semibold text-slate-800">
                     {goals.topProcedure?.name || "Sem dados"}
                   </p>
-                  <p className="mt-1 text-[13px] font-semibold text-[var(--clinic-primary)]">
+                  <p className="mt-1 text-[13px] font-semibold text-[#5e2750]">
                     {formatCurrency(goals.topProcedure?.value || 0)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+                <div className="rounded-[18px] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
                     Profissional destaque
                   </p>
-                  <p className="mt-1 font-semibold text-[var(--clinic-text)]">
+                  <p className="mt-1 font-semibold text-slate-800">
                     {goals.topProfessional?.name || "Sem dados"}
                   </p>
-                  <p className="mt-1 text-[13px] font-semibold text-[var(--clinic-primary)]">
+                  <p className="mt-1 text-[13px] font-semibold text-[#5e2750]">
                     {formatCurrency(goals.topProfessional?.value || 0)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+                <div className="rounded-[18px] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
                     Ticket médio
                   </p>
-                  <p className="mt-1 text-lg font-semibold text-[var(--clinic-primary)]">
+                  <p className="mt-1 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(goals.averageTicket || averageTicket)}
                   </p>
                 </div>
@@ -1366,55 +1446,55 @@ export default function DashboardExecutivoPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-[520px_minmax(0,1fr)]">
-            <div className="premium-dashboard-panel p-4">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
               <div className="mb-4 flex items-center gap-3">
-                <div className="premium-dashboard-icon p-3">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                   <BarChart3 size={22} />
                 </div>
 
                 <div>
-                  <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <h2 className="text-[15px] font-semibold text-slate-800">
                     Pipeline Executivo
                   </h2>
-                  <p className="text-[12px] text-[var(--clinic-muted)]">
+                  <p className="text-[12px] text-slate-500">
                     Pipeline e oportunidades abertas.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#f7ffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Pipeline comercial
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(forecast.commercialPipeline)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#f7ffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Orçamentos abertos
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(openBudgetRevenue)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#f7ffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Ticket médio aprovado
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(averageTicket)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] border border-[#f5eef3] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Campanhas previstas
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-2 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(forecast.campaignRevenueProjection)}
                   </p>
                 </div>
@@ -1440,17 +1520,17 @@ export default function DashboardExecutivoPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div className="premium-dashboard-panel p-4">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
               <div className="mb-4 flex items-center gap-3">
-                <div className="premium-dashboard-icon p-3">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                   <Users size={22} />
                 </div>
 
                 <div>
-                  <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <h2 className="text-[15px] font-semibold text-slate-800">
                     Top Pacientes por Score
                   </h2>
-                  <p className="text-[12px] text-[var(--clinic-muted)]">
+                  <p className="text-[12px] text-slate-500">
                     Prioridade comercial.
                   </p>
                 </div>
@@ -1461,13 +1541,13 @@ export default function DashboardExecutivoPage() {
                   <Link
                     key={item.patient.id}
                     href={`/pacientes/${item.patient.id}`}
-                    className="grid grid-cols-1 gap-3 premium-dashboard-metric p-3.5 transition hover:bg-[var(--clinic-primary-soft)] md:grid-cols-[1fr_auto]"
+                    className="grid grid-cols-1 gap-3 rounded-[18px] bg-[#fbffff] p-3.5 transition hover:bg-[#f5eef3] md:grid-cols-[1fr_auto]"
                   >
                     <div>
-                      <p className="font-semibold text-[var(--clinic-text)]">
+                      <p className="font-semibold text-slate-800">
                         {item.patient.name || "Paciente"}
                       </p>
-                      <p className="mt-1 text-xs text-[var(--clinic-muted)]">
+                      <p className="mt-1 text-xs text-slate-500">
                         Origem: {item.source} • VIP: {item.vipLevel}
                       </p>
                     </div>
@@ -1481,7 +1561,7 @@ export default function DashboardExecutivoPage() {
                         {item.score}/100
                       </span>
 
-                      <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[11px] font-semibold text-[var(--clinic-primary-dark)]">
+                      <span className="rounded-full bg-[#f5eef3] px-3 py-1 text-[11px] font-semibold text-[#5e2750]">
                         {item.closingChance}%
                       </span>
                     </div>
@@ -1489,7 +1569,7 @@ export default function DashboardExecutivoPage() {
                 ))}
 
                 {scoredPatients.length === 0 && (
-                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-[var(--clinic-muted)]">
+                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-slate-500">
                     Ainda não há pacientes suficientes para análise.
                   </div>
                 )}
@@ -1505,49 +1585,49 @@ export default function DashboardExecutivoPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div className="premium-dashboard-panel p-4">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
               <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div>
-                  <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <h2 className="text-[15px] font-semibold text-slate-800">
                     Rentabilidade dos procedimentos
                   </h2>
-                  <p className="mt-1 text-[12px] text-[var(--clinic-muted)]">
+                  <p className="mt-1 text-[12px] text-slate-500">
                     Margem estimada por procedimento.
                   </p>
                 </div>
 
                 <Link
                   href="/configuracoes/precificacao"
-                  className="inline-flex items-center justify-center rounded-[18px] border border-[#eadde9] bg-[var(--clinic-primary-soft)] px-4 py-3 text-[11px] font-semibold text-[var(--clinic-primary)] hover:bg-[var(--clinic-primary-soft)]"
+                  className="inline-flex items-center justify-center rounded-[18px] border border-[#f2e8ef] bg-[#f5eef3] px-4 py-3 text-[11px] font-semibold text-[#5e2750] hover:bg-[#f5eef3]"
                 >
                   Abrir precificação
                 </Link>
               </div>
 
               <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-muted-light)]">
+                <div className="rounded-[18px] bg-[#fbffff] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-slate-400">
                     Procedimentos mapeados
                   </p>
-                  <p className="mt-1 text-[15px] font-semibold text-[var(--clinic-text)]">
+                  <p className="mt-1 text-[15px] font-semibold text-slate-800">
                     {profitabilitySummary.mapped}/{profitabilitySummary.total}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Lucro estimado
                   </p>
-                  <p className="mt-1 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-1 text-lg font-semibold text-[#5e2750]">
                     {formatCurrency(profitabilitySummary.profit)}
                   </p>
                 </div>
 
-                <div className="premium-dashboard-metric p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[var(--clinic-primary-dark)]">
+                <div className="rounded-[18px] bg-[#f5eef3] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.10em] text-[#5e2750]">
                     Margem média
                   </p>
-                  <p className="mt-1 text-lg font-semibold text-[var(--clinic-primary-dark)]">
+                  <p className="mt-1 text-lg font-semibold text-[#5e2750]">
                     {profitabilitySummary.averageMargin}%
                   </p>
                 </div>
@@ -1559,14 +1639,14 @@ export default function DashboardExecutivoPage() {
                   .map((item, index) => (
                     <div
                       key={item.name}
-                      className="premium-dashboard-metric p-3.5"
+                      className="rounded-[18px] bg-[#fbffff] p-3.5"
                     >
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div>
-                          <p className="font-semibold text-[var(--clinic-text)]">
+                          <p className="font-semibold text-slate-800">
                             {index + 1}. {item.name}
                           </p>
-                          <p className="mt-1 text-xs text-[var(--clinic-muted)]">
+                          <p className="mt-1 text-xs text-slate-500">
                             {item.count} lançamento(s) • Receita:{" "}
                             {formatCurrency(item.revenue)}
                           </p>
@@ -1583,34 +1663,34 @@ export default function DashboardExecutivoPage() {
                       </div>
 
                       {item.hasPricing ? (
-                        <div className="mt-4 grid grid-cols-1 gap-3 text-[11px] font-medium text-[var(--clinic-muted)] md:grid-cols-3">
-                          <div className="rounded-[18px] bg-white p-3 ring-1 ring-[var(--clinic-border)]">
-                            <p className="text-[var(--clinic-muted-light)]">Custo estimado</p>
-                            <p className="mt-1 text-sm font-semibold text-[var(--clinic-text)]">
+                        <div className="mt-4 grid grid-cols-1 gap-3 text-[11px] font-medium text-slate-500 md:grid-cols-3">
+                          <div className="rounded-[18px] bg-white p-3">
+                            <p className="text-slate-400">Custo estimado</p>
+                            <p className="mt-1 text-sm font-semibold text-slate-800">
                               {formatCurrency(
                                 item.estimatedCost + item.estimatedFees,
                               )}
                             </p>
                           </div>
 
-                          <div className="rounded-[18px] bg-white p-3 ring-1 ring-[var(--clinic-border)]">
-                            <p className="text-[var(--clinic-muted-light)]">Lucro estimado</p>
-                            <p className="mt-1 text-[13px] font-semibold text-[var(--clinic-primary-dark)]">
+                          <div className="rounded-[18px] bg-white p-3">
+                            <p className="text-slate-400">Lucro estimado</p>
+                            <p className="mt-1 text-[13px] font-semibold text-[#5e2750]">
                               {formatCurrency(item.estimatedProfit)}
                             </p>
                           </div>
 
-                          <div className="rounded-[18px] bg-white p-3 ring-1 ring-[var(--clinic-border)]">
-                            <p className="text-[var(--clinic-muted-light)]">
+                          <div className="rounded-[18px] bg-white p-3">
+                            <p className="text-slate-400">
                               Custo unitário base
                             </p>
-                            <p className="mt-1 text-sm font-semibold text-[var(--clinic-text)]">
+                            <p className="mt-1 text-sm font-semibold text-slate-800">
                               {formatCurrency(item.unitCost)}
                             </p>
                           </div>
                         </div>
                       ) : (
-                        <div className="mt-4 rounded-[18px] border border-dashed border-[var(--clinic-border)] bg-[var(--clinic-primary-soft)] p-3 text-[11px] font-medium text-[var(--clinic-primary-dark)]">
+                        <div className="mt-4 rounded-[18px] border border-dashed border-[#f5eef3] bg-[#f7ffff] p-3 text-[11px] font-medium text-[#5e2750]">
                           Este procedimento ainda não possui precificação
                           cadastrada. Cadastre o custo para calcular margem
                           real.
@@ -1620,18 +1700,18 @@ export default function DashboardExecutivoPage() {
                   ))}
 
                 {procedureProfitabilityRanking.length === 0 && (
-                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-[var(--clinic-muted)]">
+                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-slate-500">
                     Ainda não há dados suficientes para calcular rentabilidade.
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="premium-dashboard-panel p-4">
-              <h2 className="text-[15px] font-semibold text-[var(--clinic-text)]">
+            <div className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)]">
+              <h2 className="text-[15px] font-semibold text-slate-800">
                 Ranking por profissional
               </h2>
-              <p className="mt-1 text-[12px] text-[var(--clinic-muted)]">
+              <p className="mt-1 text-[12px] text-slate-500">
                 Produção agrupada por profissional quando disponível.
               </p>
 
@@ -1639,25 +1719,25 @@ export default function DashboardExecutivoPage() {
                 {goals.professionalRanking.slice(0, 6).map((item, index) => (
                   <div
                     key={item.name}
-                    className="flex items-center justify-between gap-3 premium-dashboard-metric p-3.5"
+                    className="flex items-center justify-between gap-3 rounded-[18px] bg-[#fbffff] p-3.5"
                   >
                     <div>
-                      <p className="font-semibold text-[var(--clinic-text)]">
+                      <p className="font-semibold text-slate-800">
                         {index + 1}. {item.name}
                       </p>
-                      <p className="text-xs text-[var(--clinic-muted)]">
+                      <p className="text-xs text-slate-500">
                         {item.count} lançamento(s)
                       </p>
                     </div>
 
-                    <p className="font-semibold text-[var(--clinic-primary)]">
+                    <p className="font-semibold text-[#5e2750]">
                       {formatCurrency(item.value)}
                     </p>
                   </div>
                 ))}
 
                 {goals.professionalRanking.length === 0 && (
-                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-[var(--clinic-muted)]">
+                  <div className="rounded-[18px] border border-dashed border-slate-200 p-8 text-center text-[12px] text-slate-500">
                     Ainda não há ranking por profissional.
                   </div>
                 )}
@@ -1672,13 +1752,13 @@ export default function DashboardExecutivoPage() {
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
             <Link
               href="/crm"
-              className="premium-dashboard-panel p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-lg"
             >
-              <div className="mb-4 inline-flex premium-dashboard-icon p-3">
+              <div className="mb-4 inline-flex rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                 <Activity size={22} />
               </div>
-              <h3 className="text-[15px] font-semibold text-[var(--clinic-text)]">CRM</h3>
-              <p className="mt-1 text-[12px] text-[var(--clinic-muted)]">
+              <h3 className="text-[15px] font-semibold text-slate-800">CRM</h3>
+              <p className="mt-1 text-[12px] text-slate-500">
                 Acessar relacionamento, aniversários, orçamentos e tratamentos
                 parados.
               </p>
@@ -1686,33 +1766,32 @@ export default function DashboardExecutivoPage() {
 
             <Link
               href="/crm/campanhas"
-              className="premium-dashboard-panel p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-lg"
             >
-              <div className="mb-4 inline-flex premium-dashboard-icon p-3">
+              <div className="mb-4 inline-flex rounded-[18px] bg-[#f5eef3]/40 p-3 text-[#5e2750]">
                 <Megaphone size={22} />
               </div>
-              <h3 className="text-[15px] font-semibold text-[var(--clinic-text)]">Campanhas</h3>
-              <p className="mt-1 text-[12px] text-[var(--clinic-muted)]">
+              <h3 className="text-[15px] font-semibold text-slate-800">Campanhas</h3>
+              <p className="mt-1 text-[12px] text-slate-500">
                 Acessar campanhas segmentadas por score e chance de fechamento.
               </p>
             </Link>
 
             <Link
               href="/financeiro"
-              className="premium-dashboard-panel p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="rounded-[24px] border border-[#f5eef3] bg-white/95 p-3.5 shadow-[0_6px_18px_rgba(35,157,154,0.045)] transition hover:-translate-y-0.5 hover:shadow-lg"
             >
-              <div className="mb-4 inline-flex premium-dashboard-icon p-3">
+              <div className="mb-4 inline-flex rounded-[18px] bg-[#f5eef3] p-3 text-[#5e2750]">
                 <DollarSign size={22} />
               </div>
-              <h3 className="text-[15px] font-semibold text-[var(--clinic-text)]">Financeiro</h3>
-              <p className="mt-1 text-[12px] text-[var(--clinic-muted)]">
+              <h3 className="text-[15px] font-semibold text-slate-800">Financeiro</h3>
+              <p className="mt-1 text-[12px] text-slate-500">
                 Abrir o financeiro operacional do consultório.
               </p>
             </Link>
           </div>
         </>
       )}
-      </div>
     </div>
   );
 }

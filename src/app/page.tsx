@@ -23,6 +23,10 @@ import {
 } from "lucide-react";
 import { supabaseNoSchemaCache } from "@/lib/supabase";
 import { getUserRole } from "@/lib/getUserRole";
+import {
+  reconcileFinancialRecordsWithTransactions,
+  type FinancialPaymentTransaction,
+} from "@/lib/financialEngine";
 import DashboardQuickActions from "@/components/dashboard/DashboardQuickActions";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
@@ -67,17 +71,6 @@ type FinancialRecord = {
   treatment_name?: string | null;
   category?: string | null;
   type?: string | null;
-};
-
-type PaymentTransaction = {
-  id: string;
-  financial_record_id: string;
-  patient_id?: string | null;
-  amount?: number | string | null;
-  payment_method?: string | null;
-  receipt_type?: string | null;
-  received_at?: string | null;
-  created_at?: string | null;
 };
 
 type Appointment = {
@@ -380,17 +373,17 @@ function statusLabel(value?: string | null) {
 }
 
 const statusColors: Record<string, string> = {
-  Agendado: "#239d9a",
+  Agendado: "#5e2750",
   Confirmado: "#2563eb",
   "Em atendimento": "#7c3aed",
   Finalizado: "#059669",
   Faltou: "#dc2626",
-  Cancelado: "#64748b",
+  Cancelado: "#5e2750",
 };
 
 export default function Dashboard() {
   const [financialRecords, setFinancialRecords] = useState<FinancialRecord[]>([]);
-  const [paymentTransactions, setPaymentTransactions] = useState<PaymentTransaction[]>([]);
+  const [paymentTransactions, setPaymentTransactions] = useState<FinancialPaymentTransaction[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -408,7 +401,7 @@ export default function Dashboard() {
 
         const [
           { data: financial },
-          { data: paymentsData },
+          { data: paymentTransactions },
           { data: expensesData },
           { data: appointmentsData },
           { data: patientsData },
@@ -419,8 +412,7 @@ export default function Dashboard() {
               .order("created_at", { ascending: false }),
             supabaseNoSchemaCache
               .from("payment_transactions")
-              .select("*")
-              .order("received_at", { ascending: false })
+              .select("id, financial_record_id, amount, payment_method, received_at, created_at")
               .order("created_at", { ascending: false }),
             supabaseNoSchemaCache
               .from("expenses")
@@ -437,8 +429,16 @@ export default function Dashboard() {
               .order("created_at", { ascending: false }),
           ]);
 
-        setFinancialRecords((financial || []) as FinancialRecord[]);
-        setPaymentTransactions((paymentsData || []) as PaymentTransaction[]);
+        const reconciledFinancialRecords =
+          reconcileFinancialRecordsWithTransactions(
+            (financial || []) as FinancialRecord[],
+            (paymentTransactions || []) as FinancialPaymentTransaction[],
+          );
+
+        setFinancialRecords(reconciledFinancialRecords);
+        setPaymentTransactions(
+          (paymentTransactions || []) as FinancialPaymentTransaction[],
+        );
         setExpenses((expensesData || []) as Expense[]);
         setAppointments((appointmentsData || []) as Appointment[]);
         setPatients((patientsData || []) as Patient[]);
@@ -463,9 +463,17 @@ export default function Dashboard() {
   const periodLabel = getPeriodLabel(period);
   const periodDescription = getPeriodDescription(period);
 
+  const financialRecordsInPeriod = useMemo(() => {
+    return financialRecords.filter((record) =>
+      isWithinRange(record.paid_at || record.created_at, periodRange)
+    );
+  }, [financialRecords, periodRange]);
+
+  // Receita realizada deve seguir a data real de cada recebimento.
+  // financial_records continua sendo usado para saldo, vencimentos e inadimplência.
   const paymentTransactionsInPeriod = useMemo(() => {
-    return paymentTransactions.filter((payment) =>
-      isWithinRange(payment.received_at || payment.created_at, periodRange)
+    return paymentTransactions.filter((transaction) =>
+      isWithinRange(transaction.received_at || transaction.created_at, periodRange)
     );
   }, [paymentTransactions, periodRange]);
 
@@ -494,9 +502,10 @@ export default function Dashboard() {
   const stats: DashboardStats = useMemo(() => {
     const todayKey = toDateKey(new Date());
 
-    const recebidoPeriodo = paymentTransactionsInPeriod.reduce((acc, payment) => {
-      return acc + parseMoney(payment.amount);
-    }, 0);
+    const recebidoPeriodo = paymentTransactionsInPeriod.reduce(
+      (acc, transaction) => acc + Math.max(0, parseMoney(transaction.amount)),
+      0,
+    );
 
     const despesasPeriodo = expensesInPeriod.reduce((acc, expense) => {
       if (!isExpensePaid(expense)) return acc;
@@ -556,10 +565,17 @@ export default function Dashboard() {
         ? Math.round((faltasPeriodo / consultasPeriodoList.length) * 100)
         : 0;
 
+    const patientIdByFinancialRecord = new Map(
+      financialRecords.map((record) => [String(record.id), record.patient_id]),
+    );
+
     const pacientesComPagamentoNoPeriodo = new Set(
       paymentTransactionsInPeriod
-        .filter((payment) => parseMoney(payment.amount) > 0 && payment.patient_id)
-        .map((payment) => String(payment.patient_id))
+        .map((transaction) =>
+          patientIdByFinancialRecord.get(String(transaction.financial_record_id || "")),
+        )
+        .filter(Boolean)
+        .map(String),
     );
 
     const ticketMedio =
@@ -588,6 +604,7 @@ export default function Dashboard() {
     };
   }, [
     financialRecords,
+    financialRecordsInPeriod,
     paymentTransactionsInPeriod,
     expensesInPeriod,
     appointments,
@@ -608,18 +625,13 @@ export default function Dashboard() {
       date.setDate(sunday.getDate() + index);
       const key = toDateKey(date);
 
-      const amount = paymentTransactions.reduce((acc, payment) => {
-        const receivedAt = payment.received_at || payment.created_at;
-        if (receivedAt?.slice(0, 10) === key) {
-          return acc + parseMoney(payment.amount);
-        }
-        return acc;
+      const amount = paymentTransactions.reduce((acc, transaction) => {
+        const receivedAt = transaction.received_at || transaction.created_at;
+        if (receivedAt?.slice(0, 10) !== key) return acc;
+        return acc + Math.max(0, parseMoney(transaction.amount));
       }, 0);
 
-      return {
-        name: weekLabels[index],
-        amount,
-      };
+      return { name: weekLabels[index], amount };
     });
   }, [paymentTransactions]);
 
@@ -630,36 +642,30 @@ export default function Dashboard() {
       const date = new Date(base.getFullYear(), base.getMonth() - index, 1);
       const month = date.toLocaleDateString("pt-BR", { month: "short" });
 
-      const amount = paymentTransactions.reduce((acc, payment) => {
-        const receivedAt = payment.received_at || payment.created_at;
+      const amount = paymentTransactions.reduce((acc, transaction) => {
+        const receivedAt = transaction.received_at || transaction.created_at;
         if (!receivedAt) return acc;
-
         const receivedDate = new Date(receivedAt);
         if (
           receivedDate.getFullYear() === date.getFullYear() &&
           receivedDate.getMonth() === date.getMonth()
         ) {
-          return acc + parseMoney(payment.amount);
+          return acc + Math.max(0, parseMoney(transaction.amount));
         }
-
         return acc;
       }, 0);
 
-      return {
-        name: month.replace(".", ""),
-        amount,
-      };
+      return { name: month.replace(".", ""), amount };
     });
   }, [paymentTransactions]);
 
   const paymentMethods = useMemo(() => {
     const grouped: Record<string, number> = {};
 
-    paymentTransactionsInPeriod.forEach((payment) => {
-      const amount = parseMoney(payment.amount);
+    paymentTransactionsInPeriod.forEach((transaction) => {
+      const amount = Math.max(0, parseMoney(transaction.amount));
       if (amount <= 0) return;
-
-      const label = paymentMethodLabel(payment.payment_method);
+      const label = paymentMethodLabel(transaction.payment_method);
       grouped[label] = (grouped[label] || 0) + amount;
     });
 
@@ -705,10 +711,6 @@ export default function Dashboard() {
       .sort((a, b) => b.amount - a.amount)
       .slice(0, 6);
   }, [financialRecords, patients]);
-
-  const recordById = useMemo(() => {
-    return new Map(financialRecords.map((record) => [String(record.id), record]));
-  }, [financialRecords]);
 
   const intelligentInsights = useMemo(() => {
     const now = new Date();
@@ -807,19 +809,19 @@ export default function Dashboard() {
   const productionByProcedure = useMemo(() => {
     const grouped: Record<string, { name: string; amount: number; count: number }> = {};
 
-    paymentTransactionsInPeriod.forEach((payment) => {
-      const record = recordById.get(String(payment.financial_record_id));
+    financialRecords.forEach((record) => {
+      const date = record.paid_at || record.created_at;
+      if (!isWithinRange(date, periodRange)) return;
 
       const label = normalizeLabel(
-        record?.procedure_name ||
-          record?.treatment_name ||
-          record?.category ||
-          record?.description ||
+        record.procedure_name ||
+          record.treatment_name ||
+          record.category ||
+          record.description ||
           "Procedimento não informado"
       );
 
-      const amount = parseMoney(payment.amount);
-      if (amount <= 0) return;
+      const amount = parseMoney(record.paid_amount) || parseMoney(record.amount);
 
       if (!grouped[label]) {
         grouped[label] = { name: label, amount: 0, count: 0 };
@@ -832,7 +834,7 @@ export default function Dashboard() {
     return Object.values(grouped)
       .sort((a, b) => b.amount - a.amount)
       .slice(0, 6);
-  }, [paymentTransactionsInPeriod, recordById]);
+  }, [financialRecords, periodRange]);
 
   const appointmentsByWeekday = useMemo(() => {
     const grouped = weekLabels.map((name) => ({ name, total: 0 }));
@@ -861,10 +863,10 @@ export default function Dashboard() {
   }, [appointmentsInPeriod]);
 
   const executiveComparison = useMemo(() => {
-    const receivedPreviousPeriod = paymentTransactions.reduce((acc, payment) => {
-      const receivedAt = payment.received_at || payment.created_at;
+    const receivedPreviousPeriod = paymentTransactions.reduce((acc, transaction) => {
+      const receivedAt = transaction.received_at || transaction.created_at;
       if (!isWithinRange(receivedAt, previousPeriodRange)) return acc;
-      return acc + parseMoney(payment.amount);
+      return acc + Math.max(0, parseMoney(transaction.amount));
     }, 0);
 
     const newPatientsPreviousPeriod = patients.filter((patient) =>
@@ -985,8 +987,8 @@ export default function Dashboard() {
       title: "Saldo previsto",
       value: formatCurrency(stats.saldoPrevisto),
       icon: TrendingUp,
-      color: "text-[#239d9a]",
-      bg: "bg-[#eefafa]",
+      color: "text-[#5e2750]",
+      bg: "bg-[#f5eef3]",
       description: `Recebido + a receber - despesas ${periodDescription}`,
       trend: `${formatPercentChange(executiveComparison.receivedMonthChange)} vs período anterior`,
     },
@@ -1043,8 +1045,8 @@ export default function Dashboard() {
       title: "Confirmação",
       value: `${stats.taxaConfirmacao}%`,
       icon: CalendarCheck,
-      color: "text-cyan-700",
-      bg: "bg-cyan-50",
+      color: "text-[#5e2750]",
+      bg: "bg-[#f5eef3]",
       description: `${stats.confirmadosHoje}/${stats.consultasHoje} consulta(s) ${periodDescription}`,
     },
     {
@@ -1077,7 +1079,8 @@ export default function Dashboard() {
 
   return (
     <DashboardLayout>
-      <div className="w-full space-y-4">
+      <div className="page-shell">
+        <div className="space-y-4">
         <DashboardHeader
           period={period}
           setPeriod={setPeriod}
@@ -1115,7 +1118,7 @@ export default function Dashboard() {
                   </CardDescription>
                 </div>
 
-                <div className="rounded-xl bg-[#eefafa] p-2.5 text-[#239d9a]">
+                <div className="rounded-xl bg-[#f5eef3] p-2.5 text-[#5e2750]">
                   <LineChartIcon size={22} />
                 </div>
               </div>
@@ -1127,18 +1130,18 @@ export default function Dashboard() {
                   <AreaChart data={monthlyRevenue}>
                     <defs>
                       <linearGradient id="financialGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#239d9a" stopOpacity={0.22} />
-                        <stop offset="95%" stopColor="#239d9a" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#5e2750" stopOpacity={0.22} />
+                        <stop offset="95%" stopColor="#5e2750" stopOpacity={0} />
                       </linearGradient>
                     </defs>
 
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9eeee" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5eef3" />
 
                     <XAxis
                       dataKey="name"
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: "#64748b", fontSize: 12, fontWeight: 700 }}
+                      tick={{ fill: "#5e2750", fontSize: 12, fontWeight: 700 }}
                     />
 
                     <YAxis hide />
@@ -1147,7 +1150,7 @@ export default function Dashboard() {
                       formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                       contentStyle={{
                         borderRadius: "16px",
-                        border: "1px solid #d9eeee",
+                        border: "1px solid #f5eef3",
                         boxShadow: "0 10px 25px rgba(15, 23, 42, 0.10)",
                       }}
                     />
@@ -1155,7 +1158,7 @@ export default function Dashboard() {
                     <Area
                       type="monotone"
                       dataKey="amount"
-                      stroke="#239d9a"
+                      stroke="#5e2750"
                       strokeWidth={3}
                       fill="url(#financialGradient)"
                     />
@@ -1185,24 +1188,24 @@ export default function Dashboard() {
               <div className="h-[220px] min-h-[220px] min-w-0 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={weeklyRevenue}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9eeee" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5eef3" />
                     <XAxis
                       dataKey="name"
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: "#64748b", fontSize: 12, fontWeight: 700 }}
+                      tick={{ fill: "#5e2750", fontSize: 12, fontWeight: 700 }}
                     />
                     <YAxis hide />
                     <Tooltip
                       formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                       contentStyle={{
                         borderRadius: "16px",
-                        border: "1px solid #d9eeee",
+                        border: "1px solid #f5eef3",
                       }}
                     />
                     <Bar dataKey="amount" radius={[8, 8, 0, 0]}>
                       {weeklyRevenue.map((_, index) => (
-                        <Cell key={`cell-${index}`} fill="#239d9a" />
+                        <Cell key={`cell-${index}`} fill="#5e2750" />
                       ))}
                     </Bar>
                   </BarChart>
@@ -1231,7 +1234,7 @@ export default function Dashboard() {
 
             <CardContent>
               {productionByProcedure.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-center text-[13px] text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] p-5 text-center text-[13px] text-slate-400">
                   Nenhuma produção registrada neste mês.
                 </div>
               ) : (
@@ -1243,7 +1246,7 @@ export default function Dashboard() {
                     return (
                       <div
                         key={item.name}
-                        className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5"
+                        className="rounded-2xl border border-[#f5eef3] bg-[#fbffff] px-3 py-2.5"
                       >
                         <div className="flex items-start justify-between gap-5">
                           <div className="min-w-0">
@@ -1255,14 +1258,14 @@ export default function Dashboard() {
                             </div>
                           </div>
 
-                          <div className="text-right text-[14px] font-semibold text-[#239d9a]">
+                          <div className="text-right text-[14px] font-semibold text-[#5e2750]">
                             {formatCurrency(item.amount)}
                           </div>
                         </div>
 
-                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#eefafa]">
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#f5eef3]">
                           <div
-                            className="h-full rounded-full bg-[#239d9a]"
+                            className="h-full rounded-full bg-[#5e2750]"
                             style={{ width: `${percent}%` }}
                           />
                         </div>
@@ -1288,7 +1291,7 @@ export default function Dashboard() {
             <CardContent>
               <div className="h-[220px] min-h-[220px] min-w-0 w-full">
                 {appointmentStatusData.length === 0 ? (
-                  <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] text-center text-sm text-slate-400">
+                  <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] text-center text-sm text-slate-400">
                     Nenhuma consulta no mês.
                   </div>
                 ) : (
@@ -1305,7 +1308,7 @@ export default function Dashboard() {
                         {appointmentStatusData.map((entry) => (
                           <Cell
                             key={entry.name}
-                            fill={statusColors[entry.name] || "#239d9a"}
+                            fill={statusColors[entry.name] || "#5e2750"}
                           />
                         ))}
                       </Pie>
@@ -1321,7 +1324,7 @@ export default function Dashboard() {
                     <div key={item.name} className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: statusColors[item.name] || "#239d9a" }}
+                        style={{ backgroundColor: statusColors[item.name] || "#5e2750" }}
                       />
                       {item.name}: {item.value}
                     </div>
@@ -1346,24 +1349,24 @@ export default function Dashboard() {
             <div className="h-[230px] min-h-[230px] min-w-0 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={appointmentsByWeekday}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d9eeee" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5eef3" />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#64748b", fontSize: 12, fontWeight: 700 }}
+                    tick={{ fill: "#5e2750", fontSize: 12, fontWeight: 700 }}
                   />
                   <YAxis hide />
                   <Tooltip
                     formatter={(value: any) => [`${Number(value || 0)} consulta(s)`, "Consultas"]}
                     contentStyle={{
                       borderRadius: "16px",
-                      border: "1px solid #d9eeee",
+                      border: "1px solid #f5eef3",
                     }}
                   />
                   <Bar dataKey="total" radius={[8, 8, 0, 0]}>
                     {appointmentsByWeekday.map((_, index) => (
-                      <Cell key={`agenda-cell-${index}`} fill="#239d9a" />
+                      <Cell key={`agenda-cell-${index}`} fill="#5e2750" />
                     ))}
                   </Bar>
                 </BarChart>
@@ -1386,7 +1389,7 @@ export default function Dashboard() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
               {paymentMethods.length === 0 && (
-                <div className="md:col-span-5 rounded-2xl border border-dashed border-[#d9eeee] bg-[#fbffff] p-5 text-center text-[13px] text-slate-400">
+                <div className="md:col-span-5 rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] p-5 text-center text-[13px] text-slate-400">
                   Nenhum pagamento registrado ainda.
                 </div>
               )}
@@ -1394,12 +1397,12 @@ export default function Dashboard() {
               {paymentMethods.map((method) => (
                 <div
                   key={method.name}
-                  className="rounded-2xl border border-[#d9eeee] bg-[#fbffff] px-3 py-2.5"
+                  className="rounded-2xl border border-[#f5eef3] bg-[#fbffff] px-3 py-2.5"
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     {method.name}
                   </div>
-                  <div className="mt-2 text-[15px] font-semibold text-[#239d9a]">
+                  <div className="mt-2 text-[15px] font-semibold text-[#5e2750]">
                     {formatCurrency(method.amount)}
                   </div>
                 </div>
@@ -1408,6 +1411,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         )}
+        </div>
       </div>
     </DashboardLayout>
   );

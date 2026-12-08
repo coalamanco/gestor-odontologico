@@ -26,6 +26,10 @@ import {
   YAxis,
 } from "recharts";
 import { supabaseNoSchemaCache } from "@/lib/supabase";
+import {
+  getFinancialRecordBalance,
+  getFinancialRecordDueDate,
+} from "@/lib/financialEngine";
 
 type PeriodFilter =
   | "hoje"
@@ -44,6 +48,7 @@ type FinancialRecord = {
   status?: string | null;
   created_at?: string | null;
   paid_at?: string | null;
+  due_date?: string | null;
   payment_method?: string | null;
   receipt_type?: string | null;
   description?: string | null;
@@ -80,7 +85,21 @@ function formatCurrency(value: number) {
 }
 
 function toInputDate(date: Date) {
-  return date.toISOString().slice(0, 10);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+// PostgreSQL DATE (YYYY-MM-DD) deve ser interpretado como data civil local.
+// new Date("YYYY-MM-DD") usa UTC e pode deslocar o recebimento para o dia anterior.
+function parseFinancialDate(value?: string | null): Date | null {
+  if (!value) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const parsed = match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
 function startOfDay(date: Date) {
@@ -245,8 +264,8 @@ export default function RelatoriosPage() {
 
   const withinPeriod = (dateString?: string | null) => {
     if (!dateString) return false;
-    const date = new Date(dateString);
-    if (Number.isNaN(date.getTime())) return false;
+    const date = parseFinancialDate(dateString);
+    if (!date) return false;
 
     const { start, end } = getPeriodRange(period);
     return date >= start && date <= end;
@@ -287,6 +306,24 @@ export default function RelatoriosPage() {
     });
   }, [financialRecords, period, startDate, endDate, search, patientNameById]);
 
+  // Saldos a receber seguem a DATA DE VENCIMENTO, não a data de criação.
+  // Mantemos filteredRecords para os demais indicadores e exportações existentes.
+  const receivableRecords = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return financialRecords.filter((record) => {
+      const dueDate = getFinancialRecordDueDate(record);
+      if (record.type !== "Receita" || !withinPeriod(dueDate)) return false;
+      if (getFinancialRecordBalance(record) <= 0) return false;
+      if (!term) return true;
+      const patientName = record.patient_id
+        ? patientNameById.get(record.patient_id) || ""
+        : "";
+      return [patientName, record.description || "", record.status || "",
+        record.payment_method || "", record.receipt_type || ""]
+        .join(" ").toLowerCase().includes(term);
+    });
+  }, [financialRecords, period, startDate, endDate, search, patientNameById]);
+
   const summary = useMemo(() => {
     const recebido = filteredPayments.reduce(
       (acc, payment) => acc + parseMoney(payment.amount),
@@ -298,19 +335,17 @@ export default function RelatoriosPage() {
       0
     );
 
-    const aReceber = filteredRecords.reduce((acc, record) => {
-      const amount = parseMoney(record.amount);
-      const paid = parseMoney(record.paid_amount);
-      return acc + Math.max(0, amount - paid);
-    }, 0);
+    const aReceber = receivableRecords.reduce(
+      (acc, record) => acc + getFinancialRecordBalance(record),
+      0
+    );
 
     const recibos = filteredRecords.filter(
       (record) => record.receipt_type && record.receipt_type !== "nenhum"
     ).length;
 
     const pagos = filteredRecords.filter((record) => record.status === "pago").length;
-    const pendentes = filteredRecords.filter((record) => record.status !== "pago")
-      .length;
+    const pendentes = receivableRecords.length;
 
     const ticketMedio =
       filteredPayments.length > 0 ? recebido / filteredPayments.length : 0;
@@ -324,7 +359,7 @@ export default function RelatoriosPage() {
       pendentes,
       ticketMedio,
     };
-  }, [filteredPayments, filteredRecords]);
+  }, [filteredPayments, filteredRecords, receivableRecords]);
 
   const monthlyChart = useMemo(() => {
     const grouped: Record<string, number> = {};
@@ -333,8 +368,8 @@ export default function RelatoriosPage() {
       const date = payment.received_at || payment.created_at;
       if (!date) return;
 
-      const parsed = new Date(date);
-      if (Number.isNaN(parsed.getTime())) return;
+      const parsed = parseFinancialDate(date);
+      if (!parsed) return;
 
       const key = parsed.toLocaleDateString("pt-BR", {
         month: "short",
@@ -380,22 +415,20 @@ export default function RelatoriosPage() {
   }, [filteredPayments, patientNameById]);
 
   const openBalances = useMemo(() => {
-    return filteredRecords
+    return receivableRecords
       .map((record) => {
-        const amount = parseMoney(record.amount);
-        const paid = parseMoney(record.paid_amount);
         return {
           ...record,
           patientName: record.patient_id
             ? patientNameById.get(record.patient_id) || "Paciente"
             : "Paciente",
-          balance: Math.max(0, amount - paid),
+          balance: getFinancialRecordBalance(record),
         };
       })
       .filter((record) => record.balance > 0)
       .sort((a, b) => b.balance - a.balance)
       .slice(0, 10);
-  }, [filteredRecords, patientNameById]);
+  }, [receivableRecords, patientNameById]);
 
   const exportCsv = () => {
     const header = [
@@ -468,7 +501,7 @@ export default function RelatoriosPage() {
       title: "Lançado",
       value: formatCurrency(summary.lancado),
       icon: Wallet,
-      className: "text-[#5e2750] bg-[#f2e8ef] border-[#e7dee5]",
+      className: "text-[#5e2750] bg-[#f5eef3] border-[#f5eef3]",
     },
     {
       title: "Ticket médio",
@@ -486,14 +519,14 @@ export default function RelatoriosPage() {
       title: "Recibos",
       value: String(summary.recibos),
       icon: FileText,
-      className: "text-cyan-700 bg-cyan-50 border-cyan-100",
+      className: "text-[#5e2750] bg-[#f5eef3] border-[#f2e8ef]",
     },
   ];
 
   if (loading) {
     return (
-      <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-6">
-        <div className="rounded-3xl bg-white border border-[#e7dee5] p-8 text-slate-500">
+      <div className="min-h-full bg-gradient-to-br from-[#f7ffff] via-[#f5eef3] to-[#f5eef3] p-6">
+        <div className="rounded-3xl bg-white border border-[#f5eef3] p-8 text-slate-500">
           Carregando relatórios...
         </div>
       </div>
@@ -501,7 +534,7 @@ export default function RelatoriosPage() {
   }
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-6">
+    <div className="min-h-full bg-gradient-to-br from-[#f7ffff] via-[#f5eef3] to-[#f5eef3] p-6">
       <style jsx global>{`
         @media print {
           body {
@@ -544,8 +577,8 @@ export default function RelatoriosPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-[#d6c9d3] bg-white shadow-sm overflow-hidden no-print">
-          <div className="clinic-legacy-header bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] p-6 md:p-8 text-white">
+        <div className="rounded-3xl border border-[#b58ba7] bg-white shadow-sm overflow-hidden no-print">
+          <div className="bg-gradient-to-r from-[#5e2750] via-[#5e2750] to-[#b58ba7] p-6 md:p-8 text-white">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-black uppercase tracking-widest border border-white/20">
@@ -557,7 +590,7 @@ export default function RelatoriosPage() {
                   Relatório financeiro completo
                 </h1>
 
-                <p className="mt-2 text-sm md:text-base text-cyan-50 max-w-2xl">
+                <p className="mt-2 text-sm md:text-base text-[#f5eef3] max-w-2xl">
                   Analise recebimentos, saldos em aberto, formas de pagamento,
                   recibos e ranking de pacientes.
                 </p>
@@ -603,7 +636,7 @@ export default function RelatoriosPage() {
                   className={`rounded-xl px-4 py-2 text-xs font-black uppercase tracking-widest transition ${
                     period === value
                       ? "bg-[#5e2750] text-white"
-                      : "bg-[#f2e8ef] text-[#5e2750] hover:bg-[#f2e8ef]"
+                      : "bg-[#f5eef3] text-[#5e2750] hover:bg-[#f5eef3]"
                   }`}
                 >
                   {label}
@@ -621,7 +654,7 @@ export default function RelatoriosPage() {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm"
+                    className="mt-1 h-11 w-full rounded-xl border border-[#f5eef3] bg-[#fbffff] px-3 text-sm"
                   />
                 </div>
 
@@ -633,14 +666,14 @@ export default function RelatoriosPage() {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-sm"
+                    className="mt-1 h-11 w-full rounded-xl border border-[#f5eef3] bg-[#fbffff] px-3 text-sm"
                   />
                 </div>
               </div>
             )}
 
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-[#fcfafb] border border-[#e7dee5] px-3 py-2 text-sm text-slate-500">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#fbffff] border border-[#f5eef3] px-3 py-2 text-sm text-slate-500">
                 <CalendarDays size={16} className="text-[#5e2750]" />
                 {new Date(`${startDate}T12:00:00`).toLocaleDateString("pt-BR")} até{" "}
                 {new Date(`${endDate}T12:00:00`).toLocaleDateString("pt-BR")}
@@ -650,7 +683,7 @@ export default function RelatoriosPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar paciente, procedimento, status ou recibo..."
-                className="h-11 w-full md:max-w-md rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-4 text-sm outline-none focus:bg-white focus:border-[#b48ca8]"
+                className="h-11 w-full md:max-w-md rounded-xl border border-[#f5eef3] bg-[#fbffff] px-4 text-sm outline-none focus:bg-white focus:border-[#b58ba7]"
               />
             </div>
           </div>
@@ -685,7 +718,7 @@ export default function RelatoriosPage() {
           {cards.map((card) => (
             <div
               key={card.title}
-              className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm"
+              className="print-card rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -706,7 +739,7 @@ export default function RelatoriosPage() {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="print-card xl:col-span-2 rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
+          <div className="print-card xl:col-span-2 rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Recebimentos no período
@@ -725,19 +758,19 @@ export default function RelatoriosPage() {
                       <stop offset="95%" stopColor="#5e2750" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7dee5" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5eef3" />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#64748b", fontSize: 12, fontWeight: 700 }}
+                    tick={{ fill: "#5e2750", fontSize: 12, fontWeight: 700 }}
                   />
                   <YAxis hide />
                   <Tooltip
                     formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                     contentStyle={{
                       borderRadius: "16px",
-                      border: "1px solid #e7dee5",
+                      border: "1px solid #f5eef3",
                     }}
                   />
                   <Area
@@ -752,7 +785,7 @@ export default function RelatoriosPage() {
             </div>
           </div>
 
-          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Formas de pagamento
@@ -765,19 +798,19 @@ export default function RelatoriosPage() {
             <div className="h-[320px] min-h-[320px] min-w-0 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={paymentMethodChart}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7dee5" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f5eef3" />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#64748b", fontSize: 10, fontWeight: 700 }}
+                    tick={{ fill: "#5e2750", fontSize: 10, fontWeight: 700 }}
                   />
                   <YAxis hide />
                   <Tooltip
                     formatter={(value: any) => [formatCurrency(Number(value || 0)), "Recebido"]}
                     contentStyle={{
                       borderRadius: "16px",
-                      border: "1px solid #e7dee5",
+                      border: "1px solid #f5eef3",
                     }}
                   />
                   <Bar dataKey="amount" radius={[10, 10, 0, 0]}>
@@ -792,7 +825,7 @@ export default function RelatoriosPage() {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Ranking de pacientes
@@ -804,7 +837,7 @@ export default function RelatoriosPage() {
 
             <div className="space-y-3">
               {patientRanking.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] p-5 text-center text-sm text-slate-400">
                   Nenhum pagamento no período.
                 </div>
               )}
@@ -812,10 +845,10 @@ export default function RelatoriosPage() {
               {patientRanking.map((item, index) => (
                 <div
                   key={item.patientId}
-                  className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3 flex items-center justify-between gap-3"
+                  className="rounded-2xl border border-[#f5eef3] bg-[#fbffff] p-3 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-9 w-9 rounded-2xl bg-[#f2e8ef] text-[#5e2750] flex items-center justify-center font-black">
+                    <div className="h-9 w-9 rounded-2xl bg-[#f5eef3] text-[#5e2750] flex items-center justify-center font-black">
                       {index + 1}
                     </div>
                     <div className="min-w-0">
@@ -834,7 +867,7 @@ export default function RelatoriosPage() {
             </div>
           </div>
 
-          <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
+          <div className="print-card rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h2 className="text-xl font-black text-slate-800">
                 Maiores saldos em aberto
@@ -846,7 +879,7 @@ export default function RelatoriosPage() {
 
             <div className="space-y-3">
               {openBalances.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-5 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] p-5 text-center text-sm text-slate-400">
                   Nenhum saldo em aberto.
                 </div>
               )}
@@ -879,7 +912,7 @@ export default function RelatoriosPage() {
           </div>
         </div>
 
-        <div className="print-card rounded-3xl border border-[#e7dee5] bg-white p-5 shadow-sm">
+        <div className="print-card rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
           <div className="mb-5">
             <h2 className="text-xl font-black text-slate-800">
               Lançamentos do período
@@ -892,7 +925,7 @@ export default function RelatoriosPage() {
           <div className="overflow-x-auto">
             <table className="print-table min-w-full text-sm">
               <thead>
-                <tr className="border-b border-[#e7dee5] text-left text-xs uppercase tracking-widest text-slate-400">
+                <tr className="border-b border-[#f5eef3] text-left text-xs uppercase tracking-widest text-slate-400">
                   <th className="py-3 pr-4">Paciente</th>
                   <th className="py-3 pr-4">Descrição</th>
                   <th className="py-3 pr-4">Valor</th>
@@ -910,7 +943,7 @@ export default function RelatoriosPage() {
                   const balance = Math.max(0, amount - paid);
 
                   return (
-                    <tr key={record.id} className="border-b border-[#f0eaf0]">
+                    <tr key={record.id} className="border-b border-[#f5eef3]">
                       <td className="py-3 pr-4 font-semibold text-slate-800">
                         {record.patient_id
                           ? patientNameById.get(record.patient_id) || "Paciente"
@@ -929,7 +962,7 @@ export default function RelatoriosPage() {
                         {formatCurrency(balance)}
                       </td>
                       <td className="py-3 pr-4">
-                        <span className="rounded-full bg-[#f2e8ef] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#5e2750]">
+                        <span className="rounded-full bg-[#f5eef3] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#5e2750]">
                           {record.status || "pendente"}
                         </span>
                       </td>
