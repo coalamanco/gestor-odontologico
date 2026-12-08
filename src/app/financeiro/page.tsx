@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,32 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import PremiumPageHeader from "@/components/layout/PremiumPageHeader";
 import FinancialSummaryCards from "../../components/financeiro/FinancialSummaryCards";
 import FinancialAlerts from "../../components/financeiro/FinancialAlerts";
+import FinancialIntelligentDashboard from "@/components/financeiro/FinancialIntelligentDashboard";
+import FinancialOverviewCards from "@/components/financeiro/FinancialOverviewCards";
+import PatientsToChargeCard from "@/components/financeiro/PatientsToChargeCard";
+import ReceivePaymentModal from "@/components/financeiro/ReceivePaymentModal";
+import EditPaymentModal from "@/components/financeiro/EditPaymentModal";
+import FinancialRecordDetailsModal from "@/components/financeiro/FinancialRecordDetailsModal";
+import { useFinancialPaymentActions } from "@/hooks/financeiro/useFinancialPaymentActions";
+import { useFinancialData } from "@/hooks/financeiro/useFinancialData";
+import {
+  formatCurrency,
+  getExpenseDate,
+  getPeriodoRange,
+  getPeriodoSelectionLabel,
+  isExpensePaid,
+  isWithinPeriodo as isDateWithinPeriodo,
+  labelStatus,
+  parseMoney,
+  periodoOptions,
+  toInputDate,
+  type PeriodoFiltro,
+} from "@/lib/financeiro/financeiroUtils";
 import { supabaseNoSchemaCache } from "@/lib/supabase";
+import {
+  type FinancialRecord,
+  type PaymentTransaction,
+} from "@/lib/financeiro/financeiroService";
 import {
   getFinancialRecordAnalysis,
   getFinancialRecordBalance,
@@ -24,7 +49,6 @@ import {
   Trash2,
   TrendingUp,
   Wallet,
-  X,
   Info,
   CalendarDays,
   ChevronDown,
@@ -34,70 +58,17 @@ import {
   Download,
 } from "lucide-react";
 
-type FinancialRecord = {
-  id: string;
-  patient_id?: string | null;
-  patient_treatment_id?: string | null;
-  budget_id?: string | null;
-  description?: string | null;
-  amount?: number | string | null;
-  paid_amount?: number | string | null;
-  payment_method?: string | null;
-  receipt_type?: string | null;
-  paid_at?: string | null;
-  status?: string | null;
-  due_date?: string | null;
-  created_at?: string | null;
-  installment_number?: number | null;
-  installments?: number | null;
-};
-
-type PaymentTransaction = {
-  id: string;
-  financial_record_id: string;
-  patient_id?: string | null;
-  amount?: number | string | null;
-  payment_method?: string | null;
-  receipt_type?: string | null;
-  note?: string | null;
-  received_at?: string | null;
-  created_at?: string | null;
-};
-
-type Expense = {
-  id: string;
-  description?: string | null;
-  category?: string | null;
-  amount?: number | string | null;
-  payment_date?: string | null;
-  status?: string | null;
-  created_at?: string | null;
-};
-
-type PatientOption = {
-  id: string;
-  name: string;
-};
-
-type PeriodoFiltro =
-  | "hoje"
-  | "ontem"
-  | "semana_atual"
-  | "semana_passada"
-  | "mes_atual"
-  | "mes_passado"
-  | "ultimos_30"
-  | "proximos_30"
-  | "custom";
-
 export default function FinanceiroPage() {
-  const [registros, setRegistros] = useState<FinancialRecord[]>([]);
-  const [pagamentos, setPagamentos] = useState<PaymentTransaction[]>([]);
-  const [expenses, setExpenses] = useState<Expense[]>([]);
-  const [patients, setPatients] = useState<PatientOption[]>([]);
-  const [saldosPorPaciente, setSaldosPorPaciente] = useState<
-    Array<{ patient_id: string; name: string; total: number; paid: number; balance: number; overdueBalance: number; dueTodayBalance: number; futureBalance: number }>
-  >([]);
+  const {
+    registros,
+    pagamentos,
+    expenses,
+    patients,
+    saldosPorPaciente,
+    loading,
+    setLoading,
+    reloadAll,
+  } = useFinancialData();
 
   const [formData, setFormData] = useState({
     patient_id: "",
@@ -106,25 +77,7 @@ export default function FinanceiroPage() {
     installments: "1",
   });
 
-  const todayIso = new Date().toISOString().slice(0, 10);
-
-  const [loading, setLoading] = useState(false);
-  const [isReceberOpen, setIsReceberOpen] = useState(false);
-  const [receberTarget, setReceberTarget] = useState<FinancialRecord | null>(null);
-  const [receberValor, setReceberValor] = useState("");
-  const [receberFormaPagamento, setReceberFormaPagamento] = useState("Pix");
-  const [receberRecibo, setReceberRecibo] = useState("nenhum");
-  const [receberObservacao, setReceberObservacao] = useState("");
-  const [receberSaving, setReceberSaving] = useState(false);
-
-  const [isEditPaymentOpen, setIsEditPaymentOpen] = useState(false);
-  const [editingPayment, setEditingPayment] = useState<PaymentTransaction | null>(null);
-  const [editPaymentAmount, setEditPaymentAmount] = useState("");
-  const [editPaymentMethod, setEditPaymentMethod] = useState("Pix");
-  const [editReceiptType, setEditReceiptType] = useState("nenhum");
-  const [editReceivedAt, setEditReceivedAt] = useState(todayIso);
-  const [editPaymentNote, setEditPaymentNote] = useState("");
-  const [editPaymentSaving, setEditPaymentSaving] = useState(false);
+  const todayIso = toInputDate(new Date());
 
   const [detailRecord, setDetailRecord] = useState<FinancialRecord | null>(null);
 
@@ -137,178 +90,25 @@ export default function FinanceiroPage() {
 
   const resultadosRef = useRef<HTMLDivElement | null>(null);
 
-  const parseMoney = (value: unknown) => {
-    if (value === null || value === undefined || value === "") return 0;
-    if (typeof value === "number") return value;
-    return Number(String(value).replace(",", ".")) || 0;
-  };
-
-  const formatCurrency = (value: unknown) => {
-    const numberValue = parseMoney(value);
-    return numberValue.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  };
-
-  const toDateOnly = (date: Date) => {
-    const copy = new Date(date);
-    copy.setHours(0, 0, 0, 0);
-    return copy;
-  };
-
-  const endOfDate = (date: Date) => {
-    const copy = new Date(date);
-    copy.setHours(23, 59, 59, 999);
-    return copy;
-  };
-
-  const toInputDate = (date: Date) => date.toISOString().slice(0, 10);
-
-  const getStartOfWeek = (date: Date) => {
-    const copy = toDateOnly(date);
-    const day = copy.getDay();
-    const diff = day === 0 ? -6 : 1 - day;
-    copy.setDate(copy.getDate() + diff);
-    return copy;
-  };
-
-  const getPeriodoRange = (periodo: PeriodoFiltro) => {
-    const now = new Date();
-
-    if (periodo === "hoje") {
-      return { start: toDateOnly(now), end: endOfDate(now) };
-    }
-
-    if (periodo === "ontem") {
-      const yesterday = new Date(now);
-      yesterday.setDate(now.getDate() - 1);
-      return { start: toDateOnly(yesterday), end: endOfDate(yesterday) };
-    }
-
-    if (periodo === "semana_atual") {
-      const start = getStartOfWeek(now);
-      const end = new Date(start);
-      end.setDate(start.getDate() + 6);
-      return { start, end: endOfDate(end) };
-    }
-
-    if (periodo === "semana_passada") {
-      const start = getStartOfWeek(now);
-      start.setDate(start.getDate() - 7);
-      const end = new Date(start);
-      end.setDate(start.getDate() + 6);
-      return { start, end: endOfDate(end) };
-    }
-
-    if (periodo === "mes_atual") {
-      const start = new Date(now.getFullYear(), now.getMonth(), 1);
-      const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-      return { start, end: endOfDate(end) };
-    }
-
-    if (periodo === "mes_passado") {
-      const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      const end = new Date(now.getFullYear(), now.getMonth(), 0);
-      return { start, end: endOfDate(end) };
-    }
-
-    if (periodo === "ultimos_30") {
-      const start = new Date(now);
-      start.setDate(now.getDate() - 30);
-      return { start: toDateOnly(start), end: endOfDate(now) };
-    }
-
-    if (periodo === "proximos_30") {
-      const end = new Date(now);
-      end.setDate(now.getDate() + 30);
-      return { start: toDateOnly(now), end: endOfDate(end) };
-    }
-
-    const start = dataInicio ? new Date(`${dataInicio}T00:00:00`) : new Date("1900-01-01T00:00:00");
-    const end = dataFim ? new Date(`${dataFim}T23:59:59`) : new Date("2999-12-31T23:59:59");
-
-    return { start, end };
-  };
-
-  const isWithinPeriodo = (dateString?: string | null) => {
-    if (!dateString) return false;
-
-    const date = new Date(dateString);
-    if (Number.isNaN(date.getTime())) return false;
-
-    const { start, end } = getPeriodoRange(periodoFiltro);
-    return date >= start && date <= end;
-  };
-
-  const isExpensePaid = (expense: Expense) => {
-    return String(expense.status || "").trim().toLowerCase() === "pago";
-  };
-
-  const getExpenseDate = (expense: Expense) => {
-    return expense.payment_date || expense.created_at || null;
-  };
-
   const applyPeriodo = (periodo: PeriodoFiltro) => {
     setPeriodoFiltro(periodo);
 
     if (periodo !== "custom") {
-      const { start, end } = getPeriodoRange(periodo);
+      const { start, end } = getPeriodoRange(periodo, dataInicio, dataFim);
       setDataInicio(toInputDate(start));
       setDataFim(toInputDate(end));
     }
   };
 
   const labelPeriodoAtual = () => {
-    const { start, end } = getPeriodoRange(periodoFiltro);
+    const { start, end } = getPeriodoRange(periodoFiltro, dataInicio, dataFim);
     return `${start.toLocaleDateString("pt-BR")} até ${end.toLocaleDateString("pt-BR")}`;
   };
 
-  const labelPeriodoSelecionado = () => {
-    switch (periodoFiltro) {
-      case "hoje":
-        return "de hoje";
-      case "ontem":
-        return "de ontem";
-      case "semana_atual":
-        return "dessa semana";
-      case "semana_passada":
-        return "da semana passada";
-      case "mes_atual":
-        return "desse mês";
-      case "mes_passado":
-        return "do mês passado";
-      case "ultimos_30":
-        return "dos últimos 30 dias";
-      case "proximos_30":
-        return "dos próximos 30 dias";
-      case "custom":
-        return "escolher período";
-      default:
-        return "desse mês";
-    }
-  };
+  const labelPeriodoSelecionado = () => getPeriodoSelectionLabel(periodoFiltro);
 
-  const periodoOptions: Array<{ value: PeriodoFiltro; label: string }> = [
-    { value: "hoje", label: "de hoje" },
-    { value: "ontem", label: "de ontem" },
-    { value: "semana_atual", label: "dessa semana" },
-    { value: "semana_passada", label: "da semana passada" },
-    { value: "mes_atual", label: "desse mês" },
-    { value: "mes_passado", label: "do mês passado" },
-    { value: "ultimos_30", label: "dos últimos 30 dias" },
-    { value: "proximos_30", label: "dos próximos 30 dias" },
-    { value: "custom", label: "escolher período" },
-  ];
-
-  const labelStatus = (value: unknown) => {
-    const v = String(value ?? "").trim().toLowerCase();
-    if (v === "pago" || v === "paid") return "Pago";
-    if (v === "parcial") return "Parcial";
-    if (v === "pendente" || v === "pending") return "Pendente";
-    if (v === "cancelado" || v === "cancelled" || v === "canceled") return "Cancelado";
-    return v ? String(value) : "—";
-  };
+  const isWithinPeriodo = (dateString?: string | null) =>
+    isDateWithinPeriodo(dateString, periodoFiltro, dataInicio, dataFim);
 
   const statusBadgeClass = (value: unknown) => {
     const v = String(value ?? "").trim().toLowerCase();
@@ -334,15 +134,15 @@ export default function FinanceiroPage() {
     const analysis = getFinancialRecordAnalysis(record);
 
     if (analysis.overdueBalance > 0) {
-      return "border-l-4 border-l-red-300 bg-red-50/25 hover:bg-white";
+      return "border-l-4 border-l-red-400 bg-red-50/45 hover:bg-white";
     }
 
     if (analysis.dueTodayBalance > 0) {
-      return "border-l-4 border-l-amber-300 bg-amber-50/25 hover:bg-white";
+      return "border-l-4 border-l-amber-400 bg-amber-50/40 hover:bg-white";
     }
 
     if (analysis.futureBalance > 0) {
-      return "border-l-4 border-l-cyan-200 bg-[#fcfafb]/20 hover:bg-[#fcfafb]/40";
+      return "border-l-4 border-l-[#d6c9d3] bg-[#f5eef3]/25 hover:bg-[#f5eef3]/50";
     }
 
     if (analysis.visualStatus === "pago") {
@@ -350,10 +150,10 @@ export default function FinanceiroPage() {
     }
 
     if (hasReceipt(record.receipt_type)) {
-      return "border-l-4 border-l-purple-200 bg-purple-50/25 hover:bg-purple-50/50";
+      return "border-l-4 border-l-purple-300 bg-purple-50/35 hover:bg-purple-50/70";
     }
 
-    return "border-l-4 border-l-transparent hover:bg-[#fcfafb]";
+    return "border-l-4 border-l-transparent hover:bg-[#fbffff]";
   };
 
   const getDaysSince = (dateString?: string | null) => {
@@ -419,6 +219,43 @@ export default function FinanceiroPage() {
     return v;
   };
 
+  const {
+    isReceberOpen,
+    setIsReceberOpen,
+    receberTarget,
+    receberValor,
+    setReceberValor,
+    receberFormaPagamento,
+    setReceberFormaPagamento,
+    receberRecibo,
+    setReceberRecibo,
+    receberObservacao,
+    setReceberObservacao,
+    receberSaving,
+    isEditPaymentOpen,
+    editingPayment,
+    editPaymentAmount,
+    setEditPaymentAmount,
+    editPaymentMethod,
+    setEditPaymentMethod,
+    editReceiptType,
+    setEditReceiptType,
+    editReceivedAt,
+    setEditReceivedAt,
+    editPaymentNote,
+    setEditPaymentNote,
+    editPaymentSaving,
+    openReceberModal,
+    openEditPaymentModal,
+    closeEditPaymentModal,
+    handleEditPaymentConfirmar,
+    handleReceberConfirmar,
+  } = useFinancialPaymentActions({
+    reloadAll,
+    parseMoney,
+    labelFormaPagamento,
+  });
+
   const labelRecibo = (value: unknown) => {
     const v = String(value ?? "").trim().toLowerCase();
     if (!v || v === "nenhum") return "Sem recibo";
@@ -449,7 +286,7 @@ export default function FinanceiroPage() {
     }
 
     if (v === "simples") {
-      return "bg-[#fcfafb] text-[#5e2750] border border-[#d6c9d3]";
+      return "bg-[#f5eef3] text-[#5e2750] border border-[#e7dee5]";
     }
 
     return "bg-slate-50 text-slate-500 border border-slate-200";
@@ -581,7 +418,7 @@ export default function FinanceiroPage() {
 
     const recebidoHoje = pagamentos
       .filter((p) => {
-        const date = p.received_at ? new Date(p.received_at) : null;
+        const date = (p.received_at || p.created_at) ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(p.received_at || p.created_at || "") ? `${p.received_at || p.created_at}T12:00:00` : (p.received_at || p.created_at)!) : null;
         if (!date || Number.isNaN(date.getTime())) return false;
         return date.toDateString() === now.toDateString();
       })
@@ -589,7 +426,7 @@ export default function FinanceiroPage() {
 
     const recebidoMes = pagamentos
       .filter((p) => {
-        const date = p.received_at ? new Date(p.received_at) : null;
+        const date = (p.received_at || p.created_at) ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(p.received_at || p.created_at || "") ? `${p.received_at || p.created_at}T12:00:00` : (p.received_at || p.created_at)!) : null;
         if (!date || Number.isNaN(date.getTime())) return false;
         return (
           date.getFullYear() === now.getFullYear() &&
@@ -873,156 +710,6 @@ export default function FinanceiroPage() {
     return `https://wa.me/?text=${encodeURIComponent(message)}`;
   };
 
-  async function fetchPatients() {
-    const { data, error } = await supabaseNoSchemaCache
-      .from("patients")
-      .select("id, name")
-      .order("name", { ascending: true });
-
-    if (error) {
-      alert("Erro ao carregar pacientes: " + error.message);
-      return;
-    }
-
-    setPatients((data || []) as PatientOption[]);
-  }
-
-  async function fetchRegistros() {
-    const { data, error } = await supabaseNoSchemaCache
-      .from("financial_records")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .order("installment_number", { ascending: true });
-
-    if (error) {
-      alert("Erro ao carregar financeiro: " + error.message);
-      return;
-    }
-
-    const lista = (data || []) as FinancialRecord[];
-    setRegistros(lista);
-
-    const ids = lista.map((r) => r.id).filter(Boolean);
-
-    if (ids.length === 0) {
-      setPagamentos([]);
-      return;
-    }
-
-    const { data: pagamentosData, error: pagamentosError } = await supabaseNoSchemaCache
-      .from("payment_transactions")
-      .select("*")
-      .in("financial_record_id", ids)
-      .order("received_at", { ascending: false })
-      .order("created_at", { ascending: false });
-
-    if (pagamentosError) {
-      alert("Erro ao carregar pagamentos: " + pagamentosError.message);
-      return;
-    }
-
-    setPagamentos((pagamentosData || []) as PaymentTransaction[]);
-  }
-
-  async function fetchExpenses() {
-    const { data, error } = await supabaseNoSchemaCache
-      .from("expenses")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      console.warn("Erro ao carregar despesas:", error.message);
-      setExpenses([]);
-      return;
-    }
-
-    setExpenses((data || []) as Expense[]);
-  }
-
-  async function fetchSaldosPorPaciente() {
-    const [patientsRes, recordsRes] = await Promise.all([
-      supabaseNoSchemaCache.from("patients").select("id, name").order("name", { ascending: true }),
-      supabaseNoSchemaCache
-        .from("financial_records")
-        .select("patient_id, amount, paid_amount, status, due_date, created_at, paid_at, installment_number, installments"),
-    ]);
-
-    if (patientsRes.error || recordsRes.error) {
-      setSaldosPorPaciente([]);
-      return;
-    }
-
-    const patientNameMap = new Map<string, string>();
-    for (const p of patientsRes.data ?? []) {
-      patientNameMap.set(String((p as any).id), String((p as any).name ?? ""));
-    }
-
-    const grouped: Record<
-      string,
-      {
-        total: number;
-        paid: number;
-        balance: number;
-        overdueBalance: number;
-        dueTodayBalance: number;
-        futureBalance: number;
-      }
-    > = {};
-
-    for (const r of recordsRes.data ?? []) {
-      const record = r as any;
-      const patientId = String(record.patient_id ?? "");
-      if (!patientId) continue;
-
-      const analysis = getFinancialRecordAnalysis(record);
-
-      if (!grouped[patientId]) {
-        grouped[patientId] = {
-          total: 0,
-          paid: 0,
-          balance: 0,
-          overdueBalance: 0,
-          dueTodayBalance: 0,
-          futureBalance: 0,
-        };
-      }
-
-      grouped[patientId].total += analysis.total;
-      grouped[patientId].paid += analysis.paid;
-      grouped[patientId].balance += analysis.balance;
-      grouped[patientId].overdueBalance += analysis.overdueBalance;
-      grouped[patientId].dueTodayBalance += analysis.dueTodayBalance;
-      grouped[patientId].futureBalance += analysis.futureBalance;
-    }
-
-    const rows = Object.entries(grouped).map(([patient_id, values]) => ({
-      patient_id,
-      name: patientNameMap.get(patient_id) ?? patient_id,
-      total: Number(values.total.toFixed(2)),
-      paid: Number(values.paid.toFixed(2)),
-      balance: Number(values.balance.toFixed(2)),
-      overdueBalance: Number(values.overdueBalance.toFixed(2)),
-      dueTodayBalance: Number(values.dueTodayBalance.toFixed(2)),
-      futureBalance: Number(values.futureBalance.toFixed(2)),
-    }));
-
-    rows.sort((a, b) => b.overdueBalance - a.overdueBalance || b.balance - a.balance || a.name.localeCompare(b.name, "pt-BR"));
-    setSaldosPorPaciente(rows);
-  }
-
-  async function reloadAll() {
-    await Promise.all([
-      fetchPatients(),
-      fetchRegistros(),
-      fetchSaldosPorPaciente(),
-      fetchExpenses(),
-    ]);
-  }
-
-  useEffect(() => {
-    reloadAll();
-  }, []);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -1063,7 +750,7 @@ export default function FinanceiroPage() {
         amount: installmentAmount,
         paid_amount: 0,
         status: "pendente",
-        due_date: dueDate.toISOString().slice(0, 10),
+        due_date: toInputDate(dueDate),
         installment_number: index + 1,
         installments: installmentsNumeric,
       };
@@ -1117,209 +804,6 @@ export default function FinanceiroPage() {
     await reloadAll();
   }
 
-  function openReceberModal(record: FinancialRecord) {
-    const total = parseMoney(record.amount);
-    const paid = parseMoney(record.paid_amount);
-    const remaining = Math.max(0, total - paid);
-
-    setReceberTarget(record);
-    setReceberValor(remaining > 0 ? String(remaining.toFixed(2)) : "");
-    setReceberFormaPagamento(
-      labelFormaPagamento(record.payment_method) === "—"
-        ? "Pix"
-        : labelFormaPagamento(record.payment_method)
-    );
-    setReceberRecibo(String(record.receipt_type ?? "nenhum") || "nenhum");
-    setReceberObservacao("");
-    setIsReceberOpen(true);
-  }
-
-  function openEditPaymentModal(payment: PaymentTransaction) {
-    setEditingPayment(payment);
-    setEditPaymentAmount(String(parseMoney(payment.amount).toFixed(2)));
-    setEditPaymentMethod(
-      labelFormaPagamento(payment.payment_method) === "—"
-        ? "Pix"
-        : labelFormaPagamento(payment.payment_method)
-    );
-    setEditReceiptType(String(payment.receipt_type || "nenhum"));
-    setEditReceivedAt(
-      payment.received_at
-        ? String(payment.received_at).slice(0, 10)
-        : new Date().toISOString().slice(0, 10)
-    );
-    setEditPaymentNote(payment.note || "");
-    setIsEditPaymentOpen(true);
-  }
-
-  function closeEditPaymentModal() {
-    if (editPaymentSaving) return;
-
-    setIsEditPaymentOpen(false);
-    setEditingPayment(null);
-    setEditPaymentAmount("");
-    setEditPaymentMethod("Pix");
-    setEditReceiptType("nenhum");
-    setEditReceivedAt(new Date().toISOString().slice(0, 10));
-    setEditPaymentNote("");
-  }
-
-  async function recalculateFinancialRecordAfterPaymentEdit(financialRecordId: string) {
-    const { data: recordData, error: recordError } = await supabaseNoSchemaCache
-      .from("financial_records")
-      .select("*")
-      .eq("id", financialRecordId)
-      .single();
-
-    if (recordError) throw recordError;
-
-    const { data: txData, error: txError } = await supabaseNoSchemaCache
-      .from("payment_transactions")
-      .select("*")
-      .eq("financial_record_id", financialRecordId)
-      .order("received_at", { ascending: false })
-      .order("created_at", { ascending: false });
-
-    if (txError) throw txError;
-
-    const transactions = (txData || []) as PaymentTransaction[];
-    const totalPaid = transactions.reduce((acc, tx) => acc + parseMoney(tx.amount), 0);
-    const totalAmount = parseMoney((recordData as FinancialRecord).amount);
-
-    let newStatus = "pendente";
-    if (totalPaid <= 0) newStatus = "pendente";
-    else if (totalPaid < totalAmount) newStatus = "parcial";
-    else newStatus = "pago";
-
-    const latestPayment = transactions[0] || null;
-
-    const { error: updateRecordError } = await supabaseNoSchemaCache
-      .from("financial_records")
-      .update({
-        paid_amount: totalPaid,
-        status: newStatus,
-        payment_method: latestPayment?.payment_method || null,
-        receipt_type: latestPayment?.receipt_type || "nenhum",
-        paid_at: latestPayment?.received_at || null,
-      })
-      .eq("id", financialRecordId);
-
-    if (updateRecordError) throw updateRecordError;
-  }
-
-  async function handleEditPaymentConfirmar() {
-    if (!editingPayment) return;
-    if (editPaymentSaving) return;
-
-    const newAmount = parseFloat(String(editPaymentAmount).replace(",", "."));
-
-    if (isNaN(newAmount) || newAmount <= 0) {
-      alert("Informe um valor válido para o pagamento.");
-      return;
-    }
-
-    try {
-      setEditPaymentSaving(true);
-
-      const { error: updatePaymentError } = await supabaseNoSchemaCache
-        .from("payment_transactions")
-        .update({
-          amount: newAmount,
-          payment_method: editPaymentMethod,
-          receipt_type: editReceiptType,
-          note: editPaymentNote || null,
-          received_at: new Date(`${editReceivedAt}T12:00:00`).toISOString(),
-        })
-        .eq("id", editingPayment.id);
-
-      if (updatePaymentError) throw updatePaymentError;
-
-      await recalculateFinancialRecordAfterPaymentEdit(editingPayment.financial_record_id);
-
-      alert("Pagamento atualizado com sucesso.");
-      closeEditPaymentModal();
-      await reloadAll();
-    } catch (error: any) {
-      alert("Erro ao editar pagamento: " + (error?.message || "erro inesperado"));
-    } finally {
-      setEditPaymentSaving(false);
-    }
-  }
-
-  async function handleReceberConfirmar() {
-    const target = receberTarget;
-    if (!target?.id) return;
-    if (receberSaving) return;
-
-    const valorPagoAgora = parseFloat(String(receberValor).replace(",", "."));
-    if (isNaN(valorPagoAgora) || valorPagoAgora <= 0) {
-      alert("Informe um valor válido para receber.");
-      return;
-    }
-
-    const total = parseMoney(target.amount);
-    const pagoAtual = parseMoney(target.paid_amount);
-    const novoPago = pagoAtual + valorPagoAgora;
-
-    if (novoPago > total) {
-      alert("O valor recebido não pode ser maior que o saldo do débito.");
-      return;
-    }
-
-    let novoStatus = "pendente";
-    if (novoPago === 0) novoStatus = "pendente";
-    else if (novoPago < total) novoStatus = "parcial";
-    else novoStatus = "pago";
-
-    setReceberSaving(true);
-
-    try {
-      const { error: paymentInsertError } = await supabaseNoSchemaCache
-        .from("payment_transactions")
-        .insert([
-          {
-            financial_record_id: String(target.id),
-            patient_id: target.patient_id || null,
-            amount: valorPagoAgora,
-            payment_method: receberFormaPagamento,
-            receipt_type: receberRecibo,
-            note: receberObservacao || null,
-            received_at: new Date().toISOString(),
-          },
-        ]);
-
-      if (paymentInsertError) {
-        alert("Erro ao registrar pagamento: " + paymentInsertError.message);
-        return;
-      }
-
-      const { error: recordUpdateError } = await supabaseNoSchemaCache
-        .from("financial_records")
-        .update({
-          paid_amount: novoPago,
-          payment_method: receberFormaPagamento,
-          receipt_type: receberRecibo,
-          status: novoStatus,
-          paid_at: new Date().toISOString(),
-        })
-        .eq("id", String(target.id));
-
-      if (recordUpdateError) {
-        alert("Erro ao atualizar débito: " + recordUpdateError.message);
-        return;
-      }
-
-      setIsReceberOpen(false);
-      setReceberTarget(null);
-      setReceberValor("");
-      setReceberObservacao("");
-      await reloadAll();
-    } finally {
-      setReceberSaving(false);
-    }
-  }
-
-
   function exportFinanceiroExcel() {
     try {
       const rows = registrosFiltrados.map((record) => {
@@ -1369,7 +853,7 @@ export default function FinanceiroPage() {
       const link = document.createElement("a");
 
       link.href = url;
-      link.download = `financeiro-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      link.download = `financeiro-${toInputDate(new Date())}.xlsx`;
 
       document.body.appendChild(link);
       link.click();
@@ -1449,22 +933,22 @@ export default function FinanceiroPage() {
             <title>Relatório financeiro</title>
             <style>
               * { box-sizing: border-box; }
-              body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #172033; background: #f7f5f7; }
+              body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #5e2750; background: #f7ffff; }
               .page { max-width: 1100px; margin: 0 auto; padding: 28px; }
-              .hero { background: linear-gradient(135deg, #5e2750, #925577); color: white; border-radius: 26px; padding: 26px; margin-bottom: 18px; }
+              .hero { background: linear-gradient(135deg, #5e2750, #b58ba7); color: white; border-radius: 26px; padding: 26px; margin-bottom: 18px; }
               .hero h1 { margin: 0; font-size: 30px; }
               .hero p { margin: 8px 0 0; opacity: .92; }
               .meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 12px; opacity: .9; }
               .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
-              .card { background: white; border: 1px solid #e7dee5; border-radius: 18px; padding: 16px; }
-              .label { color: #64748b; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+              .card { background: white; border: 1px solid #f5eef3; border-radius: 18px; padding: 16px; }
+              .label { color: #5e2750; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
               .value { margin-top: 8px; color: #5e2750; font-size: 22px; font-weight: 900; }
               h2 { margin: 24px 0 10px; font-size: 18px; }
-              table { width: 100%; border-collapse: collapse; background: white; border-radius: 18px; overflow: hidden; border: 1px solid #e7dee5; }
-              th { background: #f2e8ef; text-align: left; font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: .08em; padding: 10px; }
-              td { border-top: 1px solid #f0eaf0; padding: 10px; font-size: 12px; vertical-align: top; }
+              table { width: 100%; border-collapse: collapse; background: white; border-radius: 18px; overflow: hidden; border: 1px solid #f5eef3; }
+              th { background: #f5eef3; text-align: left; font-size: 11px; color: #5e2750; text-transform: uppercase; letter-spacing: .08em; padding: 10px; }
+              td { border-top: 1px solid #f5eef3; padding: 10px; font-size: 12px; vertical-align: top; }
               .right { text-align: right; white-space: nowrap; }
-              .footer { margin-top: 26px; color: #64748b; font-size: 11px; text-align: center; }
+              .footer { margin-top: 26px; color: #5e2750; font-size: 11px; text-align: center; }
               @media print { body { background: white; } .page { padding: 0; max-width: none; } .hero, .card, table { break-inside: avoid; } }
             </style>
           </head>
@@ -1543,7 +1027,7 @@ export default function FinanceiroPage() {
   }
 
   return (
-    <div className="h-screen overflow-y-auto space-y-3 bg-gradient-to-br from-[#f7f5f7] via-[#f5f1f4] to-[#eee9ed] p-3 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="h-screen overflow-y-auto space-y-5 bg-gradient-to-br from-[#f7ffff] via-[#f4fbfb] to-[#f5eef3] p-4 pb-28 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <PremiumPageHeader
         title="Financeiro"
         eyebrow="Gestão financeira"
@@ -1554,7 +1038,7 @@ export default function FinanceiroPage() {
             <button
               type="button"
               onClick={reloadAll}
-              className="inline-flex h-7 items-center justify-center rounded-xl border border-white/25 bg-white/15 px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur-sm transition hover:bg-white/25"
+              className="inline-flex h-8 items-center justify-center rounded-xl border border-white/25 bg-white/15 px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur-sm transition hover:bg-white/25"
             >
               Atualizar
             </button>
@@ -1562,7 +1046,7 @@ export default function FinanceiroPage() {
             <button
               type="button"
               onClick={generateFinancialPdfReport}
-              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur-sm transition hover:bg-white/25"
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur-sm transition hover:bg-white/25"
             >
               <FileText size={14} />
               PDF
@@ -1571,7 +1055,7 @@ export default function FinanceiroPage() {
             <button
               type="button"
               onClick={exportFinanceiroExcel}
-              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white px-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#5e2750] shadow-sm transition hover:bg-[#fcfafb]"
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5e2750] shadow-sm transition hover:bg-[#fbffff]"
             >
               <Download size={14} />
               Excel
@@ -1581,11 +1065,11 @@ export default function FinanceiroPage() {
       />
 
 
-      <div className="rounded-2xl border border-[#e7dee5] bg-white/95 p-3 shadow-[0_8px_24px_rgba(94,39,80,0.05)] overflow-visible">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div className="rounded-3xl border border-[#f5eef3] bg-white/95 p-4 shadow-[0_8px_24px_rgba(35,157,154,0.06)] overflow-visible">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[13px] font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-slate-700">
                 Exibindo financeiro
               </span>
 
@@ -1593,11 +1077,11 @@ export default function FinanceiroPage() {
                 <button
                   type="button"
                   onClick={() => setPeriodoMenuOpen((prev) => !prev)}
-                  className="min-w-[230px] h-9 rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 text-left text-[13px] font-medium text-slate-700 flex items-center justify-between hover:bg-white transition"
+                  className="min-w-[250px] h-10 rounded-xl border border-[#f5eef3] bg-[#fbffff] px-4 text-left text-sm font-medium text-slate-700 flex items-center justify-between hover:bg-white transition"
                 >
                   <span>{labelPeriodoSelecionado()}</span>
                   <ChevronDown
-                    size={16}
+                    size={18}
                     className={`text-[#5e2750] transition ${
                       periodoMenuOpen ? "rotate-180" : ""
                     }`}
@@ -1605,7 +1089,7 @@ export default function FinanceiroPage() {
                 </button>
 
                 {periodoMenuOpen && (
-                  <div className="absolute left-0 top-11 z-50 w-[260px] max-h-[290px] overflow-y-auto rounded-xl border border-[#e7dee5] bg-white shadow-xl">
+                  <div className="absolute left-0 top-12 z-50 w-[280px] max-h-[310px] overflow-y-auto rounded-xl border border-[#f5eef3] bg-white shadow-xl">
                     {periodoOptions.map((option) => (
                       <button
                         key={option.value}
@@ -1614,9 +1098,9 @@ export default function FinanceiroPage() {
                           applyPeriodo(option.value);
                           setPeriodoMenuOpen(false);
                         }}
-                        className={`w-full px-3 py-2 text-left text-[12px] transition hover:bg-[#f7f5f7] ${
+                        className={`w-full px-4 py-2.5 text-left text-[13px] transition hover:bg-[#f5eef3] ${
                           periodoFiltro === option.value
-                            ? "bg-[#f2e8ef] text-[#5e2750] font-semibold"
+                            ? "bg-[#f5eef3] text-[#5e2750] font-semibold"
                             : "text-slate-700"
                         }`}
                       >
@@ -1632,7 +1116,7 @@ export default function FinanceiroPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2 xl:min-w-[420px]">
+            <div className="flex flex-col sm:flex-row gap-2 xl:min-w-[460px]">
               <Input
                 value={searchTerm}
                 onChange={(e) => {
@@ -1640,8 +1124,26 @@ export default function FinanceiroPage() {
                   if (smartFilter !== "todos") setSmartFilter("todos");
                 }}
                 placeholder="Busque por paciente, procedimento, status ou valor..."
-                className="h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
+                className="h-10 rounded-xl border-[#f5eef3] bg-[#fbffff]"
               />
+
+              <Button
+                type="button"
+                onClick={generateFinancialPdfReport}
+                className="h-10 rounded-xl bg-slate-700 px-4 text-[13px] font-semibold text-white hover:bg-slate-800"
+              >
+                <FileText size={16} className="mr-2" />
+                Relatório PDF
+              </Button>
+
+              <Button
+                type="button"
+                onClick={exportFinanceiroExcel}
+                className="h-10 rounded-xl bg-[#5e2750] px-4 text-[13px] font-semibold text-white hover:bg-[#5e2750]"
+              >
+                <Download size={16} className="mr-2" />
+                Exportar Excel
+              </Button>
 
               {(searchTerm || smartFilter !== "todos") && (
                 <Button
@@ -1651,7 +1153,7 @@ export default function FinanceiroPage() {
                     setSearchTerm("");
                     setSmartFilter("todos");
                   }}
-                  className="h-9 rounded-xl border-[#e7dee5] text-[12px]"
+                  className="h-10 rounded-xl border-[#f5eef3]"
                 >
                   Limpar
                 </Button>
@@ -1660,7 +1162,7 @@ export default function FinanceiroPage() {
           </div>
 
           {smartFilter !== "todos" && (
-            <div className="rounded-xl border border-[#d6c9d3] bg-[#f7f5f7] px-3 py-2 text-[12px] font-bold text-[#5e2750]">
+            <div className="rounded-2xl border border-[#b58ba7] bg-[#f5eef3] px-4 py-3 text-sm font-bold text-[#5e2750]">
               Filtro inteligente ativo: {smartFilter === "atrasados" ? "débitos atrasados" : smartFilter === "cobranca" ? "cobranças prioritárias" : "recibos para emitir"}
             </div>
           )}
@@ -1675,7 +1177,7 @@ export default function FinanceiroPage() {
                   type="date"
                   value={dataInicio}
                   onChange={(e) => setDataInicio(e.target.value)}
-                  className="mt-1 h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
+                  className="mt-1 h-10 rounded-xl border-[#f5eef3] bg-[#fbffff]"
                 />
               </div>
 
@@ -1687,7 +1189,7 @@ export default function FinanceiroPage() {
                   type="date"
                   value={dataFim}
                   onChange={(e) => setDataFim(e.target.value)}
-                  className="mt-1 h-9 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-[13px]"
+                  className="mt-1 h-10 rounded-xl border-[#f5eef3] bg-[#fbffff]"
                 />
               </div>
             </div>
@@ -1743,15 +1245,15 @@ export default function FinanceiroPage() {
         }}
       />
 
-      <div className="rounded-2xl border border-[#e7dee5] bg-white/95 p-3 shadow-[0_8px_24px_rgba(94,39,80,0.05)]">
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-amber-50 p-2.5 text-amber-600">
+      <div className="rounded-3xl border border-[#f5eef3] bg-white/95 p-4 shadow-[0_8px_24px_rgba(35,157,154,0.06)]">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="rounded-2xl bg-amber-50 p-3 text-amber-600">
               <MessageCircle size={24} />
             </div>
 
             <div>
-              <h2 className="text-[16px] font-semibold text-slate-800 tracking-[-0.01em]">
+              <h2 className="text-[18px] font-semibold text-slate-800 tracking-[-0.01em]">
                 Cobrança inteligente
               </h2>
               <p className="mt-1 text-[13px] text-slate-500">
@@ -1776,7 +1278,7 @@ export default function FinanceiroPage() {
               href={buildChargeAllWhatsappHref()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1fb36e] px-4 py-2.5 text-[12px] font-semibold text-white shadow-sm hover:bg-[#18975d]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1fb36e] px-5 py-3 text-[13px] font-semibold text-white shadow-sm hover:bg-[#18975d]"
             >
               <MessageCircle size={18} />
               Gerar lista no WhatsApp
@@ -1785,7 +1287,7 @@ export default function FinanceiroPage() {
             <button
               type="button"
               disabled
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 py-2.5 text-[12px] font-semibold text-slate-400"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-5 py-3 text-[13px] font-semibold text-slate-400"
             >
               Nenhuma cobrança pendente
             </button>
@@ -1825,81 +1327,81 @@ export default function FinanceiroPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
-        <div className="rounded-2xl border border-[#e7dee5] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div className="rounded-3xl border border-[#f5eef3] bg-white/95 px-5 py-4 shadow-sm ring-1 ring-white/60">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-[#f5eef3] p-3 text-[#5e2750]">
               <Wallet size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Total lançado
               </p>
-              <p className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
+              <p className="text-[17px] font-semibold text-slate-800 tracking-[-0.01em]">
                 {formatCurrency(summary.totalLancado)}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-emerald-100 bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-emerald-50 p-2.5 text-emerald-600">
+        <div className="rounded-3xl border border-emerald-100 bg-white/95 px-5 py-4 shadow-sm ring-1 ring-white/60">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
               <TrendingUp size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Recebido no período
               </p>
-              <p className="text-[15px] font-semibold text-emerald-600">
+              <p className="text-lg font-semibold text-emerald-600">
                 {formatCurrency(summary.totalRecebido)}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-amber-100 bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-amber-50 p-2.5 text-amber-600">
+        <div className="rounded-3xl border border-amber-100 bg-white/95 px-5 py-4 shadow-sm ring-1 ring-white/60">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-amber-50 p-3 text-amber-600">
               <DollarSign size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 A receber
               </p>
-              <p className="text-[15px] font-semibold text-amber-600">
+              <p className="text-lg font-semibold text-amber-600">
                 {formatCurrency(summary.totalAReceber)}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-rose-100 bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-rose-50 p-2.5 text-rose-700">
+        <div className="rounded-3xl border border-rose-100 bg-white/95 px-5 py-4 shadow-sm ring-1 ring-white/60">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-rose-50 p-3 text-rose-700">
               <Trash2 size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Despesas pagas
               </p>
-              <p className="text-[15px] font-semibold text-rose-700">
+              <p className="text-lg font-semibold text-rose-700">
                 {formatCurrency(summary.despesasPagas)}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e7dee5] bg-white/95 px-4 py-3 shadow-sm ring-1 ring-white/60">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
+        <div className="rounded-3xl border border-sky-100 bg-white/95 px-5 py-4 shadow-sm ring-1 ring-white/60">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-sky-50 p-3 text-sky-700">
               <PlusCircle size={20} />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Saldo real
               </p>
-              <p className="text-[15px] font-semibold text-[#5e2750]">
+              <p className="text-lg font-semibold text-sky-700">
                 {formatCurrency(summary.saldo)}
               </p>
             </div>
@@ -1907,15 +1409,15 @@ export default function FinanceiroPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
+      <div className="rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
         <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-[#f2e8ef] p-2.5 text-[#5e2750]">
+          <div className="flex items-start gap-4">
+            <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
               <TrendingUp size={24} />
             </div>
 
             <div>
-              <h2 className="text-[16px] font-semibold text-slate-800 tracking-[-0.01em]">
+              <h2 className="text-[18px] font-semibold text-slate-800 tracking-[-0.01em]">
                 Previsão de caixa e DRE simplificado
               </h2>
               <p className="mt-1 text-[13px] text-slate-500">
@@ -1937,20 +1439,20 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-3">
-          <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
-            <div className="mb-3 flex items-center gap-2 text-[#772953]">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+          <div className="rounded-3xl border border-[#f5eef3] bg-white p-5">
+            <div className="mb-3 flex items-center gap-2 text-emerald-600">
               <CalendarDays size={18} />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <p className="text-[11px] font-semibold uppercase tracking-widest">
                 Próximos 30 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-[#772953]">
+            <p className="text-2xl font-semibold text-emerald-600">
               {formatCurrency(financialPrediction.net30)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-[#772953]">
+            <div className="mt-3 space-y-2 text-xs font-bold text-emerald-600">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable30)}</span>
@@ -1962,15 +1464,15 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
+          <div className="rounded-3xl border border-[#f2e8ef] bg-[#f5eef3] p-5">
             <div className="mb-3 flex items-center gap-2 text-[#5e2750]">
               <CalendarDays size={18} />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <p className="text-[11px] font-semibold uppercase tracking-widest">
                 Próximos 60 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-[#5e2750]">
+            <p className="text-2xl font-semibold text-[#5e2750]">
               {formatCurrency(financialPrediction.net60)}
             </p>
 
@@ -1986,19 +1488,19 @@ export default function FinanceiroPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#d6c9d3] bg-[#eadde9] p-3">
-            <div className="mb-3 flex items-center gap-2 text-[#2c001e]">
+          <div className="rounded-3xl border border-blue-100 bg-blue-50 p-5">
+            <div className="mb-3 flex items-center gap-2 text-blue-700">
               <CalendarDays size={18} />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <p className="text-[11px] font-semibold uppercase tracking-widest">
                 Próximos 90 dias
               </p>
             </div>
 
-            <p className="text-xl font-semibold text-[#2c001e]">
+            <p className="text-2xl font-semibold text-blue-700">
               {formatCurrency(financialPrediction.net90)}
             </p>
 
-            <div className="mt-3 space-y-2 text-xs font-bold text-[#2c001e]">
+            <div className="mt-3 space-y-2 text-xs font-bold text-blue-700">
               <div className="flex justify-between gap-3">
                 <span>A receber</span>
                 <span>{formatCurrency(financialPrediction.receivable90)}</span>
@@ -2011,31 +1513,31 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-4">
-          <div className="rounded-2xl bg-slate-50 p-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div className="rounded-2xl bg-slate-50 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
               Receita do mês
             </p>
-            <p className="mt-2 text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
+            <p className="mt-2 text-[17px] font-semibold text-slate-800 tracking-[-0.01em]">
               {formatCurrency(financialPrediction.receivedThisMonth)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 p-3">
+          <div className="rounded-2xl bg-slate-50 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
               Despesas pagas
             </p>
-            <p className="mt-2 text-[15px] font-semibold text-rose-700">
+            <p className="mt-2 text-lg font-semibold text-rose-700">
               {formatCurrency(financialPrediction.paidExpensesThisMonth)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 p-3">
+          <div className="rounded-2xl bg-slate-50 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
               Lucro operacional
             </p>
             <p
-              className={`mt-2 text-[15px] font-semibold ${
+              className={`mt-2 text-lg font-semibold ${
                 financialPrediction.grossProfit >= 0
                   ? "text-emerald-600"
                   : "text-rose-700"
@@ -2045,12 +1547,12 @@ export default function FinanceiroPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 p-3">
+          <div className="rounded-2xl bg-slate-50 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
               Margem estimada
             </p>
             <p
-              className={`mt-2 text-[15px] font-semibold ${
+              className={`mt-2 text-lg font-semibold ${
                 financialPrediction.margin >= 20
                   ? "text-emerald-600"
                   : financialPrediction.margin >= 0
@@ -2063,7 +1565,7 @@ export default function FinanceiroPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-3">
+        <div className="mt-4 rounded-2xl border border-[#f5eef3] bg-[#fbffff] p-4">
           <div className="flex items-start gap-3">
             <Info size={18} className="mt-0.5 text-[#5e2750]" />
             <p className="text-sm leading-6 text-slate-600">
@@ -2074,10 +1576,10 @@ export default function FinanceiroPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
+      <div className="rounded-3xl border border-[#f5eef3] bg-white p-5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
+            <h2 className="text-[17px] font-semibold text-slate-800 tracking-[-0.01em]">
               Despesas da clínica
             </h2>
             <p className="text-[13px] text-slate-500">
@@ -2091,7 +1593,7 @@ export default function FinanceiroPage() {
         </div>
 
         {despesasFiltradas.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-3 text-[13px] text-slate-500">
+          <div className="rounded-2xl border border-dashed border-[#f5eef3] bg-[#fbffff] p-5 text-[13px] text-slate-500">
             Nenhuma despesa encontrada neste período.
           </div>
         ) : (
@@ -2099,7 +1601,7 @@ export default function FinanceiroPage() {
             {despesasFiltradas.slice(0, 6).map((expense) => (
               <div
                 key={expense.id}
-                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3"
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 rounded-2xl border border-[#f5eef3] bg-[#fbffff] p-3"
               >
                 <div>
                   <div className="font-bold text-slate-800">
@@ -2130,284 +1632,30 @@ export default function FinanceiroPage() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
-              Dashboard inteligente
-            </h2>
-            <p className="text-[13px] text-slate-500">
-              Indicadores rápidos para acompanhar a saúde financeira da clínica.
-            </p>
-          </div>
+      <FinancialIntelligentDashboard
+        recebidoHoje={formatCurrency(intelligentSummary.recebidoHoje)}
+        recebidoMes={formatCurrency(intelligentSummary.recebidoMes)}
+        totalEmAberto={formatCurrency(intelligentSummary.totalEmAberto)}
+        taxaInadimplencia={`${intelligentSummary.taxaInadimplencia.toFixed(1)}%`}
+        ticketMedio={formatCurrency(intelligentSummary.ticketMedio)}
+        recibosPendentes={intelligentSummary.recibosPendentes}
+      />
 
-          <div className="text-xs font-semibold text-[#5e2750] bg-[#f2e8ef] px-3 py-2 rounded-xl">
-            Atualizado em tempo real
-          </div>
-        </div>
+      <FinancialOverviewCards
+        paymentMethods={paymentMethodSummary}
+        topOpenBalances={topOpenBalances}
+        receiptSummary={receiptSummary}
+      />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
-          <div className="rounded-2xl border border-[#e7dee5] bg-white/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-600">
-              Hoje
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-emerald-600">
-              {formatCurrency(intelligentSummary.recebidoHoje)}
-            </p>
-          </div>
+      <PatientsToChargeCard
+        patients={patientsToCharge}
+        chargeAllWhatsappHref={buildChargeAllWhatsappHref()}
+        formatCurrency={formatCurrency}
+        onReceive={openReceberModal}
+      />
 
-          <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-700">
-              Este mês
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-sky-700">
-              {formatCurrency(intelligentSummary.recebidoMes)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-amber-100 bg-amber-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-600">
-              Em aberto
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-amber-600">
-              {formatCurrency(intelligentSummary.totalEmAberto)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-rose-100 bg-rose-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-700">
-              Inadimplência
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-rose-700">
-              {intelligentSummary.taxaInadimplencia.toFixed(1)}%
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-purple-600">
-              Ticket médio
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-purple-600">
-              {formatCurrency(intelligentSummary.ticketMedio)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
-              Recibos
-            </p>
-            <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
-              {intelligentSummary.recibosPendentes}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
-        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
-          <div className="mb-4">
-            <h2 className="text-base font-semibold text-slate-800">
-              Formas de pagamento
-            </h2>
-            <p className="text-[13px] text-slate-500">
-              Recebimentos do período selecionado.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {paymentMethodSummary.length === 0 && (
-              <p className="text-sm text-slate-400">
-                Nenhum pagamento no período.
-              </p>
-            )}
-
-            {paymentMethodSummary.map((item) => (
-              <div key={item.label} className="space-y-1">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-slate-700">
-                    {item.label}
-                  </span>
-                  <span className="font-semibold text-[#5e2750]">
-                    {formatCurrency(item.total)}
-                  </span>
-                </div>
-
-                <div className="h-2 rounded-full bg-[#f2e8ef] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[#5e2750]"
-                    style={{ width: `${item.percent}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
-          <div className="mb-4">
-            <h2 className="text-base font-semibold text-slate-800">
-              Maiores saldos vencidos
-            </h2>
-            <p className="text-[13px] text-slate-500">
-              Pacientes com maior valor realmente vencido.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            {topOpenBalances.length === 0 && (
-              <p className="text-sm text-slate-400">
-                Nenhum saldo vencido.
-              </p>
-            )}
-
-            {topOpenBalances.map((item) => (
-              <div
-                key={item.patient_id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#f0eaf0] bg-[#fcfafb] px-3 py-2"
-              >
-                <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-slate-800">
-                    {item.name}
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    Pago: {formatCurrency(item.paid)}
-                  </div>
-                </div>
-
-                <div className="text-[13px] font-semibold text-amber-600 whitespace-nowrap">
-                  {formatCurrency(item.overdueBalance)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm xl:col-span-1">
-          <div className="mb-4">
-            <h2 className="text-base font-semibold text-slate-800">
-              Controle de recibos
-            </h2>
-            <p className="text-[13px] text-slate-500">
-              Visão rápida dos recibos solicitados.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-[#f2e8ef] bg-[#fcfafb]/50 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5e2750]">
-                Simples
-              </p>
-              <p className="mt-2 text-[15px] font-semibold text-[#5e2750]">
-                {receiptSummary.simples}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-purple-600">
-                IR
-              </p>
-              <p className="mt-2 text-[15px] font-semibold text-purple-600">
-                {receiptSummary.impostoRenda}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 rounded-2xl border border-[#f0eaf0] bg-[#fcfafb] p-3 text-[13px] text-slate-600">
-            Dica: os lançamentos com recibo ficam destacados no histórico financeiro.
-          </div>
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-[#e7dee5] bg-white p-3 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-[15px] font-semibold text-slate-800 tracking-[-0.01em]">
-              Pacientes para cobrar
-            </h2>
-            <p className="text-[13px] text-slate-500">
-              Lista automática baseada apenas em parcelas vencidas com saldo pendente. Parcelas futuras não entram aqui.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-xl bg-red-50 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-red-600 border border-red-100">
-              {patientsToCharge.filter((item) => item.visualStatus === "em_atraso").length} em atraso
-            </span>
-
-            {patientsToCharge.length > 0 && (
-              <a
-                href={buildChargeAllWhatsappHref()}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl bg-[#1fb36e] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm hover:bg-[#199c5f]"
-              >
-                Cobrar todos
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-          {patientsToCharge.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#e7dee5] bg-[#fcfafb] p-6 text-center text-sm text-slate-400 xl:col-span-2">
-              Nenhum paciente com parcela vencida em aberto.
-            </div>
-          )}
-
-          {patientsToCharge.map((item) => (
-            <div
-              key={item.record.id}
-              className={`rounded-2xl border p-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 ${
-                item.visualStatus === "em_atraso"
-                  ? "border-red-100 bg-white/60"
-                  : "border-[#e7dee5] bg-[#fcfafb]"
-              }`}
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[13px] font-semibold text-slate-800 truncate">
-                    {item.patientName}
-                  </h3>
-
-                  <span
-                    className={`inline-flex rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] ${statusBadgeClass(
-                      item.visualStatus
-                    )}`}
-                  >
-                    {item.visualStatus === "em_atraso" ? "Em atraso" : "Pendente"}
-                  </span>
-                </div>
-
-                <p className="mt-1 text-[11px] text-slate-500 truncate">
-                  {item.record.description || "Débito financeiro"}
-                </p>
-
-                <p className="mt-1 text-[11px] text-slate-500">
-                  Vencido há {item.daysOpen} dia(s)
-                </p>
-              </div>
-
-              <div className="flex flex-col md:items-end gap-2">
-                <div className="text-base font-semibold text-[#5e2750]">
-                  {formatCurrency(item.overdueBalance)}
-                </div>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-8 rounded-lg border-[#d6c9d3] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f7f5f7]"
-                  onClick={() => openReceberModal(item.record)}
-                >
-                  Receber
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <Card className="overflow-hidden border border-[#e7dee5] shadow-sm">
-        <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
+      <Card className="overflow-hidden border border-[#f5eef3] shadow-sm">
+        <CardHeader className="border-b border-[#f5eef3] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-5 px-6">
           <div>
             <CardTitle className="text-base font-semibold tracking-tight text-[#5e2750]">
               Saldo devedor por paciente
@@ -2420,27 +1668,27 @@ export default function FinanceiroPage() {
 
         <CardContent className="p-0 max-h-[280px] overflow-y-auto">
           <Table>
-            <TableHeader className="bg-gradient-to-r from-[#f7f5f7] to-[#f2e8ef]">
-              <TableRow className="h-8 border-none hover:bg-transparent">
-                <TableHead className="px-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Paciente</TableHead>
-                <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Total</TableHead>
-                <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Já pagou</TableHead>
-                <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Vencido</TableHead>
-                <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">A vencer</TableHead>
-                <TableHead className="px-4 text-right text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Falta pagar</TableHead>
+            <TableHeader className="bg-gradient-to-r from-[#f7ffff] to-[#f5eef3]">
+              <TableRow className="h-10 border-none hover:bg-transparent">
+                <TableHead className="px-6 text-[11px] font-semibold uppercase tracking-widest text-slate-400">Paciente</TableHead>
+                <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Total</TableHead>
+                <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Já pagou</TableHead>
+                <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Vencido</TableHead>
+                <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">A vencer</TableHead>
+                <TableHead className="px-6 text-right text-[11px] font-semibold uppercase tracking-widest text-slate-400">Falta pagar</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {saldosPorPaciente.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-6 text-center text-[13px] font-bold text-slate-400">
+                  <TableCell colSpan={6} className="py-8 text-center text-sm font-bold text-slate-400">
                     Nenhum saldo encontrado
                   </TableCell>
                 </TableRow>
               ) : (
                 saldosPorPaciente.map((r) => (
-                  <TableRow key={r.patient_id} className="h-10 border-[#f0eaf0] hover:bg-[#fcfafb]">
-                    <TableCell className="px-4 py-1.5 text-sm font-semibold text-slate-800">
+                  <TableRow key={r.patient_id} className="h-10 border-[#f5eef3] hover:bg-[#fbffff]">
+                    <TableCell className="px-6 py-2 text-sm font-semibold text-slate-800">
                       {r.name || r.patient_id}
                     </TableCell>
                     <TableCell className="text-sm font-semibold text-slate-700">
@@ -2455,7 +1703,7 @@ export default function FinanceiroPage() {
                     <TableCell className="text-sm font-semibold text-[#5e2750]">
                       {formatCurrency(r.futureBalance + r.dueTodayBalance)}
                     </TableCell>
-                    <TableCell className="px-4 text-right text-sm font-semibold text-[#5e2750]">
+                    <TableCell className="px-6 text-right text-sm font-semibold text-[#5e2750]">
                       {formatCurrency(r.balance)}
                     </TableCell>
                   </TableRow>
@@ -2466,14 +1714,14 @@ export default function FinanceiroPage() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <Card className="overflow-hidden border border-[#e7dee5] shadow-sm">
-          <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="overflow-hidden border border-[#f5eef3] shadow-sm">
+          <CardHeader className="border-b border-[#f5eef3] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-6 px-6">
             <CardTitle className="flex items-center gap-3 text-[#5e2750]">
-              <div className="rounded-2xl bg-gradient-to-br from-[#f2e8ef] to-[#d6c9d3] p-2.5">
+              <div className="rounded-2xl bg-gradient-to-br from-[#f5eef3] to-[#f5eef3] p-2.5">
                 <PlusCircle className="h-5 w-5" />
               </div>
-              <span className="text-[15px] font-semibold tracking-tight">Lançamento</span>
+              <span className="text-lg font-semibold tracking-tight">Lançamento</span>
             </CardTitle>
             <CardDescription className="mt-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
               Novo débito financeiro
@@ -2487,7 +1735,7 @@ export default function FinanceiroPage() {
                   Paciente
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none transition-all focus:border-[#b48ca8] focus:bg-white"
+                  className="flex h-10 w-full rounded-xl border border-[#f5eef3] bg-[#fbffff] px-3 py-2 text-sm font-medium text-slate-700 outline-none transition-all focus:border-[#b58ba7] focus:bg-white"
                   value={formData.patient_id}
                   onChange={(e) => setFormData({ ...formData, patient_id: e.target.value })}
                   required
@@ -2507,21 +1755,21 @@ export default function FinanceiroPage() {
                 </label>
                 <Input
                   required
-                  className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] text-sm transition-all focus:bg-white"
+                  className="h-10 rounded-xl border-[#f5eef3] bg-[#fbffff] text-sm transition-all focus:bg-white"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Ex: Orçamento aprovado"
                 />
               </div>
 
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     Valor
                   </label>
                   <Input
                     required
-                    className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] font-semibold text-[#5e2750] transition-all focus:bg-white"
+                    className="h-10 rounded-xl border-[#f5eef3] bg-[#fbffff] font-semibold text-[#5e2750] transition-all focus:bg-white"
                     value={formData.amount}
                     onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                     placeholder="0,00"
@@ -2535,7 +1783,7 @@ export default function FinanceiroPage() {
                   <Input
                     type="number"
                     min="1"
-                    className="h-10 rounded-xl border-[#e7dee5] bg-[#fcfafb] transition-all focus:bg-white"
+                    className="h-10 rounded-xl border-[#f5eef3] bg-[#fbffff] transition-all focus:bg-white"
                     value={formData.installments}
                     onChange={(e) => setFormData({ ...formData, installments: e.target.value })}
                   />
@@ -2544,7 +1792,7 @@ export default function FinanceiroPage() {
 
               <Button
                 type="submit"
-                className="mt-2 h-10 w-full rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-sm hover:from-[#5e2750] hover:to-[#925577]"
+                className="mt-2 h-10 w-full rounded-xl bg-gradient-to-r from-[#5e2750] via-[#5e2750] to-[#b58ba7] text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow-sm hover:from-[#5e2750] hover:to-[#b58ba7]"
                 disabled={loading}
               >
                 {loading ? "Salvando..." : "Confirmar lançamento"}
@@ -2553,10 +1801,10 @@ export default function FinanceiroPage() {
           </CardContent>
         </Card>
 
-        <Card ref={resultadosRef} className="lg:col-span-2 overflow-hidden border border-[#e7dee5] shadow-sm ring-1 ring-white/60 scroll-mt-6">
-          <CardHeader className="border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7] py-3 px-5">
+        <Card ref={resultadosRef} className="lg:col-span-2 overflow-hidden border border-[#f5eef3] shadow-sm ring-1 ring-white/60 scroll-mt-6">
+          <CardHeader className="border-b border-[#f5eef3] bg-gradient-to-r from-[#fbffff] to-[#f4fcfc] py-6 px-6">
             <div>
-              <CardTitle className="text-[15px] font-semibold tracking-tight text-[#5e2750]">
+              <CardTitle className="text-lg font-semibold tracking-tight text-[#5e2750]">
                 Histórico financeiro
               </CardTitle>
               <CardDescription className="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -2567,27 +1815,27 @@ export default function FinanceiroPage() {
 
           <CardContent className="p-0">
             <Table>
-              <TableHeader className="bg-gradient-to-r from-[#f7f5f7] to-[#f2e8ef]">
-                <TableRow className="h-8 border-none hover:bg-transparent">
-                  <TableHead className="px-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Data</TableHead>
-                  <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Paciente</TableHead>
-                  <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Lançamento</TableHead>
-                  <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Pagamento</TableHead>
-                  <TableHead className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Status</TableHead>
-                  <TableHead className="text-right text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Valor</TableHead>
-                  <TableHead className="px-4 text-right text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Ações</TableHead>
+              <TableHeader className="bg-gradient-to-r from-[#f7ffff] to-[#f5eef3]">
+                <TableRow className="h-10 border-none hover:bg-transparent">
+                  <TableHead className="px-6 text-[11px] font-semibold uppercase tracking-widest text-slate-400">Data</TableHead>
+                  <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Paciente</TableHead>
+                  <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Lançamento</TableHead>
+                  <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Pagamento</TableHead>
+                  <TableHead className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Status</TableHead>
+                  <TableHead className="text-right text-[11px] font-semibold uppercase tracking-widest text-slate-400">Valor</TableHead>
+                  <TableHead className="px-6 text-right text-[11px] font-semibold uppercase tracking-widest text-slate-400">Ações</TableHead>
                 </TableRow>
               </TableHeader>
 
               <TableBody>
                 {registrosFiltrados.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="py-10 text-center">
-                      <div className="flex flex-col items-center gap-3 text-slate-300">
-                        <div className="rounded-full bg-[#f7f5f7] p-3">
+                    <TableCell colSpan={7} className="py-16 text-center">
+                      <div className="flex flex-col items-center gap-4 text-slate-300">
+                        <div className="rounded-full bg-[#f3fbfb] p-5">
                           <DollarSign className="h-10 w-10 opacity-20" />
                         </div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
                           Nenhum lançamento encontrado no período
                         </p>
                       </div>
@@ -2602,9 +1850,9 @@ export default function FinanceiroPage() {
                     return (
                       <TableRow
                         key={t.id}
-                        className={`group h-12 border-[#f0eaf0] transition-all ${rowStatusAccentClass(t)}`}
+                        className={`group h-12 border-[#f5eef3] transition-all ${rowStatusAccentClass(t)}`}
                       >
-                        <TableCell className="px-4 py-1.5 text-sm font-medium text-slate-700">
+                        <TableCell className="px-6 py-2 text-sm font-medium text-slate-700">
                           <div className="font-bold text-slate-700">
                             {getFinancialDueDate(t) ? new Date(`${String(getFinancialDueDate(t)).slice(0, 10)}T12:00:00`).toLocaleDateString("pt-BR") : "-"}
                           </div>
@@ -2614,7 +1862,7 @@ export default function FinanceiroPage() {
                             </div>
                           )}
                           {getFinancialRecordAnalysis(t).futureBalance > 0 && getFinancialRecordAnalysis(t).overdueBalance <= 0 && (
-                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750]">
+                            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#772953]">
                               A vencer
                             </div>
                           )}
@@ -2686,13 +1934,13 @@ export default function FinanceiroPage() {
                           )}
                         </TableCell>
 
-                        <TableCell className="px-4 text-right">
+                        <TableCell className="px-6 text-right">
                           <div className="flex items-center justify-end gap-2">
                             {balance > 0 && (
                               <Button
                                 type="button"
                                 variant="outline"
-                                className="h-7 rounded-lg border-[#d6c9d3] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f7f5f7]"
+                                className="h-7 rounded-lg border-[#b58ba7] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f5eef3]"
                                 onClick={() => openReceberModal(t)}
                               >
                                 Receber
@@ -2702,7 +1950,7 @@ export default function FinanceiroPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-7 w-7 rounded-xl text-[#5e2750] hover:bg-[#f7f5f7]"
+                              className="h-7 w-7 rounded-xl text-[#5e2750] hover:bg-[#f5eef3]"
                               onClick={() => handleDeleteTransacao(String(t.id))}
                               aria-label="Excluir lançamento"
                             >
@@ -2720,374 +1968,55 @@ export default function FinanceiroPage() {
         </Card>
       </div>
 
-      {detailRecord && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm">
-          <Card className="w-full max-w-xl overflow-hidden border border-[#e7dee5] shadow-xl">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
-              <div>
-                <CardTitle className="text-[#5e2750]">Detalhes do débito</CardTitle>
-                <CardDescription>Informações completas do lançamento.</CardDescription>
-              </div>
+      <FinancialRecordDetailsModal
+        record={detailRecord}
+        transactions={detailRecord ? transactionsByRecord[detailRecord.id] || [] : []}
+        onClose={() => setDetailRecord(null)}
+        onEditPayment={openEditPaymentModal}
+        parseMoney={parseMoney}
+        formatCurrency={formatCurrency}
+        labelStatus={labelStatus}
+        labelPaymentMethod={labelFormaPagamento}
+        labelReceipt={labelRecibo}
+      />
 
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => setDetailRecord(null)}
-                className="rounded-full hover:bg-[#f2e8ef]"
-              >
-                <X size={20} />
-              </Button>
-            </CardHeader>
+      <ReceivePaymentModal
+        open={isReceberOpen}
+        target={receberTarget}
+        value={receberValor}
+        onValueChange={setReceberValor}
+        paymentMethod={receberFormaPagamento}
+        onPaymentMethodChange={setReceberFormaPagamento}
+        receiptType={receberRecibo}
+        onReceiptTypeChange={setReceberRecibo}
+        note={receberObservacao}
+        onNoteChange={setReceberObservacao}
+        saving={receberSaving}
+        onClose={() => setIsReceberOpen(false)}
+        onConfirm={handleReceberConfirmar}
+        parseMoney={parseMoney}
+        formatCurrency={formatCurrency}
+      />
 
-            <CardContent className="space-y-4 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3 text-sm">
-                <div>
-                  <span className="font-semibold text-slate-700">Descrição:</span>{" "}
-                  <span className="text-slate-600">{detailRecord.description || "-"}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Valor:</span>{" "}
-                  <span className="text-slate-600">{formatCurrency(detailRecord.amount)}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Já pago:</span>{" "}
-                  <span className="text-slate-600">{formatCurrency(detailRecord.paid_amount)}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Falta pagar:</span>{" "}
-                  <span className="text-slate-600">
-                    {formatCurrency(
-                      Math.max(
-                        0,
-                        parseMoney(detailRecord.amount) - parseMoney(detailRecord.paid_amount)
-                      )
-                    )}
-                  </span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Status:</span>{" "}
-                  <span className="text-slate-600">{labelStatus(detailRecord.status)}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Parcela:</span>{" "}
-                  <span className="text-slate-600">
-                    {detailRecord.installment_number || 1}/{detailRecord.installments || 1}
-                  </span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Forma de pagamento:</span>{" "}
-                  <span className="text-slate-600">{labelFormaPagamento(detailRecord.payment_method)}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">Recibo:</span>{" "}
-                  <span className="text-slate-600">{labelRecibo(detailRecord.receipt_type)}</span>
-                </div>
-              </div>
-
-              {(transactionsByRecord[detailRecord.id] || []).length > 0 && (
-                <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-[#5e2750]">Histórico de pagamentos</h3>
-                  <div className="space-y-2">
-                    {(transactionsByRecord[detailRecord.id] || []).map((tx) => (
-                      <div
-                        key={tx.id}
-                        className="rounded-xl border border-[#f2e8ef] bg-[#fcfafb] px-3 py-2 text-sm"
-                      >
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                          <div className="text-slate-700">
-                            <strong>{formatCurrency(Number(tx.amount || 0))}</strong> em{" "}
-                            {tx.received_at
-                              ? new Date(tx.received_at).toLocaleDateString("pt-BR")
-                              : "-"}
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-slate-500">
-                              {labelFormaPagamento(tx.payment_method)} • {labelRecibo(tx.receipt_type)}
-                            </span>
-
-                            <button
-                              type="button"
-                              onClick={() => openEditPaymentModal(tx)}
-                              className="rounded-lg border border-[#e7dee5] bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5e2750] hover:bg-[#f2e8ef]"
-                            >
-                              Editar
-                            </button>
-                          </div>
-                        </div>
-                        {tx.note && <div className="mt-1 text-slate-500">Obs.: {tx.note}</div>}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {isReceberOpen && receberTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-sm animate-in fade-in duration-300">
-          <Card className="w-full max-w-lg overflow-hidden border border-[#e7dee5] shadow-xl animate-in zoom-in-95 duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
-              <div>
-                <CardTitle className="text-[#5e2750]">Registrar pagamento</CardTitle>
-                <CardDescription>Defina valor, forma de pagamento e recibo.</CardDescription>
-              </div>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsReceberOpen(false)}
-                className="rounded-full hover:bg-[#f2e8ef]"
-              >
-                <X size={20} />
-              </Button>
-            </CardHeader>
-
-            <CardContent className="space-y-5 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Lançamento
-                </p>
-                <p className="font-semibold text-slate-800">
-                  {receberTarget.installments && receberTarget.installments > 1
-                    ? `Parcela ${receberTarget.installment_number || 1}/${receberTarget.installments}`
-                    : "Débito"}
-                </p>
-                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Valor total
-                </p>
-                <p className="text-xl font-semibold text-emerald-600">
-                  {formatCurrency(receberTarget.amount)}
-                </p>
-                <p className="text-sm font-medium text-slate-500">
-                  Já pago: {formatCurrency(receberTarget.paid_amount)} • Saldo:{" "}
-                  {formatCurrency(
-                    parseMoney(receberTarget.amount) - parseMoney(receberTarget.paid_amount)
-                  )}
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Valor recebido agora
-                </label>
-                <Input
-                  value={receberValor}
-                  onChange={(e) => setReceberValor(e.target.value)}
-                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
-                  placeholder="0,00"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Forma de pagamento
-                </label>
-                <select
-                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
-                  value={receberFormaPagamento}
-                  onChange={(e) => setReceberFormaPagamento(e.target.value)}
-                >
-                  <option value="Pix">Pix</option>
-                  <option value="Cartão crédito">Cartão crédito</option>
-                  <option value="Cartão débito">Cartão débito</option>
-                  <option value="Dinheiro">Dinheiro</option>
-                  <option value="Boleto">Boleto</option>
-                  <option value="Transferência">Transferência</option>
-                  <option value="Cheque">Cheque</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Tipo de recibo
-                </label>
-                <select
-                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
-                  value={receberRecibo}
-                  onChange={(e) => setReceberRecibo(e.target.value)}
-                >
-                  <option value="nenhum">Sem recibo</option>
-                  <option value="simples">Recibo simples</option>
-                  <option value="imposto_renda">Recibo IR</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Observação
-                </label>
-                <Input
-                  value={receberObservacao}
-                  onChange={(e) => setReceberObservacao(e.target.value)}
-                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
-                  placeholder="Observação do pagamento"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 rounded-xl border-[#e7dee5] font-semibold text-slate-700"
-                  onClick={() => setIsReceberOpen(false)}
-                  disabled={receberSaving}
-                >
-                  Voltar
-                </Button>
-
-                <Button
-                  type="button"
-                  className="h-10 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] font-semibold text-white hover:from-[#5e2750] hover:to-[#925577]"
-                  onClick={handleReceberConfirmar}
-                  disabled={receberSaving}
-                >
-                  {receberSaving ? "Salvando..." : "Confirmar"}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {isEditPaymentOpen && editingPayment && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-sm animate-in fade-in duration-300">
-          <Card className="w-full max-w-lg overflow-hidden border border-[#e7dee5] shadow-xl animate-in zoom-in-95 duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-[#f2e8ef] bg-gradient-to-r from-[#fcfafb] to-[#f7f5f7]">
-              <div>
-                <CardTitle className="text-[#5e2750]">Editar pagamento recebido</CardTitle>
-                <CardDescription>Altere valor, data, forma de pagamento e recibo.</CardDescription>
-              </div>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={closeEditPaymentModal}
-                className="rounded-full hover:bg-[#f2e8ef]"
-                disabled={editPaymentSaving}
-              >
-                <X size={20} />
-              </Button>
-            </CardHeader>
-
-            <CardContent className="space-y-5 pt-6">
-              <div className="space-y-2 rounded-2xl border border-[#f2e8ef] bg-[#fcfafb] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Pagamento selecionado
-                </p>
-                <p className="text-xl font-semibold text-[#5e2750]">
-                  {formatCurrency(editingPayment.amount)}
-                </p>
-                <p className="text-sm font-medium text-slate-500">
-                  {editingPayment.received_at
-                    ? new Date(editingPayment.received_at).toLocaleDateString("pt-BR")
-                    : "Sem data"}
-                  {" • "}
-                  {labelFormaPagamento(editingPayment.payment_method)}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    Valor recebido
-                  </label>
-                  <Input
-                    value={editPaymentAmount}
-                    onChange={(e) => setEditPaymentAmount(e.target.value)}
-                    className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
-                    placeholder="0,00"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    Data do recebimento
-                  </label>
-                  <Input
-                    type="date"
-                    value={editReceivedAt}
-                    onChange={(e) => setEditReceivedAt(e.target.value)}
-                    className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Forma de pagamento
-                </label>
-                <select
-                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
-                  value={editPaymentMethod}
-                  onChange={(e) => setEditPaymentMethod(e.target.value)}
-                >
-                  <option value="Pix">Pix</option>
-                  <option value="Cartão crédito">Cartão crédito</option>
-                  <option value="Cartão débito">Cartão débito</option>
-                  <option value="Dinheiro">Dinheiro</option>
-                  <option value="Boleto">Boleto</option>
-                  <option value="Transferência">Transferência</option>
-                  <option value="Cheque">Cheque</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Tipo de recibo
-                </label>
-                <select
-                  className="flex h-10 w-full rounded-xl border border-[#e7dee5] bg-[#fcfafb] px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-[#d6c9d3]"
-                  value={editReceiptType}
-                  onChange={(e) => setEditReceiptType(e.target.value)}
-                >
-                  <option value="nenhum">Sem recibo</option>
-                  <option value="simples">Recibo simples</option>
-                  <option value="imposto_renda">Recibo IR</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Observação
-                </label>
-                <Input
-                  value={editPaymentNote}
-                  onChange={(e) => setEditPaymentNote(e.target.value)}
-                  className="rounded-xl border-[#e7dee5] bg-[#fcfafb]"
-                  placeholder="Observação do pagamento"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 rounded-xl border-[#e7dee5] font-semibold text-slate-700"
-                  onClick={closeEditPaymentModal}
-                  disabled={editPaymentSaving}
-                >
-                  Cancelar
-                </Button>
-
-                <Button
-                  type="button"
-                  className="h-10 rounded-xl bg-gradient-to-r from-[#5e2750] via-[#772953] to-[#925577] font-semibold text-white hover:from-[#5e2750] hover:to-[#925577]"
-                  onClick={handleEditPaymentConfirmar}
-                  disabled={editPaymentSaving}
-                >
-                  {editPaymentSaving ? "Salvando..." : "Salvar alterações"}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+      <EditPaymentModal
+        open={isEditPaymentOpen}
+        payment={editingPayment}
+        amount={editPaymentAmount}
+        onAmountChange={setEditPaymentAmount}
+        paymentMethod={editPaymentMethod}
+        onPaymentMethodChange={setEditPaymentMethod}
+        receiptType={editReceiptType}
+        onReceiptTypeChange={setEditReceiptType}
+        receivedAt={editReceivedAt}
+        onReceivedAtChange={setEditReceivedAt}
+        note={editPaymentNote}
+        onNoteChange={setEditPaymentNote}
+        saving={editPaymentSaving}
+        onClose={closeEditPaymentModal}
+        onConfirm={handleEditPaymentConfirmar}
+        formatCurrency={formatCurrency}
+        labelPaymentMethod={labelFormaPagamento}
+      />
     </div>
   );
 }
