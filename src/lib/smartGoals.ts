@@ -10,6 +10,14 @@ export type SmartGoalFinancialRecord = {
   paid_at?: string | null;
 };
 
+export type SmartGoalPaymentTransaction = {
+  id?: string | null;
+  financial_record_id?: string | null;
+  amount?: number | string | null;
+  received_at?: string | null;
+  created_at?: string | null;
+};
+
 export type SmartGoalBudget = {
   id?: string | null;
   patient_id?: string | null;
@@ -41,6 +49,7 @@ export type SmartGoalsInput = {
   currentCommercialGoal?: number;
   currentConversionGoal?: number;
   financialRecords?: SmartGoalFinancialRecord[];
+  paymentTransactions?: SmartGoalPaymentTransaction[];
   budgets?: SmartGoalBudget[];
   campaigns?: SmartGoalCampaign[];
   scoredPatients?: SmartGoalScoredPatient[];
@@ -168,11 +177,6 @@ function getRecordPaidValue(record: SmartGoalFinancialRecord) {
   return 0;
 }
 
-function roundToHundreds(value: number) {
-  if (!Number.isFinite(value) || value <= 0) return 0;
-  return Math.round(value / 100) * 100;
-}
-
 function clampNumber(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
@@ -187,6 +191,7 @@ function average(values: number[]) {
 
 function buildMonthlySeries(
   financialRecords: SmartGoalFinancialRecord[],
+  paymentTransactions: SmartGoalPaymentTransaction[],
   budgets: SmartGoalBudget[],
   baseDate: Date
 ): MonthlyRevenuePoint[] {
@@ -210,7 +215,46 @@ function buildMonthlySeries(
 
   const patientsByMonth = new Map<string, Set<string>>();
 
+  const recordsById = new Map(
+    financialRecords
+      .filter((record) => Boolean(record.id))
+      .map((record) => [String(record.id), record]),
+  );
+
+  const recordIdsWithTransactions = new Set<string>();
+
+  paymentTransactions.forEach((transaction) => {
+    const recordId = String(transaction.financial_record_id || "");
+    if (recordId) recordIdsWithTransactions.add(recordId);
+
+    const date = getDate(transaction.received_at || transaction.created_at);
+    if (!date) return;
+
+    const key = getMonthKey(date);
+    const point = pointMap.get(key);
+    if (!point) return;
+
+    const paidValue = Math.max(0, parseMoney(transaction.amount));
+    point.revenue += paidValue;
+
+    const patientId = recordId ? recordsById.get(recordId)?.patient_id : null;
+    if (patientId && paidValue > 0) {
+      if (!patientsByMonth.has(key)) {
+        patientsByMonth.set(key, new Set<string>());
+      }
+
+      patientsByMonth.get(key)!.add(String(patientId));
+    }
+  });
+
+  // Compatibilidade com lançamentos históricos que foram marcados como pagos
+  // antes da criação de payment_transactions. Quando existe ao menos uma
+  // transação para o lançamento, a receita é distribuída exclusivamente pelas
+  // datas reais dessas transações para evitar atribuir pagamentos ao mês errado.
   financialRecords.forEach((record) => {
+    const recordId = String(record.id || "");
+    if (recordId && recordIdsWithTransactions.has(recordId)) return;
+
     const date = getDate(record.paid_at || record.created_at);
     if (!date) return;
 
@@ -219,7 +263,6 @@ function buildMonthlySeries(
     if (!point) return;
 
     const paidValue = getRecordPaidValue(record);
-
     point.revenue += paidValue;
 
     if (record.patient_id && paidValue > 0) {
@@ -272,7 +315,7 @@ function buildRiskMessage(
   }
 
   if (riskLevel === "Médio") {
-    return "A clínica está em zona de atenção. A meta sugerida é conservadora e deve ser acompanhada semanalmente pelo Dashboard Executivo.";
+    return "A clínica está em zona de atenção. A meta configurada deve ser acompanhada semanalmente pelo Dashboard Executivo.";
   }
 
   return "O risco atual é baixo. A clínica possui base suficiente para trabalhar uma meta inteligente com crescimento controlado.";
@@ -321,31 +364,37 @@ function buildExecutiveRecommendation(input: {
   }
 
   if (input.trend === "Crescimento") {
-    return `A clínica está em tendência de crescimento. A meta inteligente sugerida é ${formattedSuggested}, mantendo avanço controlado sobre a média recente de ${formattedAverage}.`;
+    return `A clínica está em tendência de crescimento. A meta mensal configurada é ${formattedSuggested}. A média recente é ${formattedAverage}; acompanhe o crescimento sem aumentar a meta automaticamente.`;
   }
 
   if (input.trend === "Queda") {
-    return `A clínica apresenta queda recente. A meta inteligente sugerida é ${formattedSuggested}, com foco em recuperação antes de elevar metas agressivas.`;
+    return `A clínica apresenta queda recente. A meta mensal configurada é ${formattedSuggested}. Priorize a recuperação do faturamento antes de considerar uma meta maior.`;
   }
 
-  return `A clínica está estável. A meta inteligente sugerida é ${formattedSuggested}, equilibrando histórico recente, pipeline comercial e segurança operacional.`;
+  return `A clínica está estável. A meta mensal configurada é ${formattedSuggested}. O histórico e as oportunidades comerciais são acompanhados separadamente, sem elevar automaticamente essa referência.`;
 }
 
 export function calculateSmartGoals(input: SmartGoalsInput): SmartGoalsResult {
   const baseDate = input.baseDate || new Date();
 
   const financialRecords = input.financialRecords || [];
+  const paymentTransactions = input.paymentTransactions || [];
   const budgets = input.budgets || [];
   const campaigns = input.campaigns || [];
   const scoredPatients = input.scoredPatients || [];
 
-  const currentMonthlyGoal = Number(input.currentMonthlyGoal || 80000);
+  const currentMonthlyGoal = Number(input.currentMonthlyGoal || 15000);
   const currentAnnualGoal = Number(input.currentAnnualGoal || currentMonthlyGoal * 12);
   const currentCrmGoal = Number(input.currentCrmGoal || 30);
   const currentCommercialGoal = Number(input.currentCommercialGoal || 20);
   const currentConversionGoal = Number(input.currentConversionGoal || 35);
 
-  const monthlySeries = buildMonthlySeries(financialRecords, budgets, baseDate);
+  const monthlySeries = buildMonthlySeries(
+    financialRecords,
+    paymentTransactions,
+    budgets,
+    baseDate,
+  );
   const revenues = monthlySeries.map((point) => point.revenue);
 
   const currentMonthRevenue = revenues[revenues.length - 1] || 0;
@@ -393,32 +442,11 @@ export function calculateSmartGoals(input: SmartGoalsInput): SmartGoalsResult {
     return sum + Number(campaign.estimatedRevenue || 0);
   }, 0);
 
-  const weightedBase =
-    lastThreeMonthsAverage > 0
-      ? lastThreeMonthsAverage * 0.65 + lastSixMonthsAverage * 0.35
-      : currentMonthlyGoal * 0.75;
-
-  const opportunityBoost =
-    openBudgetsRevenue * 0.08 +
-    campaignProjection * 0.06 +
-    hotPatients * 450 +
-    highValuePatients * 300;
-
-  let growthMultiplier = 1.08;
-
-  if (trend === "Crescimento") growthMultiplier = 1.15;
-  if (trend === "Queda") growthMultiplier = 1.02;
-
-  const suggestedMonthlyGoal = roundToHundreds(
-    Math.max(
-      weightedBase * growthMultiplier + opportunityBoost,
-      currentMonthlyGoal * 0.65
-    )
-  );
-
-  const suggestedAnnualGoal = roundToHundreds(
-    Math.max(suggestedMonthlyGoal * 12, currentAnnualGoal * 0.65)
-  );
+  // A meta definida na configuração é a referência dos indicadores.
+  // Histórico, pacientes antigos, campanhas e orçamentos em aberto
+  // não aumentam automaticamente a meta financeira da clínica.
+  const suggestedMonthlyGoal = currentMonthlyGoal;
+  const suggestedAnnualGoal = currentAnnualGoal;
 
   const suggestedCrmGoal = Math.max(
     10,
