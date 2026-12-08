@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, Database, Settings2, ShieldCheck, Users2, Wallet } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { clinicFetch } from "@/lib/clinicFetch";
 
 type ConfigTab = "clinica" | "procedimentos" | "equipe" | "anamnese" | "comunicacao" | "financeiro" | "backup";
 
@@ -1048,7 +1049,7 @@ export default function ConfiguracoesPage() {
 
       window.URL.revokeObjectURL(url);
 
-      alert("Backup completo gerado com sucesso.");
+      alert("Backup operacional gerado. Não inclui todos os arquivos ou a estrutura do banco.");
     } catch (error: any) {
       console.error(error);
       alert(error?.message || "Erro ao gerar backup.");
@@ -1180,13 +1181,12 @@ export default function ConfiguracoesPage() {
         .toISOString()
         .replace(/[:.]/g, "-")}.json`;
 
-      const response = await fetch("/api/google/drive/upload-backup", {
+      const response = await clinicFetch("/api/google/drive/upload-backup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          userId: user.id,
           fileName,
           backup,
         }),

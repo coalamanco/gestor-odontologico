@@ -1,3 +1,4 @@
+import { getAuthorizedClinicUser } from "@/lib/clinicRequestAuth";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { google } from "googleapis";
@@ -83,9 +84,10 @@ async function getOrCreateBackupFolder(drive: any) {
 }
 
 export async function POST(request: NextRequest) {
+  const userId = await getAuthorizedClinicUser(request);
+  if (!userId) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   try {
     const body = await request.json();
-    const userId = String(body?.userId || "").trim();
     const backup = body?.backup;
     const fileName = sanitizeFileName(body?.fileName);
 
@@ -181,7 +183,7 @@ export async function POST(request: NextRequest) {
       folderName: folder.name || DRIVE_BACKUP_FOLDER_NAME,
     });
   } catch (error: any) {
-    console.error("Erro ao enviar backup para Google Drive:", error);
+    console.error("Erro ao enviar backup para Google Drive.");
 
     const reconnectRequired = isReconnectRequired(error);
 
@@ -190,7 +192,6 @@ export async function POST(request: NextRequest) {
         error: reconnectRequired
           ? "Google Drive não autorizado. Clique em Conectar Google Drive na aba Backup para liberar a permissão do Drive."
           : "Erro ao enviar backup para Google Drive.",
-        details: error?.message || String(error),
         reconnectRequired,
       },
       { status: reconnectRequired ? 400 : 500 }
