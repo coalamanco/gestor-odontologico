@@ -1,4 +1,5 @@
 "use client";
+import { clinicFetch } from "@/lib/clinicFetch";
 
 import { useState } from "react";
 
@@ -12,7 +13,7 @@ export default function TesteWhatsApp() {
     setDetails("");
 
     try {
-      const res = await fetch("/api/whatsapp/send", {
+      const res = await clinicFetch("/api/whatsapp/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

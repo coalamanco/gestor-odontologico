@@ -1,3 +1,4 @@
+import { authorizeClinicRequest } from "@/lib/clinicRequestAuth";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -70,6 +71,7 @@ function getScheduleDate(index: number) {
 }
 
 export async function POST(request: Request) {
+  if (!(await authorizeClinicRequest(request))) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   try {
     const { title, message, dryRun, confirmSend } =
       await request.json();

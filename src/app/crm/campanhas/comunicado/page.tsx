@@ -1,4 +1,5 @@
 "use client";
+import { clinicFetch } from "@/lib/clinicFetch";
 
 import { useMemo, useState } from "react";
 import {
@@ -68,7 +69,7 @@ export default function ComunicadoMassaPage() {
   }, [message]);
 
   async function callApi(dryRun: boolean) {
-    const response = await fetch("/api/crm/comunicado-massa", {
+    const response = await clinicFetch("/api/crm/comunicado-massa", {
       method: "POST",
       cache: "no-store",
       headers: {

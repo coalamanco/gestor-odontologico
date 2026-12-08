@@ -1,4 +1,5 @@
 "use client";
+import { clinicFetch } from "@/lib/clinicFetch";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -1347,7 +1348,7 @@ export default function AgendaPage() {
         phone,
       });
 
-      const response = await fetch("/api/whatsapp/send", {
+      const response = await clinicFetch("/api/whatsapp/send", {
         method: "POST",
         cache: "no-store",
         headers: {

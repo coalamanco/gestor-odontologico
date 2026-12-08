@@ -1,3 +1,4 @@
+import { authorizeClinicRequest } from "@/lib/clinicRequestAuth";
 import { NextResponse } from "next/server";
 
 function normalizeBrazilPhone(phone: string) {
@@ -15,6 +16,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!(await authorizeClinicRequest(request))) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   console.log("🔥 ROTA WHATSAPP CHAMADA");
 
   try {
