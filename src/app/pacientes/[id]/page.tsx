@@ -16,7 +16,7 @@ type PaymentMethod =
   | "transferencia"
   | "cheque";
 
-type PrescriptionType = "simples" | "controle_especial" | "atestado";
+type PrescriptionType = "simples" | "controle_especial" | "atestado" | "comparecimento";
 
 type MedicationTemplate = {
   name: string;
@@ -1424,6 +1424,8 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   const [additionalMedications, setAdditionalMedications] = useState<
     PrescriptionMedicationItem[]
   >([]);
+  const [attendanceStart, setAttendanceStart] = useState("");
+  const [attendanceEnd, setAttendanceEnd] = useState("");
   const [certificateDays, setCertificateDays] = useState("");
   const [certificateStartDate, setCertificateStartDate] = useState(
     new Date().toISOString().slice(0, 10),
@@ -2625,6 +2627,8 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
     setPrescriptionQuantity("");
     setPrescriptionInstructions("");
     setAdditionalMedications([]);
+    setAttendanceStart("");
+    setAttendanceEnd("");
     setCertificateDays("");
     setCertificateStartDate(new Date().toISOString().slice(0, 10));
     setCertificatePurpose("afastamento de suas atividades laborais/escolares");
@@ -2921,6 +2925,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   };
 
   const prescriptionTypeLabel = (type: PrescriptionType) => {
+    if (type === "comparecimento") return "Declaração de comparecimento";
     if (type === "controle_especial") {
       return "Receita de controle especial - 2 vias";
     }
@@ -2937,6 +2942,9 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
       ? new Date(`${prescriptionDate}T12:00:00`).toLocaleDateString("pt-BR")
       : new Date().toLocaleDateString("pt-BR");
 
+    if (prescriptionType === "comparecimento") {
+      return `Declaração de comparecimento\n\nDeclaro, para os devidos fins, que ${patient?.name || "Paciente"} compareceu a este consultório odontológico no dia ${dateLabel}, das ${attendanceStart} às ${attendanceEnd}.\n\nProfissional: ${prescriptionProfessional.trim() || "Dr. Henrique S. Pasquali"}`;
+    }
     if (prescriptionType === "atestado") {
       const daysNumber = Number(String(certificateDays).replace(",", "."));
       const daysLabel =
@@ -2969,10 +2977,10 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   ) => {
     const title = prescriptionTypeLabel(type);
     const isSpecialControl = type === "controle_especial";
-    const isCertificate = type === "atestado";
+    const isCertificate = type === "atestado" || type === "comparecimento";
     const viaLabels = isSpecialControl
       ? ["1ª via - Farmácia", "2ª via - Paciente"]
-      : [isCertificate ? "Atestado odontológico" : "Receituário simples"];
+      : [title];
 
     const escapeHtml = (value: string) =>
       String(value || "")
@@ -3081,7 +3089,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
             <div class="document-content certificate-content">
               <div class="recipe-label">${escapeHtml(via)}</div>
 
-              <h2>ATESTADO ODONTOLÓGICO</h2>
+              <h2>${escapeHtml(title.toUpperCase())}</h2>
 
               <div class="patient-lines">
                 <div class="long-line"><span>Paciente:</span><strong>${escapeHtml(patient?.name || "")}</strong></div>
@@ -3515,10 +3523,10 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   const buildPrescriptionPdfHtml = (content: string, type: PrescriptionType) => {
     const title = prescriptionTypeLabel(type);
     const isSpecialControl = type === "controle_especial";
-    const isCertificate = type === "atestado";
+    const isCertificate = type === "atestado" || type === "comparecimento";
     const viaLabels = isSpecialControl
       ? ["1ª via - Farmácia", "2ª via - Paciente"]
-      : [isCertificate ? "Atestado odontológico" : "Receituário simples"];
+      : [title];
 
     const escapeHtml = (value: string) =>
       String(value || "")
@@ -3595,7 +3603,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
           <section class="pdf-page portrait-page">
             ${clinicLetterhead}
             <div class="recipe-label">${escapeHtml(via)}</div>
-            <h2>${escapeHtml(isCertificate ? "ATESTADO ODONTOLÓGICO" : title)}</h2>
+            <h2>${escapeHtml(isCertificate ? title.toUpperCase() : title)}</h2>
             <div class="patient-lines">
               <div><span>Paciente:</span><strong>${escapeHtml(patient?.name || "")}</strong></div>
               <div><span>Endereço:</span><strong>${escapeHtml(patientAddress)}</strong></div>
@@ -3753,7 +3761,9 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
       const fileBaseName =
         type === "controle_especial"
           ? "receita-controle-especial"
-          : type === "atestado"
+          : type === "comparecimento"
+            ? "declaracao-comparecimento"
+            : type === "atestado"
             ? "atestado-odontologico"
             : "prescricao-medicamentosa";
 
@@ -3856,7 +3866,9 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
       const title =
         prescriptionType === "controle_especial"
           ? "Receita de controle especial"
-          : prescriptionType === "atestado"
+          : prescriptionType === "comparecimento"
+            ? "Declaração de comparecimento"
+            : prescriptionType === "atestado"
             ? "Atestado odontológico"
             : "Prescrição medicamentosa";
 
@@ -3874,7 +3886,7 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
 
       let createdFollowups = 0;
 
-      if (prescriptionType !== "atestado" && selectedPrescriptionProtocol) {
+      if (prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && selectedPrescriptionProtocol) {
         const followupResult = await createClinicalFollowupsForProtocol({
           supabase,
           patientId: params.id,
@@ -4513,7 +4525,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
         return (
           title.includes("prescrição") ||
           title.includes("receita") ||
-          title.includes("atestado") ||
+          title.includes("atestado") || title.includes("comparecimento") ||
           content.includes("receituário simples") ||
           content.includes("receita de controle especial") ||
           content.includes("atestado odontológico")
@@ -6762,8 +6774,9 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                   const loweredTitle = String(note.title || "").toLowerCase();
                   const loweredContent = String(note.content || "").toLowerCase();
                   const isSpecial = loweredTitle.includes("controle especial");
+                  const isAttendance = loweredTitle.includes("comparecimento");
                   const isCertificate =
-                    loweredTitle.includes("atestado") ||
+                    isAttendance || loweredTitle.includes("atestado") ||
                     loweredContent.includes("atestado odontológico");
 
                   return (
@@ -6782,7 +6795,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                                   : "bg-cyan-50 text-cyan-700"
                             }`}
                           >
-                            {isCertificate
+                            {isAttendance ? "Comparecimento" : isCertificate
                               ? "Atestado"
                               : isSpecial
                                 ? "Controle especial - 2 vias"
@@ -6808,7 +6821,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             onClick={() =>
                               printPrescriptionContent(
                                 note.content || "",
-                                isCertificate
+                                isAttendance ? "comparecimento" : isCertificate
                                   ? "atestado"
                                   : isSpecial
                                     ? "controle_especial"
@@ -6825,7 +6838,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                             onClick={() =>
                               savePrescriptionPdfToPatientFiles(
                                 note.content || "",
-                                isCertificate
+                                isAttendance ? "comparecimento" : isCertificate
                                   ? "atestado"
                                   : isSpecial
                                     ? "controle_especial"
@@ -7932,6 +7945,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                       Controle especial - 2 vias
                     </option>
                     <option value="atestado">Atestado odontológico</option>
+                     <option value="comparecimento">Declaração de comparecimento</option>
                   </select>
                 </div>
 
@@ -7962,7 +7976,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               </div>
 
-              {prescriptionType !== "atestado" && (
+              {prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && (
                 <div className="rounded-2xl border border-[#e7dee5] bg-gradient-to-br from-[#fcfafb] to-[#eee9ed] p-4">
                   <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
                     <div>
@@ -8020,7 +8034,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               )}
 
-              {prescriptionType !== "atestado" && (
+              {prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block mb-1 text-slate-500 text-sm">
@@ -8148,7 +8162,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
               </div>
               )}
 
-              {prescriptionType !== "atestado" && (
+              {prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && (
                 <div className="space-y-4 rounded-2xl border border-[#e7dee5] bg-white p-4">
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div>
@@ -8397,7 +8411,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               )}
 
-              {prescriptionType !== "atestado" && (
+              {prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && (
                 <div className="rounded-2xl border border-[#e7dee5] bg-[#fcfafb] p-4">
                   <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
                     <div>
@@ -8428,6 +8442,12 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               )}
 
+              {prescriptionType === "comparecimento" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <label className="text-sm text-slate-700">Horário inicial *<input type="time" value={attendanceStart} onChange={(e) => setAttendanceStart(e.target.value)} className="block w-full border rounded-xl p-3" /></label>
+                  <label className="text-sm text-slate-700">Horário final *<input type="time" value={attendanceEnd} onChange={(e) => setAttendanceEnd(e.target.value)} className="block w-full border rounded-xl p-3" /></label>
+                </div>
+              )}
               {prescriptionType === "atestado" && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
@@ -8482,7 +8502,7 @@ CRM clínico: ${createdFollowups} acompanhamento(s) criado(s) automaticamente.`
                 </div>
               )}
 
-              {prescriptionType !== "atestado" && (
+              {prescriptionType !== "atestado" && prescriptionType !== "comparecimento" && (
               <div>
                 <label className="block mb-2 text-slate-700 text-sm font-medium">
                   Orientações adicionais
