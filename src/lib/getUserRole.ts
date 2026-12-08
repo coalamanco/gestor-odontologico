@@ -15,10 +15,10 @@ export async function getUserRole() {
 
   if (error) {
     console.error("Erro ao buscar perfil do usuário:", error);
-    return "admin";
+    return null;
   }
 
-  return data?.role || "admin";
+  return data?.role === "admin" || data?.role === "secretaria" ? data.role : null;
 }
 
 export function isAdmin(role?: string | null) {
