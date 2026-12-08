@@ -1,3 +1,4 @@
+import { isCronAuthorized } from "@/lib/cronAuth";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -113,7 +114,8 @@ function diffInMinutes(from: Date, to: Date) {
   return Math.round((to.getTime() - from.getTime()) / 60000);
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!isCronAuthorized(request)) return NextResponse.json({ ok: false, error: "Não autorizado." }, { status: 401 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -214,13 +216,12 @@ export async function GET() {
       */
       const minimumReminderMinutes = 120;
 
-      console.log("==========");
-      console.log("Paciente:", appointment.patient_name);
-      console.log("Agora Brasil:", now.toISOString());
-      console.log("Consulta Brasil:", appointmentDateTime.toISOString());
-      console.log("Minutos até consulta:", minutesUntilAppointment);
-      console.log("Janela máxima do lembrete:", reminderWindowMinutes);
-      console.log("Janela mínima do lembrete:", minimumReminderMinutes);
+
+
+
+
+
+
 
       if (appointment.date === today) {
         skipped.push({
@@ -322,17 +323,17 @@ export async function GET() {
       now_brazil: now.toISOString(),
       today_brazil: today,
       checked: appointments?.length || 0,
-      sent,
-      skipped,
-      failed,
+      sent: sent.length,
+      skipped: skipped.length,
+      failed: failed.length,
     });
   } catch (error: any) {
-    console.error("Erro no cron de lembretes:", error);
+
 
     return NextResponse.json(
       {
         ok: false,
-        error: error?.message || "Erro ao processar lembretes.",
+        error: "Erro interno.",
       },
       { status: 500 }
     );

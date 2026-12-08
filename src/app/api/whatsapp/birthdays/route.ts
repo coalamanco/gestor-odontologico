@@ -1,3 +1,4 @@
+import { isCronAuthorized } from "@/lib/cronAuth";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -62,7 +63,8 @@ async function sendWhatsapp(phone: string, message: string) {
   return result;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!isCronAuthorized(request)) return NextResponse.json({ ok: false, error: "Não autorizado." }, { status: 401 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -157,17 +159,17 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       totalBirthdays: birthdayPatients.length,
-      sent,
-      skipped,
-      failed,
+      sent: sent.length,
+      skipped: skipped.length,
+      failed: failed.length,
     });
   } catch (error: any) {
-    console.error(error);
+
 
     return NextResponse.json(
       {
         ok: false,
-        error: error.message || "Erro interno.",
+        error: "Erro interno.",
       },
       {
         status: 500,

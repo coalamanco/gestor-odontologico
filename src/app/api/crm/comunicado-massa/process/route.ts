@@ -1,3 +1,4 @@
+import { isCronAuthorized } from "@/lib/cronAuth";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -50,7 +51,8 @@ async function sendZapiText(
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!isCronAuthorized(request)) return NextResponse.json({ ok: false, error: "Não autorizado." }, { status: 401 });
   try {
     const supabase =
       getSupabaseAdmin();

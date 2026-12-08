@@ -1,3 +1,4 @@
+import { isCronAuthorized } from "@/lib/cronAuth";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -39,11 +40,6 @@ const ZAPI_INSTANCE_ID = process.env.ZAPI_INSTANCE_ID || "";
 const ZAPI_TOKEN = process.env.ZAPI_TOKEN || "";
 const ZAPI_CLIENT_TOKEN = process.env.ZAPI_CLIENT_TOKEN || "";
 
-const CRON_SECRET =
-  process.env.CRON_SECRET ||
-  process.env.WHATSAPP_REMINDERS_SECRET ||
-  process.env.FINANCIAL_REMINDERS_SECRET ||
-  "";
 
 const supabaseAdmin =
   SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
@@ -279,16 +275,7 @@ async function sendWhatsappMessage(phone: string, message: string) {
   return responseJson;
 }
 
-function isAuthorized(request: Request) {
-  if (!CRON_SECRET) return true;
 
-  const authHeader = request.headers.get("authorization") || "";
-  const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
-
-  const querySecret = new URL(request.url).searchParams.get("secret") || "";
-
-  return bearer === CRON_SECRET || querySecret === CRON_SECRET;
-}
 
 export async function GET(request: Request) {
   return runFinancialReminders(request);
@@ -300,7 +287,7 @@ export async function POST(request: Request) {
 
 async function runFinancialReminders(request: Request) {
   try {
-    if (!isAuthorized(request)) {
+    if (!isCronAuthorized(request)) {
       return NextResponse.json(
         {
           ok: false,
