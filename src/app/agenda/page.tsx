@@ -251,63 +251,7 @@ function getFallbackAppointmentColor(status?: string | null, type?: string | nul
 export default function AgendaPage() {
   const router = useRouter();
 
-  const connectGoogleCalendar = async () => {
-    try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
 
-      if (!user) {
-        alert("Usuário não autenticado.");
-        return;
-      }
-
-      window.location.href = `/api/google/calendar/connect?userId=${user.id}`;
-    } catch (error) {
-      console.error("Erro ao conectar Google Agenda:", error);
-      alert("Erro ao conectar Google Agenda.");
-    }
-  };
-
-  const syncExistingGoogleAppointments = async () => {
-    const ok = window.confirm(
-      "Deseja sincronizar as consultas existentes com o Google Agenda? Isso pode levar alguns segundos."
-    );
-
-    if (!ok) return;
-
-    try {
-      const response = await fetch("/api/google/calendar/sync-existing", {
-        method: "POST",
-        cache: "no-store",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({}),
-      });
-
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        console.error("Erro ao sincronizar consultas antigas:", result);
-        alert(
-          result?.error ||
-            result?.details ||
-            "Erro ao sincronizar consultas antigas com Google Agenda."
-        );
-        return;
-      }
-
-      alert(
-        `Sincronização concluída. Criados: ${result?.created || 0}. Vinculados: ${result?.linked || 0}. Ignorados: ${result?.skipped || 0}. Erros: ${result?.errors || 0}.`
-      );
-
-      await loadData();
-    } catch (error) {
-      console.error("Erro inesperado ao sincronizar consultas antigas:", error);
-      alert("Erro inesperado ao sincronizar consultas antigas.");
-    }
-  };
 
   const [patients, setPatients] = useState<any[]>([]);
   const [professionals, setProfessionals] = useState<any[]>([]);
@@ -1019,36 +963,11 @@ export default function AgendaPage() {
     if (!ok) return;
 
     try {
-      const response = await fetch("/api/google/calendar/delete-appointment", {
-        method: "POST",
-        cache: "no-store",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          appointmentId,
-        }),
-      });
-
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        console.error("Erro ao excluir agendamento:", result);
-        alert(
-          result?.error ||
-            result?.details ||
-            "Erro ao excluir agendamento."
-        );
+      const { data, error } = await supabase.from("appointments").delete().eq("id", appointmentId).select("id");
+      if (error || !data?.length) {
+        alert("Não foi possível excluir o agendamento.");
         return;
       }
-
-      if (result?.googleDeleted === false) {
-        console.warn(
-          "Agendamento excluído do sistema, mas o evento Google não foi encontrado.",
-          result
-        );
-      }
-
       setSelectedAppointmentDetails(null);
 
       await loadData();
@@ -1274,41 +1193,7 @@ export default function AgendaPage() {
     );
   };
 
-  const syncGoogleCalendarEvent = async (appointmentId?: string | null) => {
-    if (!appointmentId) return;
 
-    try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
-        console.warn("Google Agenda não sincronizado: usuário não autenticado.");
-        return;
-      }
-
-      const response = await fetch("/api/google/calendar/update-event", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          appointmentId,
-          userId: user.id,
-        }),
-      });
-
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        console.warn(
-          "Não foi possível sincronizar alteração com Google Agenda:",
-          result
-        );
-      }
-    } catch (error) {
-      console.error("Erro ao sincronizar Google Agenda:", error);
-    }
-  };
 
   const updateAppointment = async (id: string, payload: any) => {
     const { error } = await supabase
@@ -1321,7 +1206,6 @@ export default function AgendaPage() {
       return false;
     }
 
-    await syncGoogleCalendarEvent(id);
     await loadData();
     return true;
   };
@@ -1591,7 +1475,7 @@ export default function AgendaPage() {
         await loadData();
 
         if (String(mainType).toLowerCase() === "consulta") {
-          syncGoogleCalendarEvent(editingId);
+
         }
       } else {
         if (mainType === "consulta" && selectedPatient?.id) {
@@ -1646,7 +1530,6 @@ export default function AgendaPage() {
             "Consulta salva. O lembrete será enviado automaticamente pelo cron-job.org no horário configurado."
           );
 
-          syncGoogleCalendarEvent(createdAppointmentId);
         }
       }
     } finally {
@@ -2257,23 +2140,9 @@ export default function AgendaPage() {
               Bloquear
             </button>
 
-            <button
-              type="button"
-              onClick={syncExistingGoogleAppointments}
-              className="hidden h-7 rounded-lg border border-[#d6c9d3] bg-white px-3 text-[10px] font-semibold text-[#5e2750] shadow-sm hover:bg-[#f7f5f7] xl:inline-flex xl:items-center"
-              title="Sincronizar consultas existentes com Google Agenda"
-            >
-              Sincronizar
-            </button>
+            
 
-            <button
-              type="button"
-              onClick={connectGoogleCalendar}
-              className="h-7 rounded-lg border border-[#d6c9d3] bg-white px-3 text-[11px] font-semibold text-[#5e2750] shadow-sm hover:bg-[#f7f5f7]"
-              title="Conectar sua conta ao Google Agenda"
-            >
-              Google Agenda
-            </button>
+            
 
 
           </div>
@@ -2362,7 +2231,7 @@ export default function AgendaPage() {
               )}
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => { openNewBlock(days[0]?.date, `${pad(clinicSettings.start_hour)}:00`); setShowMobileAgendaSheet(false); }} className="h-11 rounded-[1.35rem] bg-slate-700 px-3 text-[12px] font-medium text-white shadow-sm">Bloquear horário</button>
-                <button type="button" onClick={connectGoogleCalendar} className="h-11 rounded-[1.35rem] border border-[#d6c9d3] bg-white px-3 text-[12px] font-medium text-[#5e2750] shadow-sm">Google Agenda</button>
+                
               </div>
               <div className="rounded-[1.35rem] border border-[#d6c9d3] bg-white p-3 shadow-sm">
                 <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Filtro de status</label>
