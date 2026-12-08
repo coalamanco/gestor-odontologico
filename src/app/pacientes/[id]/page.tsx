@@ -3847,7 +3847,12 @@ function PacienteProntuarioContent({ params }: { params: { id: string } }) {
   };
 
   const confirmPrescription = async (action: "save" | "print" | "pdf" | "pdf_print" = "save") => {
-    if (prescriptionType === "atestado") {
+    if (prescriptionType === "comparecimento") {
+      if (!prescriptionDate || !attendanceStart || !attendanceEnd || attendanceEnd <= attendanceStart) {
+        alert("Informe a data e os horários válidos de início e fim do comparecimento.");
+        return;
+      }
+    } else if (prescriptionType === "atestado") {
       const daysNumber = Number(String(certificateDays).replace(",", "."));
 
       if (Number.isNaN(daysNumber) || daysNumber <= 0) {
